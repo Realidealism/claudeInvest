@@ -15,7 +15,7 @@ import requests
 
 from db.connection import get_cursor
 from utils.format_shift import EMPTY, OK, UNREADABLE, ScrapeResult, failed_legs
-from utils.http_client import DEFAULT_HEADERS
+from utils.http_client import mops_session
 
 MOPS_URL = "https://mopsov.twse.com.tw/mops/web/ajax_t35sc09"
 MOPS_PAGE = "https://mopsov.twse.com.tw/mops/web/t35sc09"
@@ -100,8 +100,7 @@ _session: requests.Session | None = None
 def _get_session() -> requests.Session:
     global _session
     if _session is None:
-        s = requests.Session()
-        s.headers.update(DEFAULT_HEADERS)
+        s = mops_session()
         s.get(MOPS_PAGE, timeout=30)
         _session = s
     return _session

@@ -21,7 +21,7 @@ import requests
 
 from db.connection import get_cursor
 from utils.format_shift import ScrapeResult
-from utils.http_client import DEFAULT_HEADERS
+from utils.http_client import DEFAULT_HEADERS, mops_session
 
 TWSE_OPENAPI_L = "https://openapi.twse.com.tw/v1/opendata/t187ap11_L"  # 上市
 TPEX_OPENAPI_O = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap11_O"  # 上櫃
@@ -172,9 +172,7 @@ _mops_last_request: float = 0.0
 def _get_mops_session() -> requests.Session:
     global _mops_session
     if _mops_session is None:
-        s = requests.Session()
-        s.headers.update(DEFAULT_HEADERS)
-        _mops_session = s
+        _mops_session = mops_session()
     return _mops_session
 
 

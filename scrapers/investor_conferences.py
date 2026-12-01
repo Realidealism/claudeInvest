@@ -26,7 +26,7 @@ from datetime import date, timedelta
 
 from db.connection import get_cursor
 from utils.format_shift import EMPTY, NO_RESPONSE, OK, UNREADABLE, ScrapeResult, failed_legs
-from utils.http_client import DEFAULT_HEADERS
+from utils.http_client import mops_session
 
 LIST_URL = "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1"
 FILE_URL = "https://mopsov.twse.com.tw/server-java/FileDownLoad"
@@ -56,9 +56,7 @@ def _rate_limit():
 def _get_session() -> requests.Session:
     global _session
     if _session is None:
-        s = requests.Session()
-        s.headers.update(DEFAULT_HEADERS)
-        _session = s
+        _session = mops_session()
     return _session
 
 

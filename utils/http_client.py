@@ -2,6 +2,7 @@ import time
 import random
 import requests
 from functools import wraps
+from urllib3.util.ssl_ import create_urllib3_context
 
 # Shared session for connection reuse
 _session = None
@@ -56,6 +57,32 @@ def get_session() -> requests.Session:
         _session = requests.Session()
         _session.headers.update(DEFAULT_HEADERS)
     return _session
+
+
+MOPS_HOST = "https://mopsov.twse.com.tw/"
+
+
+class _MopsAdapter(requests.adapters.HTTPAdapter):
+    """Some connections to mopsov only agree on TLS 1.2 with AES256-GCM-SHA384
+    (RSA key exchange), which Python's default cipher list leaves out: they
+    died with SSLV3_ALERT_HANDSHAKE_FAILURE from 2026-11-30 on. Certificate and
+    hostname checks and the security level stay as they were."""
+
+    def init_poolmanager(self, *args, **kwargs):
+        context = create_urllib3_context()
+        # requests loads its CA bundle only into its own default context.
+        context.load_verify_locations(requests.certs.where())
+        ciphers = [c["name"] for c in context.get_ciphers() if c["protocol"] != "TLSv1.3"]
+        context.set_ciphers(":".join(ciphers + ["AES256-GCM-SHA384"]))
+        super().init_poolmanager(*args, ssl_context=context, **kwargs)
+
+
+def mops_session() -> requests.Session:
+    """A new session that can reach every mopsov.twse.com.tw node."""
+    session = requests.Session()
+    session.headers.update(DEFAULT_HEADERS)
+    session.mount(MOPS_HOST, _MopsAdapter())
+    return session
 
 
 def fetch(url: str, params: dict = None, timeout: int = 30) -> requests.Response | None:

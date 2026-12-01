@@ -29,7 +29,7 @@ import time
 import requests
 
 from db.connection import get_cursor
-from utils.http_client import DEFAULT_HEADERS
+from utils.http_client import mops_session
 
 MOPS_URL = "https://mopsov.twse.com.tw/server-java/t164sb01"
 MIN_INTERVAL = 1.0
@@ -85,9 +85,7 @@ def _rate_limit():
 def _get_session() -> requests.Session:
     global _session
     if _session is None:
-        s = requests.Session()
-        s.headers.update(DEFAULT_HEADERS)
-        _session = s
+        _session = mops_session()
     return _session
 
 
