@@ -1,17 +1,29 @@
 {
-  "updated_at": "2026-11-30T23:15:43",
+  "updated_at": "2026-12-01T23:07:14",
   "events": [
     {
       "type": "transfer",
-      "stock_id": "5283",
-      "company_name": "禾聯碩",
-      "date": "2026-11-27",
-      "insider_role": "大股東利用他人名義持有者",
-      "insider_name": "寶宏信股份有限公司",
+      "stock_id": "2539",
+      "company_name": "櫻花建",
+      "date": "2026-11-30",
+      "insider_role": "大股東本人",
+      "insider_name": "曾淑瓊",
       "method": "洽特定人",
-      "shares": 5684000,
+      "shares": 316826700,
       "security_kind": null,
-      "period": "115/11/27\r\n~\r\n115/11/29"
+      "period": "115/11/30\r\n~\r\n115/12/02"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "2539",
+      "company_name": "櫻花建",
+      "date": "2026-11-30",
+      "insider_role": "大股東本人",
+      "insider_name": "林陳海",
+      "method": "洽特定人",
+      "shares": 316408531,
+      "security_kind": null,
+      "period": "115/11/30\r\n~\r\n115/12/02"
     },
     {
       "type": "transfer",
@@ -22,6 +34,18 @@
       "insider_name": "禾發企業股份有限公司",
       "method": "洽特定人",
       "shares": 6728000,
+      "security_kind": null,
+      "period": "115/11/27\r\n~\r\n115/11/29"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "5283",
+      "company_name": "禾聯碩",
+      "date": "2026-11-27",
+      "insider_role": "大股東利用他人名義持有者",
+      "insider_name": "寶宏信股份有限公司",
+      "method": "洽特定人",
+      "shares": 5684000,
       "security_kind": null,
       "period": "115/11/27\r\n~\r\n115/11/29"
     },
@@ -102,30 +126,6 @@
       "stock_id": "6214",
       "company_name": "精誠",
       "date": "2026-11-10",
-      "insider_role": "董事本人",
-      "insider_name": "黃亭融",
-      "method": "洽特定人",
-      "shares": 242152,
-      "security_kind": null,
-      "period": "115/11/10\r\n~\r\n115/11/12"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "6214",
-      "company_name": "精誠",
-      "date": "2026-11-10",
-      "insider_role": "經理人本人",
-      "insider_name": "林承軒",
-      "method": "洽特定人",
-      "shares": 120000,
-      "security_kind": null,
-      "period": "115/11/10\r\n~\r\n115/11/12"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "6214",
-      "company_name": "精誠",
-      "date": "2026-11-10",
       "insider_role": "經理人本人",
       "insider_name": "陶亞光",
       "method": "洽特定人",
@@ -154,18 +154,6 @@
       "insider_name": "詹伊正",
       "method": "洽特定人",
       "shares": 50000,
-      "security_kind": null,
-      "period": "115/11/10\r\n~\r\n115/11/12"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "6214",
-      "company_name": "精誠",
-      "date": "2026-11-10",
-      "insider_role": "經理人本人",
-      "insider_name": "班鐵翊",
-      "method": "洽特定人",
-      "shares": 103142,
       "security_kind": null,
       "period": "115/11/10\r\n~\r\n115/11/12"
     },
@@ -214,6 +202,18 @@
       "insider_name": "林隆奮",
       "method": "洽特定人",
       "shares": 1774762,
+      "security_kind": null,
+      "period": "115/11/10\r\n~\r\n115/11/12"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6214",
+      "company_name": "精誠",
+      "date": "2026-11-10",
+      "insider_role": "經理人本人",
+      "insider_name": "楊世忠",
+      "method": "洽特定人",
+      "shares": 99425,
       "security_kind": null,
       "period": "115/11/10\r\n~\r\n115/11/12"
     },
@@ -295,9 +295,9 @@
       "company_name": "精誠",
       "date": "2026-11-10",
       "insider_role": "經理人本人",
-      "insider_name": "楊世忠",
+      "insider_name": "班鐵翊",
       "method": "洽特定人",
-      "shares": 99425,
+      "shares": 103142,
       "security_kind": null,
       "period": "115/11/10\r\n~\r\n115/11/12"
     },
@@ -346,6 +346,30 @@
       "insider_name": "黃祈融",
       "method": "洽特定人",
       "shares": 633780,
+      "security_kind": null,
+      "period": "115/11/10\r\n~\r\n115/11/12"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6214",
+      "company_name": "精誠",
+      "date": "2026-11-10",
+      "insider_role": "董事本人",
+      "insider_name": "黃亭融",
+      "method": "洽特定人",
+      "shares": 242152,
+      "security_kind": null,
+      "period": "115/11/10\r\n~\r\n115/11/12"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6214",
+      "company_name": "精誠",
+      "date": "2026-11-10",
+      "insider_role": "經理人本人",
+      "insider_name": "林承軒",
+      "method": "洽特定人",
+      "shares": 120000,
       "security_kind": null,
       "period": "115/11/10\r\n~\r\n115/11/12"
     },
@@ -450,6 +474,54 @@
       "stock_id": "1519",
       "company_name": "華城",
       "date": "2026-10-14",
+      "insider_role": "法人董事代表人本人",
+      "insider_name": "許邦福",
+      "method": "洽特定人",
+      "shares": 9278168,
+      "security_kind": null,
+      "period": "115/10/14\r\n~\r\n115/10/16"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "1519",
+      "company_name": "華城",
+      "date": "2026-10-14",
+      "insider_role": "法人董事代表人本人",
+      "insider_name": "許邦福",
+      "method": "洽特定人",
+      "shares": 14053931,
+      "security_kind": null,
+      "period": "115/10/14\r\n~\r\n115/10/16"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "1519",
+      "company_name": "華城",
+      "date": "2026-10-14",
+      "insider_role": "法人董事代表人本人",
+      "insider_name": "許邦福",
+      "method": "洽特定人",
+      "shares": 12383008,
+      "security_kind": null,
+      "period": "115/10/14\r\n~\r\n115/10/16"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "1519",
+      "company_name": "華城",
+      "date": "2026-10-14",
+      "insider_role": "法人董事代表人本人",
+      "insider_name": "許逸德",
+      "method": "洽特定人",
+      "shares": 2599377,
+      "security_kind": null,
+      "period": "115/10/14\r\n~\r\n115/10/16"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "1519",
+      "company_name": "華城",
+      "date": "2026-10-14",
       "insider_role": "法人董事代表人配偶",
       "insider_name": "許邦福之配偶",
       "method": "洽特定人",
@@ -478,54 +550,6 @@
       "insider_name": "許邦福之配偶",
       "method": "洽特定人",
       "shares": 966167,
-      "security_kind": null,
-      "period": "115/10/14\r\n~\r\n115/10/16"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "1519",
-      "company_name": "華城",
-      "date": "2026-10-14",
-      "insider_role": "法人董事代表人本人",
-      "insider_name": "許邦福",
-      "method": "洽特定人",
-      "shares": 12383008,
-      "security_kind": null,
-      "period": "115/10/14\r\n~\r\n115/10/16"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "1519",
-      "company_name": "華城",
-      "date": "2026-10-14",
-      "insider_role": "法人董事代表人本人",
-      "insider_name": "許邦福",
-      "method": "洽特定人",
-      "shares": 9278168,
-      "security_kind": null,
-      "period": "115/10/14\r\n~\r\n115/10/16"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "1519",
-      "company_name": "華城",
-      "date": "2026-10-14",
-      "insider_role": "法人董事代表人本人",
-      "insider_name": "許邦福",
-      "method": "洽特定人",
-      "shares": 14053931,
-      "security_kind": null,
-      "period": "115/10/14\r\n~\r\n115/10/16"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "1519",
-      "company_name": "華城",
-      "date": "2026-10-14",
-      "insider_role": "法人董事代表人本人",
-      "insider_name": "許逸德",
-      "method": "洽特定人",
-      "shares": 2599377,
       "security_kind": null,
       "period": "115/10/14\r\n~\r\n115/10/16"
     },
@@ -879,8 +903,8 @@
     }
   ],
   "stats": {
-    "transfer_events_30d": 26,
-    "transfer_stocks_30d": 5,
+    "transfer_events_30d": 28,
+    "transfer_stocks_30d": 6,
     "placement_events_30d": 6
   }
 }

@@ -1,14 +1,78 @@
 {
-  "snapshot_date": "2026-11-30",
+  "snapshot_date": "2026-12-01",
   "signals": {
-    "pick": [],
+    "pick": [
+      {
+        "ticker": "2880",
+        "name": "華南金",
+        "market": "TWSE",
+        "turnover": 1595429248.0,
+        "streak": 1
+      }
+    ],
     "touch": [],
     "buy": [
       {
-        "ticker": "2618",
-        "name": "長榮航",
+        "ticker": "2355",
+        "name": "敬鵬",
         "market": "TWSE",
-        "turnover": 5511021056.0,
+        "turnover": 3999094272.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2471",
+        "name": "資通",
+        "market": "TWSE",
+        "turnover": 900647296.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6870",
+        "name": "騰雲",
+        "market": "TPEx",
+        "turnover": 432090400.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6782",
+        "name": "視陽",
+        "market": "TWSE",
+        "turnover": 421189280.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2453",
+        "name": "凌群",
+        "market": "TWSE",
+        "turnover": 412306816.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6690",
+        "name": "安碁資訊",
+        "market": "TPEx",
+        "turnover": 381148448.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2597",
+        "name": "潤弘",
+        "market": "TWSE",
+        "turnover": 320806752.0,
+        "streak": 1
+      },
+      {
+        "ticker": "8415",
+        "name": "大國鋼",
+        "market": "TPEx",
+        "turnover": 196651600.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6590",
+        "name": "普鴻",
+        "market": "TPEx",
+        "turnover": 90675240.0,
         "streak": 1
       }
     ],
