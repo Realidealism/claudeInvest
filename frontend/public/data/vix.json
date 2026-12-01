@@ -5,19 +5,15 @@
     "label": "美股 VIX",
     "source": "Cboe",
     "latest": {
-      "close": 23.81,
+      "close": 21.96,
       "rating": "panic"
     },
     "thresholds": {
       "p20": 15.47,
-      "p50": 17.2,
-      "p80": 20.2
+      "p50": 17.23,
+      "p80": 20.28
     },
     "series": [
-      {
-        "date": "2025-12-08",
-        "close": 16.66
-      },
       {
         "date": "2025-12-09",
         "close": 16.93
@@ -1021,6 +1017,10 @@
       {
         "date": "2026-11-27",
         "close": 23.81
+      },
+      {
+        "date": "2026-11-30",
+        "close": 21.96
       }
     ]
   },
@@ -2053,9 +2053,9 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 42.53,
+      "close": 42.55,
       "rating": "panic",
-      "intraday_time": "105945"
+      "intraday_time": "110900"
     },
     "thresholds": {
       "p20": 28.16,
@@ -2809,7 +2809,7 @@
       },
       {
         "date": "2026-12-01",
-        "close": 42.53
+        "close": 42.55
       }
     ]
   }
