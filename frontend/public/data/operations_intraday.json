@@ -1,22 +1,30 @@
 {
   "snapshot_date": "2026-12-02",
-  "snapshot_time": "2026-12-02T04:37:38.734032+00:00",
+  "snapshot_time": "2026-12-02T04:48:35.499118+00:00",
   "signals": {
     "pick": [],
-    "touch": [],
+    "touch": [
+      {
+        "ticker": "3661",
+        "name": "世芯-KY",
+        "market": "TWSE",
+        "turnover": 20622073856.0,
+        "streak": 1
+      }
+    ],
     "buy": [
       {
         "ticker": "6870",
         "name": "騰雲",
         "market": "TPEx",
-        "turnover": 776888704.0,
+        "turnover": 764326528.0,
         "streak": 2
       },
       {
         "ticker": "8415",
         "name": "大國鋼",
         "market": "TPEx",
-        "turnover": 362031968.0,
+        "turnover": 400278080.0,
         "streak": 2
       }
     ],
