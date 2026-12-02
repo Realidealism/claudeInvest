@@ -1,26 +1,14 @@
 {
-  "latest_date": "2026-12-01",
+  "latest_date": "2026-12-02",
   "stats": {
     "stat_window_days": 752,
     "ma_window": 55,
-    "margin_balance_pct_1m": 18.2,
-    "margin_balance_pct_6m": 3.0,
-    "margin_balance_pct_3y": 80.5,
+    "margin_balance_pct_1m": 27.3,
+    "margin_balance_pct_6m": 4.5,
+    "margin_balance_pct_3y": 80.6,
     "margin_balance_z_3y": 0.74
   },
   "series": [
-    {
-      "date": "2025-12-12",
-      "margin_balance": 7592537,
-      "short_balance": 307405,
-      "margin_balance_value": 329349582,
-      "short_to_margin_pct": 4.0488,
-      "net_margin": 26763,
-      "net_short": -424,
-      "ma60": 300858253,
-      "upper": 334299746,
-      "lower": 267416759
-    },
     {
       "date": "2025-12-15",
       "margin_balance": 7629353,
@@ -2804,6 +2792,18 @@
       "ma60": 575218461,
       "upper": 716694407,
       "lower": 433742515
+    },
+    {
+      "date": "2026-12-02",
+      "margin_balance": 8626386,
+      "short_balance": 202320,
+      "margin_balance_value": 434179602,
+      "short_to_margin_pct": 2.3454,
+      "net_margin": -79821,
+      "net_short": 11696,
+      "ma60": 572436875,
+      "upper": 718795338,
+      "lower": 426078413
     }
   ]
 }
