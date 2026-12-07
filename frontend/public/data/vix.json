@@ -1,23 +1,19 @@
 {
-  "latest_date": "2026-12-04",
+  "latest_date": "2026-12-07",
   "us": {
     "symbol": "^VIX",
     "label": "美股 VIX",
     "source": "Cboe",
     "latest": {
-      "close": 18.46,
-      "rating": "elevated"
+      "close": 21.67,
+      "rating": "panic"
     },
     "thresholds": {
       "p20": 15.53,
-      "p50": 17.34,
-      "p80": 20.28
+      "p50": 17.37,
+      "p80": 20.54
     },
     "series": [
-      {
-        "date": "2025-12-12",
-        "close": 15.74
-      },
       {
         "date": "2025-12-15",
         "close": 16.5
@@ -1021,6 +1017,10 @@
       {
         "date": "2026-12-03",
         "close": 18.46
+      },
+      {
+        "date": "2026-12-04",
+        "close": 21.67
       }
     ]
   },
@@ -1029,19 +1029,15 @@
     "label": "半導體 VXSMH",
     "source": "Cboe (SMH ETF)",
     "latest": {
-      "close": 50.56,
-      "rating": "elevated"
+      "close": 57.02,
+      "rating": "panic"
     },
     "thresholds": {
-      "p20": 37.14,
-      "p50": 44.66,
-      "p80": 56.12
+      "p20": 37.16,
+      "p50": 44.67,
+      "p80": 56.28
     },
     "series": [
-      {
-        "date": "2025-12-03",
-        "close": 35.52
-      },
       {
         "date": "2025-12-04",
         "close": 36.02
@@ -2045,6 +2041,10 @@
       {
         "date": "2026-12-03",
         "close": 50.56
+      },
+      {
+        "date": "2026-12-04",
+        "close": 57.02
       }
     ]
   },
@@ -2053,14 +2053,14 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 42.32,
-      "rating": "panic",
-      "intraday_time": "134015"
+      "close": 0.0,
+      "rating": "calm",
+      "intraday_time": "000000"
     },
     "thresholds": {
-      "p20": 28.23,
-      "p50": 35.67,
-      "p80": 39.25
+      "p20": 28.14,
+      "p50": 35.65,
+      "p80": 39.23
     },
     "series": [
       {
@@ -2821,7 +2821,11 @@
       },
       {
         "date": "2026-12-04",
-        "close": 42.32
+        "close": 42.77
+      },
+      {
+        "date": "2026-12-07",
+        "close": 0.0
       }
     ]
   }
