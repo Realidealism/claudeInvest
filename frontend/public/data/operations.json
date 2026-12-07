@@ -1,68 +1,56 @@
 {
-  "snapshot_date": "2026-12-04",
+  "snapshot_date": "2026-12-07",
   "signals": {
     "pick": [],
-    "touch": [],
+    "touch": [
+      {
+        "ticker": "6112",
+        "name": "邁達特",
+        "market": "TWSE",
+        "turnover": 447666912.0,
+        "streak": 1
+      },
+      {
+        "ticker": "4577",
+        "name": "達航科技",
+        "market": "TPEx",
+        "turnover": 197996784.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3379",
+        "name": "彬台",
+        "market": "TPEx",
+        "turnover": 19507892.0,
+        "streak": 1
+      }
+    ],
     "buy": [
       {
-        "ticker": "3029",
-        "name": "零壹",
-        "market": "TWSE",
-        "turnover": 2291588352.0,
-        "streak": 2
-      },
-      {
-        "ticker": "2480",
-        "name": "敦陽科",
-        "market": "TWSE",
-        "turnover": 1245363200.0,
-        "streak": 2
-      },
-      {
-        "ticker": "6214",
-        "name": "精誠",
-        "market": "TWSE",
-        "turnover": 823771328.0,
-        "streak": 1
-      },
-      {
-        "ticker": "6150",
-        "name": "撼訊",
+        "ticker": "8099",
+        "name": "大世科",
         "market": "TPEx",
-        "turnover": 455780448.0,
+        "turnover": 1241430272.0,
         "streak": 1
-      },
-      {
-        "ticker": "5490",
-        "name": "同亨",
-        "market": "TPEx",
-        "turnover": 355496544.0,
-        "streak": 1
-      },
-      {
-        "ticker": "6245",
-        "name": "立端",
-        "market": "TPEx",
-        "turnover": 180871728.0,
-        "streak": 1
-      },
-      {
-        "ticker": "6690",
-        "name": "安碁資訊",
-        "market": "TPEx",
-        "turnover": 138779552.0,
-        "streak": 2
       },
       {
         "ticker": "6590",
         "name": "普鴻",
         "market": "TPEx",
-        "turnover": 31301906.0,
-        "streak": 2
+        "turnover": 31769984.0,
+        "streak": 3
       }
     ],
     "sell": [],
     "buy_flee": [],
-    "sell_flee": []
+    "sell_flee": [
+      {
+        "ticker": "6245",
+        "name": "立端",
+        "market": "TPEx",
+        "turnover": 2028907008.0,
+        "streak": 1
+      }
+    ]
   }
 }
