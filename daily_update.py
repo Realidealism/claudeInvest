@@ -129,8 +129,8 @@ SCRAPERS = [
     # exempt (0 rows outside the season is normal)
     ("Shareholder meetings (股東會)", "scrapers.shareholder_meetings", "scrape_date", False),
     # Investor conferences (法說會): announcements arrive any day and carry a
-    # future date, so the index is refreshed daily and decks are archived once
-    # their conference has passed; exempt (quiet weeks are normal)
+    # future date, so the index is refreshed daily; exempt (quiet weeks are
+    # normal). The decks are archived by run_conference_decks.bat at 01:00.
     ("Investor conferences (法說會)", "scrapers.investor_conferences", "scrape_date", False),
     # Weekly/monthly — exempt from the 0-row check: shareholder dist. saves
     # once per week, and the _run_completed guards make a range run fetch only

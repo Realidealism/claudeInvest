@@ -71,6 +71,12 @@ def _msg_market_closed_revoked(extra: str) -> str:
     return f"撤銷休市判定：{extra or '?'} 出現今天的成交，盤中恢復寫入"
 
 
+def _msg_conference_decks_failed(extra: str) -> str:
+    if extra == "2":
+        return "法說會簡報下載已跑完，但結果訊息沒送出，見 logs\\conference_decks.log"
+    return f"法說會簡報下載排程失敗（exit {extra or '?'}），見 logs\\conference_decks.log"
+
+
 def _msg_live_reconcile_failed(extra: str) -> str:
     exit_code = extra or "?"
     return f"月對帳失敗（exit {exit_code}），見 logs\\live_reconcile.log"
@@ -90,6 +96,7 @@ _EVENTS = {
     "microtaiex_report_failed": _msg_microtaiex_report_failed,
     "financials_sweep_failed": _msg_financials_sweep_failed,
     "live_reconcile_failed": _msg_live_reconcile_failed,
+    "conference_decks_failed": _msg_conference_decks_failed,
     "market_closed_detected": _msg_market_closed_detected,
     "market_closed_revoked": _msg_market_closed_revoked,
     "market_closure_undetermined": _msg_market_closure_undetermined,

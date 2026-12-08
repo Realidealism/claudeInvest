@@ -15,7 +15,7 @@ import json
 import pathlib
 import types
 from contextlib import contextmanager
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 import requests
@@ -371,67 +371,160 @@ def test_conference_month_state(monkeypatch, html, state, n):
 
 
 class _Cursor:
-    def __init__(self, rows):
+    def __init__(self, rows, seen):
         self.rows = rows
+        self.seen = seen
 
     def execute(self, sql, params=None):
         assert sql.lstrip().upper().startswith("SELECT"), sql
-        if "local_path IS NULL" in sql:
-            # The deck window and the last-try rule share one length.
-            assert params[2] == timedelta(days=ic._DECK_WINDOW_DAYS) == timedelta(days=30)
+        self.seen.append((sql, params))
 
     def fetchall(self):
         return self.rows
 
 
-def _cursor_with(rows):
+def _cursor_with(rows, seen=None):
     @contextmanager
     def get_cursor(commit=True):
-        yield _Cursor(rows)
+        yield _Cursor(rows, [] if seen is None else seen)
     return get_cursor
 
 
-T = date(2026, 10, 16)        # a Friday
-T_NEXT = date(2026, 10, 19)   # the next trading day
+T = date(2026, 10, 16)
 
 
-def _conference_night(monkeypatch, due, archived=()):
-    monkeypatch.setattr(ic, "fetch_month_state", lambda m, y, mo: ([], EMPTY))
-    monkeypatch.setattr(ic, "save", lambda rows: 0)
-    monkeypatch.setattr(ic, "_next_trading_day", lambda d: T_NEXT)
-    monkeypatch.setattr(ic, "get_cursor", _cursor_with(
-        [{"stock_id": s, "conf_date": d, "file_zh": f"{s}.pdf"} for s, d in due]))
-    monkeypatch.setattr(ic, "download", lambda name, out: f"x/{name}" if name[:4] in archived else None)
-    monkeypatch.setattr(ic, "_mark_downloaded", lambda *a: None)
-    return ic.scrape_date(T)
-
-
-def test_deck_is_reported_only_on_its_last_try(monkeypatch):
-    result = _conference_night(monkeypatch, due=[
-        ("1101", T - timedelta(days=30)),        # oldest in the window: last try
-        ("1102", T_NEXT - timedelta(days=31)),   # gone by the next night: last try
-        ("1103", T_NEXT - timedelta(days=30)),   # still in the window next night
-        ("1104", T),                              # just held
-    ])
-    assert result.failed_sources == (
-        f"法說會簡報 1101 {T - timedelta(days=30)}（最後一次下載仍失敗）",
-        f"法說會簡報 1102 {T_NEXT - timedelta(days=31)}（最後一次下載仍失敗）",
-    )
-
-
-def test_deck_archived_on_its_last_try_is_not_reported(monkeypatch):
-    result = _conference_night(monkeypatch, due=[("1101", T - timedelta(days=30))],
-                               archived=("1101",))
-    assert result.failed_sources == ()
+def test_the_index_step_downloads_no_deck(monkeypatch):
+    monkeypatch.setattr(ic, "fetch_month_state", lambda m, y, mo: ([{}], OK))
+    monkeypatch.setattr(ic, "save", lambda rows: len(rows))
+    monkeypatch.setattr(ic, "get_cursor", lambda *a, **k: pytest.fail("index step read the DB"))
+    monkeypatch.setattr(ic, "download", lambda *a: pytest.fail("index step downloaded a deck"))
+    result = ic.scrape_date(T)
+    assert (result.records, result.failed_sources) == (4, ())
 
 
 def test_conference_index_query_without_an_answer_is_reported(monkeypatch):
     states = iter([OK, NO_RESPONSE, EMPTY, OK])
     monkeypatch.setattr(ic, "fetch_month_state", lambda m, y, mo: ([], next(states)))
     monkeypatch.setattr(ic, "save", lambda rows: 0)
-    monkeypatch.setattr(ic, "_next_trading_day", lambda d: T_NEXT)
-    monkeypatch.setattr(ic, "get_cursor", _cursor_with([]))
     assert ic.scrape_date(T).failed_sources == ("法說會索引 上市 115/11（沒有回應）",)
+
+
+NIGHT = date(2026, 10, 16)               # the night the 01:00 run works for
+LAST = NIGHT - timedelta(days=30)        # a deck dated this has its last chance
+STOP = datetime(2026, 10, 17, 4, 0)
+
+
+def _deck_night(monkeypatch, due, archived=(), start=STOP - timedelta(hours=3),
+                per_deck=timedelta(minutes=5)):
+    """Run archive_due_decks over `due` [(stock_id, conf_date)]; each download
+    moves the clock on by per_deck. Returns (report, tried, queries)."""
+    queries = []
+    monkeypatch.setattr(ic, "get_cursor", _cursor_with(
+        [{"stock_id": s, "conf_date": d, "file_zh": f"{s}.pdf"} for s, d in due], queries))
+    clock = {"now": start}
+
+    class _Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock["now"]
+
+    tried = []
+
+    def download(name, out):
+        tried.append(name[:4])
+        clock["now"] += per_deck
+        return f"x/{name}" if name[:4] in archived else None
+
+    monkeypatch.setattr(ic, "datetime", _Clock)
+    monkeypatch.setattr(ic, "download", download)
+    monkeypatch.setattr(ic, "_mark_downloaded", lambda *a: None)
+    return ic.archive_due_decks(NIGHT, STOP), tried, queries
+
+
+def test_the_deck_window_is_the_30_days_up_to_the_night(monkeypatch):
+    _, _, queries = _deck_night(monkeypatch, due=[])
+    (sql, params), = queries
+    assert " ".join(sql.split()).endswith(
+        "WHERE local_path IS NULL AND file_zh IS NOT NULL "
+        "AND conf_date <= %s AND conf_date >= %s - %s "
+        "ORDER BY conf_date, stock_id")   # oldest first: the last chances go first
+    assert params == (NIGHT, NIGHT, timedelta(days=30))
+
+
+def test_no_deck_due(monkeypatch):
+    assert _deck_night(monkeypatch, due=[])[0] == "法說會簡報：沒有待下載的簡報"
+
+
+def test_a_failed_deck_is_lost_only_on_its_last_chance(monkeypatch):
+    report, tried, _ = _deck_night(monkeypatch, due=[
+        ("1101", LAST),                        # last chance tonight
+        ("1102", LAST + timedelta(days=1)),    # still in the window tomorrow
+        ("1103", NIGHT),                       # just held
+    ])
+    assert tried == ["1101", "1102", "1103"]
+    assert report == "\n".join([
+        "法說會簡報：下載 0/3 份",
+        "下載失敗 3 份",
+        "未下載的 2 份下一晚再試",
+        "錯過期限、不再重試 1 份：",
+        f"  1101 {LAST} 1101.pdf（下載失敗）",
+    ])
+
+
+def test_a_deck_archived_on_its_last_chance_is_not_lost(monkeypatch):
+    report, _, _ = _deck_night(monkeypatch, due=[("1101", LAST)], archived=("1101",))
+    assert report == "法說會簡報：下載 1/1 份"
+
+
+def test_no_download_starts_at_or_after_stop_at(monkeypatch):
+    report, tried, _ = _deck_night(
+        monkeypatch, due=[("1101", LAST), ("1102", LAST), ("1103", NIGHT)],
+        archived=("1101",), start=STOP - timedelta(minutes=5))
+    assert tried == ["1101"]               # its download ends at 04:00 sharp
+    assert report == "\n".join([
+        "法說會簡報：下載 1/3 份",
+        "04:00 前沒輪到 2 份",
+        "未下載的 1 份下一晚再試",
+        "錯過期限、不再重試 1 份：",
+        f"  1102 {LAST} 1102.pdf（04:00 前沒輪到）",
+    ])
+
+
+@pytest.mark.parametrize("sent, code", [(True, 0), (False, 2)])
+def test_the_0100_run(monkeypatch, sent, code):
+    import sys
+    import telegram_bot.notify
+    now = datetime(2026, 10, 17, 1, 0, 3)
+
+    class _Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now
+
+    calls = []
+    monkeypatch.setattr(ic, "datetime", _Clock)
+    monkeypatch.setattr(ic, "_arm_hard_deadline", lambda s: calls.append(("deadline", s)))
+    monkeypatch.setattr(ic, "archive_due_decks",
+                        lambda night, stop_at: calls.append(("archive", night, stop_at)) or "R")
+    monkeypatch.setattr(telegram_bot.notify, "send_sync",
+                        lambda text: calls.append(("sent", text)) or sent)
+    monkeypatch.setattr(sys, "argv", ["investor_conferences", "--archive-due", "--stop-at", "04:00"])
+    assert ic.main() == code
+    # The deadline is armed before the first query or download.
+    assert calls == [("deadline", (STOP + timedelta(minutes=30) - now).total_seconds()),
+                     ("archive", NIGHT, STOP), ("sent", "R")]
+
+
+@pytest.mark.parametrize("code, text", [
+    ("1", "法說會簡報下載排程失敗（exit 1），見 logs\\conference_decks.log"),
+    ("2", "法說會簡報下載已跑完，但結果訊息沒送出，見 logs\\conference_decks.log"),
+])
+def test_cron_alert_has_the_conference_decks_event(monkeypatch, code, text):
+    import telegram_bot.cron_alert as ca
+    sent = []
+    monkeypatch.setattr(ca, "send_sync", lambda text: sent.append(text) or True)
+    assert ca.main(["conference_decks_failed", code]) == 0
+    assert sent == [f"[排程] {text}"]
 
 
 @pytest.mark.parametrize("name, content, kept", [
@@ -449,16 +542,6 @@ def test_deck_download_keeps_decks_only(tmp_path, monkeypatch, name, content, ke
     assert (path is not None) == kept
     if kept:
         assert open(path, "rb").read() == content
-
-
-@pytest.mark.parametrize("day, closed, expected", [
-    (date(2026, 10, 16), [], date(2026, 10, 19)),                     # Friday -> Monday
-    (date(2026, 10, 16), [date(2026, 10, 19)], date(2026, 10, 20)),   # Monday closed
-    (date(2026, 10, 20), [], date(2026, 10, 21)),
-])
-def test_next_trading_day(monkeypatch, day, closed, expected):
-    monkeypatch.setattr(ic, "get_cursor", _cursor_with([{"holiday_date": d} for d in closed]))
-    assert ic._next_trading_day(day) == expected
 
 
 # ── shareholder meetings ───────────────────────────────────────────────────

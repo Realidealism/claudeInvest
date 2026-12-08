@@ -11,9 +11,11 @@ The listing is queried per market per month; 24 months x 2 markets is 48 posts.
 
   python -m scrapers.investor_conferences --years 114,115
   python -m scrapers.investor_conferences --download 2454,2049 --out tmp/conf
+  python -m scrapers.investor_conferences --archive-due --stop-at 04:00
 """
 
 import argparse
+import faulthandler
 import os
 import random
 import re
@@ -22,7 +24,7 @@ import time
 
 import requests
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from db.connection import get_cursor
 from utils.format_shift import EMPTY, NO_RESPONSE, OK, UNREADABLE, ScrapeResult, failed_legs
@@ -180,29 +182,14 @@ def _mark_downloaded(stock_id: str, conf_date, file_zh: str, path: str):
 _DECK_WINDOW_DAYS = 30  # a deck is retried nightly for this long after its conference
 
 
-def _next_trading_day(d: date) -> date:
-    """The next weekday tw.market_holidays does not close. Read-only: it never
-    refreshes the calendar. For a year the calendar does not cover yet this is
-    simply the next weekday, which can only make a deck's last try look one
-    night later than it is -- a missed report, never a false one."""
-    with get_cursor(commit=False) as cur:
-        cur.execute(
-            "SELECT holiday_date FROM tw.market_holidays "
-            "WHERE is_closed AND holiday_date BETWEEN %s AND %s",
-            (d + timedelta(days=1), d + timedelta(days=31)))
-        closed = {r["holiday_date"] for r in cur.fetchall()}
-    nxt = d + timedelta(days=1)
-    while nxt.weekday() >= 5 or nxt in closed:
-        nxt += timedelta(days=1)
-    return nxt
-
-
 def scrape_date(trade_date: date) -> ScrapeResult:
-    """Daily hook: refresh the announcement index, then archive decks that are due.
+    """Daily hook: refresh the announcement index.
 
     Conferences are announced ahead of time (the index already holds dates weeks
     out), so the index is refreshed on the current and next month to pick up new
-    announcements, and only decks whose conference has happened are downloaded.
+    announcements. The decks are archived by archive_due_decks() in a task of
+    its own at 01:00: at about five minutes a deck they held this step for
+    hours on 2026-12-02.
     """
     roc_year = trade_date.year - 1911
     indexed = 0
@@ -213,34 +200,87 @@ def scrape_date(trade_date: date) -> ScrapeResult:
             legs[f"法說會索引 {'上市' if market == 'sii' else '上櫃'} {roc_year}/{month:02d}"] = state
             indexed += save(rows)
     print(f"  Investor conferences: indexed {indexed} filings; legs {legs}")
+    return ScrapeResult(records=indexed, api_rows=indexed, parse_errors=0,
+                        failed_sources=failed_legs(legs))
 
-    with get_cursor() as cur:
+
+def archive_due_decks(night: date, stop_at: datetime) -> str:
+    """Archive the decks of conferences held in the 30 days up to `night`,
+    oldest first, starting no download at or after `stop_at`; returns the
+    report for Telegram.
+
+    This runs every calendar night, so a deck dated night - 30 has its last
+    chance tonight. One that is still not archived -- failed, or not reached
+    before stop_at -- is reported as lost; the rest are tried again tomorrow.
+    """
+    with get_cursor(commit=False) as cur:
         cur.execute(
             "SELECT stock_id, conf_date, file_zh FROM tw.investor_conferences "
             "WHERE local_path IS NULL AND file_zh IS NOT NULL "
             "  AND conf_date <= %s AND conf_date >= %s - %s "
-            "ORDER BY conf_date", (trade_date, trade_date, timedelta(days=_DECK_WINDOW_DAYS)))
+            "ORDER BY conf_date, stock_id", (night, night, timedelta(days=_DECK_WINDOW_DAYS)))
         due = [dict(r) for r in cur.fetchall()]
-    fetched, missed = 0, []
+    print(f"  {len(due)} decks due for conferences up to {night}")
+
+    fetched, failed, unreached = 0, [], []
     for row in due:
+        started = datetime.now()
+        if started >= stop_at:
+            unreached.append(row)
+            continue
         path = download(row["file_zh"], ARCHIVE_DIR)
         if path:
             _mark_downloaded(row["stock_id"], row["conf_date"], row["file_zh"], path)
             fetched += 1
         else:
-            missed.append(row)
-    print(f"  Investor conferences: archived {fetched}/{len(due)} decks"
-          + "".join(f"\n    not archived: {r['stock_id']} {r['conf_date']} {r['file_zh']}"
-                    for r in missed))
+            failed.append(row)
+        print(f"  [{started:%H:%M:%S} -> {datetime.now():%H:%M:%S}] "
+              f"{'archived' if path else 'NOT archived'} "
+              f"{row['stock_id']} {row['conf_date']} {row['file_zh']}")
 
-    # A few decks fail every night and most come through on a later night, so
-    # only a deck on its last try is reported: by the next trading night it
-    # will have left the 30-day window above.
-    last_try_before = _next_trading_day(trade_date) - timedelta(days=_DECK_WINDOW_DAYS)
-    lost = [f"法說會簡報 {r['stock_id']} {r['conf_date']}（最後一次下載仍失敗）"
-            for r in missed if r["conf_date"] < last_try_before]
-    return ScrapeResult(records=indexed + fetched, api_rows=indexed, parse_errors=0,
-                        failed_sources=failed_legs(legs) + tuple(lost))
+    if not due:
+        return "法說會簡報：沒有待下載的簡報"
+    last = night - timedelta(days=_DECK_WINDOW_DAYS)
+    lost = ([(r, "下載失敗") for r in failed if r["conf_date"] <= last]
+            + [(r, f"{stop_at:%H:%M} 前沒輪到") for r in unreached if r["conf_date"] <= last])
+    lines = [f"法說會簡報：下載 {fetched}/{len(due)} 份"]
+    if failed:
+        lines.append(f"下載失敗 {len(failed)} 份")
+    if unreached:
+        lines.append(f"{stop_at:%H:%M} 前沒輪到 {len(unreached)} 份")
+    if len(failed) + len(unreached) > len(lost):
+        lines.append(f"未下載的 {len(failed) + len(unreached) - len(lost)} 份下一晚再試")
+    if lost:
+        lines.append(f"錯過期限、不再重試 {len(lost)} 份：")
+        lines += [f"  {r['stock_id']} {r['conf_date']} {r['file_zh']}（{why}）" for r, why in lost]
+    return "\n".join(lines)
+
+
+_HARD_DEADLINE_GRACE = timedelta(minutes=30)  # past stop_at, for the download in flight
+
+
+def _arm_hard_deadline(seconds: float) -> None:
+    """End the process with exit 1 and a stack dump after `seconds`, even if
+    a download hangs: the scheduler stopping the .bat leaves python running."""
+    faulthandler.dump_traceback_later(max(seconds, 60), exit=True)
+
+
+def run_archive(stop_hhmm: str) -> int:
+    """The 01:00 task: archive yesterday night's due decks until stop_hhmm
+    today, then send the report. Exit 2 if the report was not sent (exit 1
+    is a crash or the hard deadline)."""
+    from telegram_bot.notify import send_sync
+
+    now = datetime.now()
+    hour, minute = map(int, stop_hhmm.split(":"))
+    stop_at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    _arm_hard_deadline((stop_at + _HARD_DEADLINE_GRACE - now).total_seconds())
+    report = archive_due_decks(now.date() - timedelta(days=1), stop_at)
+    print(report)
+    if not send_sync(report):
+        print("  Telegram report was not sent")
+        return 2
+    return 0
 
 
 def main():
@@ -248,9 +288,15 @@ def main():
     ap.add_argument("--years", help="ROC years to index, e.g. 114,115")
     ap.add_argument("--download", help="comma-separated stock ids: fetch their latest deck")
     ap.add_argument("--out", default="tmp/conf", help="download directory")
+    ap.add_argument("--archive-due", action="store_true",
+                    help="archive the decks due last night and send the report")
+    ap.add_argument("--stop-at", default="04:00",
+                    help="with --archive-due: start no download at or after this time today")
     args = ap.parse_args()
+    if args.archive_due:
+        return run_archive(args.stop_at)
     if not (args.years or args.download):
-        sys.exit("Pass --years 114,115 or --download 2454,2049")
+        sys.exit("Pass --years 114,115, --download 2454,2049 or --archive-due")
 
     if args.years:
         total = 0
@@ -277,4 +323,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
