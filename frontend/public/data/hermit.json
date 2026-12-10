@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "picks": [
     {
       "rank": 1,
@@ -22,9 +22,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.22,
+        "multiple": 20.87,
         "band": "mean ~ +1σ",
-        "upside_pct": -31.13,
+        "upside_pct": -33.24,
         "decision": "SELL"
       },
       "is_new": false,
@@ -33,36 +33,6 @@
     },
     {
       "rank": 2,
-      "ticker": "2330",
-      "name": "台積電",
-      "market": "TWSE",
-      "industry": "Foundry (純晶圓代工)",
-      "industry_source": "chain",
-      "score": 8,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 21.57,
-        "band": "−1σ ~ mean",
-        "upside_pct": 4.54,
-        "decision": "HOLD"
-      },
-      "is_new": false,
-      "prev_rank": 2,
-      "rank_delta": 0
-    },
-    {
-      "rank": 3,
       "ticker": "2383",
       "name": "台光電",
       "market": "TWSE",
@@ -82,14 +52,44 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 41.93,
+        "multiple": 42.52,
         "band": "mean ~ +1σ",
-        "upside_pct": -21.67,
+        "upside_pct": -22.71,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 3,
-      "rank_delta": 0
+      "rank_delta": 1
+    },
+    {
+      "rank": 3,
+      "ticker": "3090",
+      "name": "日電貿",
+      "market": "TWSE",
+      "industry": "被動元件通路",
+      "industry_source": "chain",
+      "score": 8,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 13.55,
+        "band": "−1σ ~ mean",
+        "upside_pct": 12.56,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
       "rank": 4,
@@ -112,9 +112,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 28.21,
+        "multiple": 28.25,
         "band": "−1σ ~ mean",
-        "upside_pct": 12.63,
+        "upside_pct": 12.5,
         "decision": "HOLD"
       },
       "is_new": false,
@@ -123,6 +123,96 @@
     },
     {
       "rank": 5,
+      "ticker": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "industry": "其他電子業",
+      "industry_source": "official",
+      "score": 8,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 20.25,
+        "band": "−1σ ~ mean",
+        "upside_pct": 38.47,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 6,
+      "ticker": "3653",
+      "name": "健策",
+      "market": "TWSE",
+      "industry": "電子零組件業",
+      "industry_source": "official",
+      "score": 8,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 92.96,
+        "band": "+1σ ~ +2σ",
+        "upside_pct": -38.18,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 7,
+      "ticker": "3689",
+      "name": "湧德",
+      "market": "TPEx",
+      "industry": "電子零組件業",
+      "industry_source": "official",
+      "score": 8,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 9.89,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 38.44,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 8,
       "ticker": "3711",
       "name": "日月光投控",
       "market": "TWSE",
@@ -142,21 +232,21 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 30.03,
+        "multiple": 30.54,
         "band": "mean ~ +1σ",
-        "upside_pct": -32.54,
+        "upside_pct": -33.62,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 5,
-      "rank_delta": 0
+      "rank_delta": -3
     },
     {
-      "rank": 6,
-      "ticker": "4916",
-      "name": "事欣科",
+      "rank": 9,
+      "ticker": "4576",
+      "name": "大銀微系統",
       "market": "TWSE",
-      "industry": "電腦及週邊設備業",
+      "industry": "電機機械",
       "industry_source": "official",
       "score": 8,
       "grade": "A",
@@ -172,22 +262,22 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.92,
+        "multiple": 53.22,
         "band": "−1σ ~ mean",
-        "upside_pct": 339.28,
+        "upside_pct": 205.1,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 6,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 7,
-      "ticker": "4931",
-      "name": "新盛力",
+      "rank": 10,
+      "ticker": "5432",
+      "name": "新門",
       "market": "TPEx",
-      "industry": "電池",
-      "industry_source": "chain",
+      "industry": "綠能環保",
+      "industry_source": "official",
       "score": 8,
       "grade": "A",
       "rules": {
@@ -202,17 +292,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 18.65,
-        "band": "mean ~ +1σ",
-        "upside_pct": -54.91,
-        "decision": "SELL"
+        "multiple": 14.88,
+        "band": "−1σ ~ mean",
+        "upside_pct": 74.86,
+        "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 7,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 8,
+      "rank": 11,
       "ticker": "6223",
       "name": "旺矽",
       "market": "TPEx",
@@ -232,47 +322,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 70.4,
+        "multiple": 77.41,
         "band": "mean ~ +1σ",
-        "upside_pct": -37.97,
+        "upside_pct": -43.52,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 8,
-      "rank_delta": 0
+      "rank_delta": -3
     },
     {
-      "rank": 9,
-      "ticker": "8084",
-      "name": "巨虹",
-      "market": "TPEx",
-      "industry": "電子通路業",
-      "industry_source": "official",
-      "score": 8,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 0.9,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 1155.9,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 9,
-      "rank_delta": 0
-    },
-    {
-      "rank": 10,
+      "rank": 12,
       "ticker": "8358",
       "name": "金居",
       "market": "TPEx",
@@ -292,17 +352,47 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 34.44,
+        "multiple": 35.55,
         "band": "mean ~ +1σ",
-        "upside_pct": -3.35,
+        "upside_pct": -6.32,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 10,
-      "rank_delta": 0
+      "rank_delta": -2
     },
     {
-      "rank": 11,
+      "rank": 13,
+      "ticker": "1232",
+      "name": "大統益",
+      "market": "TWSE",
+      "industry": "食品工業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": false,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 16.48,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 15.6,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 14,
       "ticker": "1303",
       "name": "南亞",
       "market": "TWSE",
@@ -322,58 +412,28 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 22.36,
+        "multiple": 23.11,
         "band": "mean ~ +1σ",
-        "upside_pct": -2154.72,
+        "upside_pct": -2088.12,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 11,
-      "rank_delta": 0
+      "rank_delta": -3
     },
     {
-      "rank": 12,
-      "ticker": "1443",
-      "name": "立益物流",
-      "market": "TWSE",
-      "industry": "其他業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 10.98,
-        "band": "−1σ ~ mean",
-        "upside_pct": 87.56,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 12,
-      "rank_delta": 0
-    },
-    {
-      "rank": 13,
-      "ticker": "1506",
-      "name": "正道",
+      "rank": 15,
+      "ticker": "1504",
+      "name": "東元",
       "market": "TWSE",
       "industry": "電機機械",
       "industry_source": "official",
       "score": 7,
       "grade": "A",
       "rules": {
-        "F1": false,
+        "F1": true,
         "F2": true,
-        "F3": true,
+        "F3": false,
         "F4": true,
         "F5": true,
         "F6": true,
@@ -382,17 +442,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 424.0,
-        "band": "> +2σ",
-        "upside_pct": -78.28,
-        "decision": "SELL"
+        "multiple": 20.89,
+        "band": "−1σ ~ mean",
+        "upside_pct": 2.43,
+        "decision": "HOLD"
       },
-      "is_new": false,
-      "prev_rank": 13,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 14,
+      "rank": 16,
       "ticker": "1560",
       "name": "中砂",
       "market": "TWSE",
@@ -412,88 +472,28 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 51.47,
+        "multiple": 51.62,
         "band": "mean ~ +1σ",
-        "upside_pct": -27.35,
+        "upside_pct": -27.51,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 14,
-      "rank_delta": 0
-    },
-    {
-      "rank": 15,
-      "ticker": "1593",
-      "name": "祺驊",
-      "market": "TPEx",
-      "industry": "運動休閒",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 6.95,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 181.65,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 15,
-      "rank_delta": 0
-    },
-    {
-      "rank": 16,
-      "ticker": "1608",
-      "name": "華榮",
-      "market": "TWSE",
-      "industry": "電器電纜",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": true,
-        "F4": false,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 3.72,
-        "band": "−1σ ~ mean",
-        "upside_pct": 259.32,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 16,
-      "rank_delta": 0
+      "rank_delta": -2
     },
     {
       "rank": 17,
-      "ticker": "2027",
-      "name": "大成鋼",
+      "ticker": "1817",
+      "name": "凱撒衛",
       "market": "TWSE",
-      "industry": "鋼鐵工業",
+      "industry": "玻璃陶瓷",
       "industry_source": "official",
       "score": 7,
       "grade": "A",
       "rules": {
         "F1": true,
-        "F2": true,
-        "F3": false,
+        "F2": false,
+        "F3": true,
         "F4": true,
         "F5": true,
         "F6": true,
@@ -502,14 +502,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 8.47,
-        "band": "−1σ ~ mean",
-        "upside_pct": 69.56,
+        "multiple": 7.98,
+        "band": "< −2σ",
+        "upside_pct": 29.55,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 17,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
       "rank": 18,
@@ -532,9 +532,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 34.86,
+        "multiple": 36.17,
         "band": "−1σ ~ mean",
-        "upside_pct": 6.4,
+        "upside_pct": 2.58,
         "decision": "HOLD"
       },
       "is_new": false,
@@ -543,36 +543,6 @@
     },
     {
       "rank": 19,
-      "ticker": "2061",
-      "name": "風青",
-      "market": "TPEx",
-      "industry": "電器電纜",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": false,
-        "F2": true,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 4.26,
-        "band": "> +2σ",
-        "upside_pct": -49.98,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 19,
-      "rank_delta": 0
-    },
-    {
-      "rank": 20,
       "ticker": "2221",
       "name": "大甲",
       "market": "TPEx",
@@ -592,77 +562,17 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 4.08,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -57.6,
+        "multiple": 4.36,
+        "band": "> +2σ",
+        "upside_pct": -60.25,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 20,
-      "rank_delta": 0
+      "rank_delta": 1
     },
     {
-      "rank": 21,
-      "ticker": "2313",
-      "name": "華通",
-      "market": "TWSE",
-      "industry": "硬板 / 多層板",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": true,
-        "F4": false,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 34.6,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -48.99,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 21,
-      "rank_delta": 0
-    },
-    {
-      "rank": 22,
-      "ticker": "2317",
-      "name": "鴻海",
-      "market": "TWSE",
-      "industry": "其他電子業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 13.01,
-        "band": "−1σ ~ mean",
-        "upside_pct": 4.96,
-        "decision": "HOLD"
-      },
-      "is_new": false,
-      "prev_rank": 22,
-      "rank_delta": 0
-    },
-    {
-      "rank": 23,
+      "rank": 20,
       "ticker": "2345",
       "name": "智邦",
       "market": "TWSE",
@@ -682,17 +592,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 22.73,
+        "multiple": 23.07,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 33.64,
+        "upside_pct": 31.6,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 23,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 24,
+      "rank": 21,
       "ticker": "2351",
       "name": "順德",
       "market": "TWSE",
@@ -712,47 +622,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.92,
+        "multiple": 21.36,
         "band": "−1σ ~ mean",
-        "upside_pct": 62.82,
+        "upside_pct": 59.34,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 24,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 25,
-      "ticker": "2376",
-      "name": "技嘉",
-      "market": "TWSE",
-      "industry": "電腦及週邊設備業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 7.08,
-        "band": "−1σ ~ mean",
-        "upside_pct": 169.93,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 25,
-      "rank_delta": 0
-    },
-    {
-      "rank": 26,
+      "rank": 22,
       "ticker": "2395",
       "name": "研華",
       "market": "TWSE",
@@ -772,17 +652,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 34.02,
+        "multiple": 34.07,
         "band": "mean ~ +1σ",
-        "upside_pct": -9.55,
+        "upside_pct": -9.7,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 26,
-      "rank_delta": 0
+      "rank_delta": 4
     },
     {
-      "rank": 27,
+      "rank": 23,
       "ticker": "2472",
       "name": "立隆電",
       "market": "TWSE",
@@ -802,17 +682,17 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 1.7,
+        "multiple": 1.74,
         "band": "−1σ ~ mean",
-        "upside_pct": 27.71,
+        "upside_pct": 24.96,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 27,
-      "rank_delta": 0
+      "rank_delta": 4
     },
     {
-      "rank": 28,
+      "rank": 24,
       "ticker": "2486",
       "name": "一詮",
       "market": "TWSE",
@@ -832,47 +712,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 84.15,
+        "multiple": 85.37,
         "band": "−1σ ~ mean",
-        "upside_pct": 119.02,
+        "upside_pct": 115.94,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 28,
-      "rank_delta": 0
+      "rank_delta": 4
     },
     {
-      "rank": 29,
-      "ticker": "2493",
-      "name": "揚博",
-      "market": "TWSE",
-      "industry": "製程設備",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 22.39,
-        "band": "mean ~ +1σ",
-        "upside_pct": -18.66,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 29,
-      "rank_delta": 0
-    },
-    {
-      "rank": 30,
+      "rank": 25,
       "ticker": "2605",
       "name": "新興",
       "market": "TWSE",
@@ -892,17 +742,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 5.34,
+        "multiple": 5.4,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 428.86,
+        "upside_pct": 422.65,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 30,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 31,
+      "rank": 26,
       "ticker": "3004",
       "name": "豐達科",
       "market": "TWSE",
@@ -922,47 +772,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 14.52,
+        "multiple": 14.08,
         "band": "mean ~ +1σ",
-        "upside_pct": -801.27,
+        "upside_pct": -822.85,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 31,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 32,
-      "ticker": "3016",
-      "name": "嘉晶",
-      "market": "TWSE",
-      "industry": "化合物半導體材料",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 43.1,
-        "band": "−1σ ~ mean",
-        "upside_pct": 1108.09,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 32,
-      "rank_delta": 0
-    },
-    {
-      "rank": 33,
+      "rank": 27,
       "ticker": "3029",
       "name": "零壹",
       "market": "TWSE",
@@ -982,17 +802,137 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 19.49,
+        "multiple": 20.16,
         "band": "mean ~ +1σ",
-        "upside_pct": -16.17,
+        "upside_pct": -18.93,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 33,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 34,
+      "rank": 28,
+      "ticker": "3044",
+      "name": "健鼎",
+      "market": "TWSE",
+      "industry": "硬板 / 多層板",
+      "industry_source": "chain",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "F4": false,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 17.46,
+        "band": "mean ~ +1σ",
+        "upside_pct": -15.44,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 29,
+      "ticker": "3045",
+      "name": "台灣大",
+      "market": "TWSE",
+      "industry": "通信網路業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 22.83,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 7.69,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 30,
+      "ticker": "3163",
+      "name": "波若威",
+      "market": "TPEx",
+      "industry": "通信網路業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 50.91,
+        "band": "mean ~ +1σ",
+        "upside_pct": -15.48,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 31,
+      "ticker": "3168",
+      "name": "眾福科",
+      "market": "TWSE",
+      "industry": "顯示與觸控模組",
+      "industry_source": "chain",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 1.74,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 22.29,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 32,
       "ticker": "3189",
       "name": "景碩",
       "market": "TWSE",
@@ -1012,58 +952,58 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 49.54,
+        "multiple": 48.72,
         "band": "−1σ ~ mean",
-        "upside_pct": 202.04,
+        "upside_pct": 207.14,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 34,
-      "rank_delta": 0
+      "rank_delta": 2
     },
     {
-      "rank": 35,
-      "ticker": "3219",
-      "name": "倚強科",
-      "market": "TPEx",
-      "industry": "其他電子業",
+      "rank": 33,
+      "ticker": "3231",
+      "name": "緯創",
+      "market": "TWSE",
+      "industry": "電腦及週邊設備業",
       "industry_source": "official",
       "score": 7,
       "grade": "A",
       "rules": {
         "F1": true,
         "F2": true,
-        "F3": true,
+        "F3": false,
         "F4": true,
-        "F5": false,
+        "F5": true,
         "F6": true,
         "F7": true,
         "F8": true
       },
       "valuation": {
         "method": "PE",
-        "multiple": 18.61,
-        "band": "−1σ ~ mean",
-        "upside_pct": 196.77,
+        "multiple": 9.7,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 68.56,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 35,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 36,
-      "ticker": "3467",
-      "name": "台灣精材",
+      "rank": 34,
+      "ticker": "3332",
+      "name": "幸康",
       "market": "TPEx",
-      "industry": "真空 / 精密零組件",
+      "industry": "電力電子",
       "industry_source": "chain",
       "score": 7,
       "grade": "A",
       "rules": {
         "F1": true,
         "F2": true,
-        "F3": null,
+        "F3": false,
         "F4": true,
         "F5": true,
         "F6": true,
@@ -1071,48 +1011,18 @@
         "F8": true
       },
       "valuation": {
-        "method": "PS",
-        "multiple": null,
-        "band": null,
-        "upside_pct": null,
+        "method": "PE",
+        "multiple": 13.07,
+        "band": "−1σ ~ mean",
+        "upside_pct": 16.93,
         "decision": "HOLD"
       },
-      "is_new": false,
-      "prev_rank": 36,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 37,
-      "ticker": "3498",
-      "name": "陽程",
-      "market": "TPEx",
-      "industry": "自動化 / 搬運設備",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": false,
-        "F2": true,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 3.85,
-        "band": "> +2σ",
-        "upside_pct": -61.25,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 37,
-      "rank_delta": 0
-    },
-    {
-      "rank": 38,
+      "rank": 35,
       "ticker": "3563",
       "name": "牧德",
       "market": "TWSE",
@@ -1132,17 +1042,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 30.96,
+        "multiple": 31.36,
         "band": "−1σ ~ mean",
-        "upside_pct": 57.18,
+        "upside_pct": 55.22,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 38,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 39,
+      "rank": 36,
       "ticker": "3594",
       "name": "磐儀",
       "market": "TPEx",
@@ -1162,22 +1072,22 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 29.41,
+        "multiple": 30.0,
         "band": "−1σ ~ mean",
-        "upside_pct": 212.48,
+        "upside_pct": 204.41,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 39,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 40,
-      "ticker": "3597",
-      "name": "映興",
+      "rank": 37,
+      "ticker": "3624",
+      "name": "光頡",
       "market": "TPEx",
-      "industry": "電子零組件業",
-      "industry_source": "official",
+      "industry": "被動",
+      "industry_source": "chain",
       "score": 7,
       "grade": "A",
       "rules": {
@@ -1192,17 +1102,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 26.7,
+        "multiple": 22.0,
         "band": "−1σ ~ mean",
-        "upside_pct": 54.16,
-        "decision": "BUY"
+        "upside_pct": 2.98,
+        "decision": "HOLD"
       },
-      "is_new": false,
-      "prev_rank": 40,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 41,
+      "rank": 38,
       "ticker": "3675",
       "name": "德微",
       "market": "TPEx",
@@ -1222,22 +1132,22 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 3.41,
+        "multiple": 3.48,
         "band": "−1σ ~ mean",
-        "upside_pct": 43.01,
+        "upside_pct": 40.1,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 41,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 42,
-      "ticker": "3709",
-      "name": "鑫聯大投控",
+      "rank": 39,
+      "ticker": "3680",
+      "name": "家登",
       "market": "TPEx",
-      "industry": "電腦及週邊設備業",
-      "industry_source": "official",
+      "industry": "晶圓搬運 / 自動化",
+      "industry_source": "chain",
       "score": 7,
       "grade": "A",
       "rules": {
@@ -1252,27 +1162,27 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 0.12,
+        "multiple": 4.01,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 46.55,
+        "upside_pct": 36.13,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 42,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 43,
-      "ticker": "4104",
-      "name": "佳醫",
-      "market": "TWSE",
-      "industry": "生技醫療業",
-      "industry_source": "official",
+      "rank": 40,
+      "ticker": "4153",
+      "name": "鈺緯",
+      "market": "TPEx",
+      "industry": "顯示與觸控模組",
+      "industry_source": "chain",
       "score": 7,
       "grade": "A",
       "rules": {
-        "F1": false,
-        "F2": true,
+        "F1": true,
+        "F2": false,
         "F3": true,
         "F4": true,
         "F5": true,
@@ -1282,17 +1192,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 14.08,
+        "multiple": 16.54,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 18.35,
-        "decision": "HOLD"
+        "upside_pct": 141.74,
+        "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 43,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 44,
+      "rank": 41,
       "ticker": "4167",
       "name": "松瑞藥",
       "market": "TPEx",
@@ -1312,107 +1222,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 6.82,
+        "multiple": 6.74,
         "band": "−1σ ~ mean",
-        "upside_pct": 445.6,
+        "upside_pct": 451.36,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 44,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 45,
-      "ticker": "4561",
-      "name": "健椿",
-      "market": "TPEx",
-      "industry": "電機機械",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 16.63,
-        "band": "−1σ ~ mean",
-        "upside_pct": 36.79,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 45,
-      "rank_delta": 0
-    },
-    {
-      "rank": 46,
-      "ticker": "4566",
-      "name": "時碩工業",
-      "market": "TWSE",
-      "industry": "電機機械",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 24.78,
-        "band": "mean ~ +1σ",
-        "upside_pct": -68.42,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 46,
-      "rank_delta": 0
-    },
-    {
-      "rank": 47,
-      "ticker": "5209",
-      "name": "新鼎",
-      "market": "TPEx",
-      "industry": "其他業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 11.43,
-        "band": "−1σ ~ mean",
-        "upside_pct": 1.93,
-        "decision": "HOLD"
-      },
-      "is_new": false,
-      "prev_rank": 47,
-      "rank_delta": 0
-    },
-    {
-      "rank": 48,
+      "rank": 42,
       "ticker": "5274",
       "name": "信驊",
       "market": "TPEx",
@@ -1432,17 +1252,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 70.8,
+        "multiple": 73.78,
         "band": "−1σ ~ mean",
-        "upside_pct": 13.46,
+        "upside_pct": 8.86,
         "decision": "HOLD"
       },
       "is_new": false,
       "prev_rank": 48,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 49,
+      "rank": 43,
       "ticker": "5309",
       "name": "系統電",
       "market": "TPEx",
@@ -1462,17 +1282,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 118.46,
-        "band": "−1σ ~ mean",
-        "upside_pct": 0.0,
-        "decision": "HOLD"
+        "multiple": 123.59,
+        "band": "mean ~ +1σ",
+        "upside_pct": -4.2,
+        "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 49,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 50,
+      "rank": 44,
       "ticker": "5340",
       "name": "建榮",
       "market": "TPEx",
@@ -1492,47 +1312,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 32.1,
+        "multiple": 33.97,
         "band": "−1σ ~ mean",
-        "upside_pct": 449.95,
+        "upside_pct": 419.39,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 50,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 51,
-      "ticker": "5356",
-      "name": "協益",
-      "market": "TPEx",
-      "industry": "電腦及週邊設備業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": true,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 17.15,
-        "band": "−1σ ~ mean",
-        "upside_pct": 35.42,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 51,
-      "rank_delta": 0
-    },
-    {
-      "rank": 52,
+      "rank": 45,
       "ticker": "5434",
       "name": "崇越",
       "market": "TWSE",
@@ -1552,17 +1342,47 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.35,
+        "multiple": 13.61,
         "band": "−1σ ~ mean",
-        "upside_pct": 7.47,
+        "upside_pct": 5.47,
         "decision": "HOLD"
       },
       "is_new": false,
       "prev_rank": 52,
-      "rank_delta": 0
+      "rank_delta": 7
     },
     {
-      "rank": 53,
+      "rank": 46,
+      "ticker": "5493",
+      "name": "三聯",
+      "market": "TPEx",
+      "industry": "其他電子業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PS",
+        "multiple": 0.53,
+        "band": "< −2σ",
+        "upside_pct": 29.14,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 47,
       "ticker": "6150",
       "name": "撼訊",
       "market": "TPEx",
@@ -1582,47 +1402,17 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 2.11,
-        "band": "−1σ ~ mean",
-        "upside_pct": 7.43,
-        "decision": "HOLD"
+        "multiple": 2.32,
+        "band": "mean ~ +1σ",
+        "upside_pct": -2.41,
+        "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 53,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 54,
-      "ticker": "6175",
-      "name": "立敦",
-      "market": "TPEx",
-      "industry": "鋁（非鐵）",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 1.56,
-        "band": "−1σ ~ mean",
-        "upside_pct": 24.92,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 54,
-      "rank_delta": 0
-    },
-    {
-      "rank": 55,
+      "rank": 48,
       "ticker": "6213",
       "name": "聯茂",
       "market": "TWSE",
@@ -1642,17 +1432,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 37.48,
+        "multiple": 36.77,
         "band": "mean ~ +1σ",
-        "upside_pct": -6.65,
+        "upside_pct": -4.79,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 55,
-      "rank_delta": 0
+      "rank_delta": 7
     },
     {
-      "rank": 56,
+      "rank": 49,
       "ticker": "6257",
       "name": "矽格",
       "market": "TWSE",
@@ -1672,17 +1462,47 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 15.27,
-        "band": "−1σ ~ mean",
-        "upside_pct": 0.22,
-        "decision": "HOLD"
+        "multiple": 15.63,
+        "band": "mean ~ +1σ",
+        "upside_pct": -2.07,
+        "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 56,
-      "rank_delta": 0
+      "rank_delta": 7
     },
     {
-      "rank": 57,
+      "rank": 50,
+      "ticker": "6282",
+      "name": "康舒",
+      "market": "TWSE",
+      "industry": "電力電子",
+      "industry_source": "chain",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 1.26,
+        "band": "−1σ ~ mean",
+        "upside_pct": 28.84,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 51,
       "ticker": "6510",
       "name": "精測",
       "market": "TPEx",
@@ -1702,47 +1522,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 44.81,
+        "multiple": 46.48,
         "band": "−1σ ~ mean",
-        "upside_pct": 76.67,
+        "upside_pct": 70.36,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 57,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 58,
-      "ticker": "6531",
-      "name": "愛普*",
-      "market": "TWSE",
-      "industry": "記憶體 IC 設計",
-      "industry_source": "chain",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 23.98,
-        "band": "−1σ ~ mean",
-        "upside_pct": 76.31,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 58,
-      "rank_delta": 0
-    },
-    {
-      "rank": 59,
+      "rank": 52,
       "ticker": "6548",
       "name": "長科*",
       "market": "TPEx",
@@ -1762,17 +1552,77 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 24.17,
+        "multiple": 24.41,
         "band": "mean ~ +1σ",
-        "upside_pct": -16.67,
+        "upside_pct": -17.49,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 59,
-      "rank_delta": 0
+      "rank_delta": 7
     },
     {
-      "rank": 60,
+      "rank": 53,
+      "ticker": "6613",
+      "name": "朋億*",
+      "market": "TPEx",
+      "industry": "廠務系統",
+      "industry_source": "chain",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 13.23,
+        "band": "mean ~ +1σ",
+        "upside_pct": -16.4,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 54,
+      "ticker": "6655",
+      "name": "科定",
+      "market": "TWSE",
+      "industry": "其他業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 24.65,
+        "band": "−1σ ~ mean",
+        "upside_pct": 5.0,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 55,
       "ticker": "6664",
       "name": "群翊",
       "market": "TPEx",
@@ -1792,17 +1642,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.37,
+        "multiple": 16.71,
         "band": "mean ~ +1σ",
-        "upside_pct": -6.55,
+        "upside_pct": -8.44,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 60,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 61,
+      "rank": 56,
       "ticker": "6834",
       "name": "天二科技",
       "market": "TWSE",
@@ -1822,17 +1672,17 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 5.27,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -55.52,
+        "multiple": 5.44,
+        "band": "> +2σ",
+        "upside_pct": -56.87,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 61,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 62,
+      "rank": 57,
       "ticker": "8021",
       "name": "尖點",
       "market": "TWSE",
@@ -1852,17 +1702,47 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 5.73,
+        "multiple": 5.79,
         "band": "mean ~ +1σ",
-        "upside_pct": -49.18,
+        "upside_pct": -49.59,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 62,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 63,
+      "rank": 58,
+      "ticker": "8070",
+      "name": "長華*",
+      "market": "TWSE",
+      "industry": "導線架 (Lead Frame)",
+      "industry_source": "chain",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PS",
+        "multiple": 0.15,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 16.33,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 59,
       "ticker": "8071",
       "name": "能率網通",
       "market": "TPEx",
@@ -1882,51 +1762,21 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.08,
-        "band": "< −2σ",
-        "upside_pct": 47.84,
+        "multiple": 1.19,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 34.43,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 63,
-      "rank_delta": 0
+      "rank_delta": 4
     },
     {
-      "rank": 64,
-      "ticker": "8284",
-      "name": "三竹",
+      "rank": 60,
+      "ticker": "8088",
+      "name": "品安",
       "market": "TPEx",
-      "industry": "資訊服務業",
-      "industry_source": "official",
-      "score": 7,
-      "grade": "A",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 9.91,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 25.85,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 64,
-      "rank_delta": 0
-    },
-    {
-      "rank": 65,
-      "ticker": "8299",
-      "name": "群聯",
-      "market": "TPEx",
-      "industry": "記憶體控制 IC (Ctrl)",
+      "industry": "記憶體模組 (Module)",
       "industry_source": "chain",
       "score": 7,
       "grade": "A",
@@ -1942,28 +1792,28 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 4.73,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 383.95,
+        "multiple": 10.75,
+        "band": "−1σ ~ mean",
+        "upside_pct": 305.64,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 65,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 66,
-      "ticker": "8415",
-      "name": "大國鋼",
+      "rank": 61,
+      "ticker": "8435",
+      "name": "鉅邁",
       "market": "TPEx",
-      "industry": "鋼鐵工業",
+      "industry": "其他業",
       "industry_source": "official",
       "score": 7,
       "grade": "A",
       "rules": {
         "F1": true,
-        "F2": true,
-        "F3": false,
+        "F2": false,
+        "F3": true,
         "F4": true,
         "F5": true,
         "F6": true,
@@ -1972,17 +1822,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 10.84,
-        "band": "−1σ ~ mean",
-        "upside_pct": 3.77,
-        "decision": "HOLD"
+        "multiple": 10.02,
+        "band": "< −2σ",
+        "upside_pct": 47.37,
+        "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 66,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 67,
+      "rank": 62,
       "ticker": "8921",
       "name": "沈氏",
       "market": "TPEx",
@@ -2002,14 +1852,164 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.49,
+        "multiple": 0.5,
         "band": "< −2σ",
-        "upside_pct": 72.95,
+        "upside_pct": 69.63,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 67,
-      "rank_delta": 0
+      "rank_delta": 5
+    },
+    {
+      "rank": 63,
+      "ticker": "8996",
+      "name": "高力",
+      "market": "TWSE",
+      "industry": "電機機械",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 72.27,
+        "band": "mean ~ +1σ",
+        "upside_pct": -14.11,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 64,
+      "ticker": "9902",
+      "name": "台火",
+      "market": "TWSE",
+      "industry": "其他業",
+      "industry_source": "official",
+      "score": 7,
+      "grade": "A",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PS",
+        "multiple": 3.57,
+        "band": "−1σ ~ mean",
+        "upside_pct": 51.92,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 65,
+      "ticker": "1210",
+      "name": "大成",
+      "market": "TWSE",
+      "industry": "食品工業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": false,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 12.44,
+        "band": "−1σ ~ mean",
+        "upside_pct": 24.05,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 66,
+      "ticker": "1309",
+      "name": "台達化",
+      "market": "TWSE",
+      "industry": "石化+塑化原料",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 0.8,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 33.57,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 67,
+      "ticker": "1319",
+      "name": "東陽",
+      "market": "TWSE",
+      "industry": "汽車工業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": false,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 10.95,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 64.69,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
       "rank": 68,
@@ -2032,9 +2032,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 12.88,
+        "multiple": 12.98,
         "band": "−1σ ~ mean",
-        "upside_pct": 18.46,
+        "upside_pct": 17.51,
         "decision": "HOLD"
       },
       "is_new": false,
@@ -2043,66 +2043,6 @@
     },
     {
       "rank": 69,
-      "ticker": "1536",
-      "name": "和大",
-      "market": "TWSE",
-      "industry": "汽車工業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 1.33,
-        "band": "< −2σ",
-        "upside_pct": 58.76,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 69,
-      "rank_delta": 0
-    },
-    {
-      "rank": 70,
-      "ticker": "1584",
-      "name": "精剛",
-      "market": "TPEx",
-      "industry": "其他業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 27.62,
-        "band": "−1σ ~ mean",
-        "upside_pct": 101.21,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 70,
-      "rank_delta": 0
-    },
-    {
-      "rank": 71,
       "ticker": "1802",
       "name": "台玻",
       "market": "TWSE",
@@ -2122,51 +2062,21 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 3.1,
+        "multiple": 3.41,
         "band": "+1σ ~ +2σ",
-        "upside_pct": -46.56,
+        "upside_pct": -51.32,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 71,
-      "rank_delta": 0
+      "rank_delta": 2
     },
     {
-      "rank": 72,
-      "ticker": "2114",
-      "name": "鑫永銓",
+      "rank": 70,
+      "ticker": "2030",
+      "name": "彰源",
       "market": "TWSE",
-      "industry": "橡膠製品",
-      "industry_source": "chain",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 12.81,
-        "band": "mean ~ +1σ",
-        "upside_pct": -98.88,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 72,
-      "rank_delta": 0
-    },
-    {
-      "rank": 73,
-      "ticker": "2258",
-      "name": "鴻華先進-創",
-      "market": "TWSE",
-      "industry": "汽車工業",
+      "industry": "鋼鐵工業",
       "industry_source": "official",
       "score": 6,
       "grade": "B",
@@ -2181,23 +2091,23 @@
         "F8": true
       },
       "valuation": {
-        "method": "PB",
-        "multiple": 4.65,
-        "band": "mean ~ +1σ",
-        "upside_pct": -7.03,
-        "decision": "SELL"
+        "method": "PE",
+        "multiple": 9.51,
+        "band": "−1σ ~ mean",
+        "upside_pct": 168.1,
+        "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 73,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 74,
-      "ticker": "2337",
-      "name": "旺宏",
+      "rank": 71,
+      "ticker": "2323",
+      "name": "中環",
       "market": "TWSE",
-      "industry": "NOR / NAND Flash 製造",
-      "industry_source": "chain",
+      "industry": "光電業",
+      "industry_source": "official",
       "score": 6,
       "grade": "B",
       "rules": {
@@ -2212,17 +2122,17 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.77,
-        "band": "−1σ ~ mean",
-        "upside_pct": 0.81,
-        "decision": "HOLD"
+        "multiple": 0.52,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 21.03,
+        "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 74,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 75,
+      "rank": 72,
       "ticker": "2344",
       "name": "華邦電",
       "market": "TWSE",
@@ -2244,20 +2154,20 @@
         "method": "PE",
         "multiple": 6.82,
         "band": "mean ~ +1σ",
-        "upside_pct": -3059.18,
+        "upside_pct": -3059.25,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 75,
-      "rank_delta": 0
+      "rank_delta": 3
     },
     {
-      "rank": 76,
-      "ticker": "2357",
-      "name": "華碩",
+      "rank": 73,
+      "ticker": "2441",
+      "name": "超豐",
       "market": "TWSE",
-      "industry": "電腦及週邊設備業",
-      "industry_source": "official",
+      "industry": "封裝測試代工 (OSAT)",
+      "industry_source": "chain",
       "score": 6,
       "grade": "B",
       "rules": {
@@ -2271,18 +2181,48 @@
         "F8": true
       },
       "valuation": {
-        "method": "PE",
-        "multiple": 9.18,
+        "method": "PS",
+        "multiple": 2.7,
         "band": "−1σ ~ mean",
-        "upside_pct": 130.79,
-        "decision": "BUY"
+        "upside_pct": 8.63,
+        "decision": "HOLD"
       },
-      "is_new": false,
-      "prev_rank": 76,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 77,
+      "rank": 74,
+      "ticker": "2459",
+      "name": "敦吉",
+      "market": "TWSE",
+      "industry": "機構",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 12.02,
+        "band": "mean ~ +1σ",
+        "upside_pct": -3.68,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 75,
       "ticker": "2464",
       "name": "盟立",
       "market": "TWSE",
@@ -2302,86 +2242,26 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 4.92,
+        "multiple": 5.3,
         "band": "+1σ ~ +2σ",
-        "upside_pct": -41.35,
+        "upside_pct": -45.43,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 77,
-      "rank_delta": 0
+      "rank_delta": 2
     },
     {
-      "rank": 78,
-      "ticker": "2480",
-      "name": "敦陽科",
+      "rank": 76,
+      "ticker": "2495",
+      "name": "普安",
       "market": "TWSE",
-      "industry": "資訊服務業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": false,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 20.22,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -16.42,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 78,
-      "rank_delta": 0
-    },
-    {
-      "rank": 79,
-      "ticker": "2484",
-      "name": "希華",
-      "market": "TWSE",
-      "industry": "頻率元件",
+      "industry": "System / Enterprise Storage",
       "industry_source": "chain",
       "score": 6,
       "grade": "B",
       "rules": {
         "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 30.4,
-        "band": "mean ~ +1σ",
-        "upside_pct": -12.74,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 79,
-      "rank_delta": 0
-    },
-    {
-      "rank": 80,
-      "ticker": "2615",
-      "name": "萬海",
-      "market": "TWSE",
-      "industry": "航運業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
         "F2": true,
         "F3": false,
         "F4": false,
@@ -2391,48 +2271,18 @@
         "F8": true
       },
       "valuation": {
-        "method": "PB",
-        "multiple": 0.93,
+        "method": "PE",
+        "multiple": 14.42,
         "band": "−1σ ~ mean",
-        "upside_pct": 22.47,
+        "upside_pct": 86.0,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 80,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 81,
-      "ticker": "2636",
-      "name": "台驊控股",
-      "market": "TWSE",
-      "industry": "航運業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": null,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 7.43,
-        "band": "mean ~ +1σ",
-        "upside_pct": -4.64,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 81,
-      "rank_delta": 0
-    },
-    {
-      "rank": 82,
+      "rank": 77,
       "ticker": "2705",
       "name": "六福",
       "market": "TWSE",
@@ -2452,17 +2302,47 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.54,
-        "band": "< −2σ",
-        "upside_pct": 25.84,
+        "multiple": 0.56,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 22.34,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 82,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 83,
+      "rank": 78,
+      "ticker": "3002",
+      "name": "歐格",
+      "market": "TWSE",
+      "industry": "電腦及週邊設備業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": -53.21,
+        "band": "−1σ ~ mean",
+        "upside_pct": -140.85,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 79,
       "ticker": "3037",
       "name": "欣興",
       "market": "TWSE",
@@ -2482,28 +2362,28 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 32.83,
+        "multiple": 32.88,
         "band": "−1σ ~ mean",
-        "upside_pct": 42.03,
+        "upside_pct": 41.82,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 83,
-      "rank_delta": 0
+      "rank_delta": 4
     },
     {
-      "rank": 84,
-      "ticker": "3088",
-      "name": "艾訊",
-      "market": "TPEx",
-      "industry": "電腦及週邊設備業",
+      "rank": 80,
+      "ticker": "3047",
+      "name": "訊舟",
+      "market": "TWSE",
+      "industry": "通信網路業",
       "industry_source": "official",
       "score": 6,
       "grade": "B",
       "rules": {
         "F1": true,
-        "F2": true,
-        "F3": false,
+        "F2": false,
+        "F3": true,
         "F4": false,
         "F5": true,
         "F6": true,
@@ -2511,48 +2391,18 @@
         "F8": true
       },
       "valuation": {
-        "method": "PE",
-        "multiple": 11.63,
-        "band": "−1σ ~ mean",
-        "upside_pct": 21.13,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 84,
-      "rank_delta": 0
-    },
-    {
-      "rank": 85,
-      "ticker": "3178",
-      "name": "公準",
-      "market": "TPEx",
-      "industry": "真空 / 精密零組件",
-      "industry_source": "chain",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
         "method": "PB",
-        "multiple": 2.31,
+        "multiple": 1.23,
         "band": "−1σ ~ mean",
-        "upside_pct": 20.92,
+        "upside_pct": 30.59,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 85,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 86,
+      "rank": 81,
       "ticker": "3224",
       "name": "三顧",
       "market": "TPEx",
@@ -2574,15 +2424,15 @@
         "method": "PB",
         "multiple": 1.67,
         "band": "< −2σ",
-        "upside_pct": 49.27,
+        "upside_pct": 49.44,
         "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 86,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 87,
+      "rank": 82,
       "ticker": "3264",
       "name": "欣銓",
       "market": "TPEx",
@@ -2602,28 +2452,28 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.49,
+        "multiple": 17.35,
         "band": "mean ~ +1σ",
-        "upside_pct": -10.7,
+        "upside_pct": -15.11,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 87,
-      "rank_delta": 0
+      "rank_delta": 5
     },
     {
-      "rank": 88,
-      "ticker": "3306",
-      "name": "鼎天",
-      "market": "TPEx",
-      "industry": "通信網路業",
+      "rank": 83,
+      "ticker": "3266",
+      "name": "昇陽",
+      "market": "TWSE",
+      "industry": "建材營造業",
       "industry_source": "official",
       "score": 6,
       "grade": "B",
       "rules": {
-        "F1": true,
+        "F1": false,
         "F2": false,
-        "F3": false,
+        "F3": true,
         "F4": true,
         "F5": true,
         "F6": true,
@@ -2632,47 +2482,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 11.82,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 218.55,
-        "decision": "BUY"
+        "multiple": 22.54,
+        "band": "mean ~ +1σ",
+        "upside_pct": -17.93,
+        "decision": "SELL"
       },
-      "is_new": false,
-      "prev_rank": 88,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 89,
-      "ticker": "3311",
-      "name": "閎暉",
-      "market": "TWSE",
-      "industry": "通信網路業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": false,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 20.39,
-        "band": "−1σ ~ mean",
-        "upside_pct": 45.08,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 89,
-      "rank_delta": 0
-    },
-    {
-      "rank": 90,
+      "rank": 84,
       "ticker": "3402",
       "name": "漢科",
       "market": "TPEx",
@@ -2692,59 +2512,29 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.61,
+        "multiple": 13.93,
         "band": "−1σ ~ mean",
-        "upside_pct": 3.05,
+        "upside_pct": 0.74,
         "decision": "HOLD"
       },
       "is_new": false,
       "prev_rank": 90,
-      "rank_delta": 0
+      "rank_delta": 6
     },
     {
-      "rank": 91,
-      "ticker": "3444",
-      "name": "利機",
+      "rank": 85,
+      "ticker": "3537",
+      "name": "堡達",
       "market": "TPEx",
-      "industry": "半導體通路（含設備與材料）",
+      "industry": "被動元件通路",
       "industry_source": "chain",
       "score": 6,
       "grade": "B",
       "rules": {
-        "F1": false,
+        "F1": true,
         "F2": true,
         "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 2.46,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 32.42,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 91,
-      "rank_delta": 0
-    },
-    {
-      "rank": 92,
-      "ticker": "3611",
-      "name": "鼎翰",
-      "market": "TPEx",
-      "industry": "電腦及週邊設備業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
+        "F4": false,
         "F5": true,
         "F6": true,
         "F7": true,
@@ -2752,17 +2542,17 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 8.76,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 25.56,
+        "multiple": 9.59,
+        "band": "−1σ ~ mean",
+        "upside_pct": 51.42,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 92,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 93,
+      "rank": 86,
       "ticker": "3693",
       "name": "營邦",
       "market": "TPEx",
@@ -2782,49 +2572,19 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 21.38,
+        "multiple": 21.78,
         "band": "mean ~ +1σ",
-        "upside_pct": -1.07,
+        "upside_pct": -2.92,
         "decision": "SELL"
       },
       "is_new": false,
       "prev_rank": 93,
-      "rank_delta": 0
+      "rank_delta": 7
     },
     {
-      "rank": 94,
-      "ticker": "4173",
-      "name": "久裕",
-      "market": "TPEx",
-      "industry": "生技醫療業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": false,
-        "F2": true,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 21.4,
-        "band": "mean ~ +1σ",
-        "upside_pct": -0.01,
-        "decision": "SELL"
-      },
-      "is_new": false,
-      "prev_rank": 94,
-      "rank_delta": 0
-    },
-    {
-      "rank": 95,
-      "ticker": "4502",
-      "name": "健信",
+      "rank": 87,
+      "ticker": "4538",
+      "name": "大詠城",
       "market": "TPEx",
       "industry": "電機機械",
       "industry_source": "official",
@@ -2842,141 +2602,231 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.66,
-        "band": "−1σ ~ mean",
-        "upside_pct": 53.91,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 95,
-      "rank_delta": 0
-    },
-    {
-      "rank": 96,
-      "ticker": "4545",
-      "name": "銘鈺",
-      "market": "TWSE",
-      "industry": "電子零組件業",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
-        "multiple": 1.26,
-        "band": "−1σ ~ mean",
-        "upside_pct": 24.54,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 96,
-      "rank_delta": 0
-    },
-    {
-      "rank": 97,
-      "ticker": "4702",
-      "name": "中美實",
-      "market": "TPEx",
-      "industry": "居家生活",
-      "industry_source": "official",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": true,
-        "F4": false,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 3.61,
-        "band": "−1σ ~ mean",
-        "upside_pct": 333.52,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 97,
-      "rank_delta": 0
-    },
-    {
-      "rank": 98,
-      "ticker": "4951",
-      "name": "精拓科",
-      "market": "TPEx",
-      "industry": "輸出入介面 IC (I/O)",
-      "industry_source": "chain",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": true,
-        "F4": false,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PE",
-        "multiple": 11.75,
-        "band": "−1σ ~ mean",
-        "upside_pct": 41.68,
-        "decision": "BUY"
-      },
-      "is_new": false,
-      "prev_rank": 98,
-      "rank_delta": 0
-    },
-    {
-      "rank": 99,
-      "ticker": "4976",
-      "name": "佳凌",
-      "market": "TWSE",
-      "industry": "成像光學元件",
-      "industry_source": "chain",
-      "score": 6,
-      "grade": "B",
-      "rules": {
-        "F1": true,
-        "F2": false,
-        "F3": false,
-        "F4": true,
-        "F5": true,
-        "F6": true,
-        "F7": true,
-        "F8": true
-      },
-      "valuation": {
-        "method": "PB",
         "multiple": null,
         "band": null,
         "upside_pct": null,
         "decision": "HOLD"
       },
-      "is_new": false,
-      "prev_rank": 99,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     },
     {
-      "rank": 100,
-      "ticker": "4989",
-      "name": "榮科",
+      "rank": 88,
+      "ticker": "4906",
+      "name": "正文",
       "market": "TWSE",
-      "industry": "銅箔",
+      "industry": "通信網路業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": false,
+        "F3": true,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 1.32,
+        "band": "+1σ ~ +2σ",
+        "upside_pct": -18.87,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 89,
+      "ticker": "4908",
+      "name": "前鼎",
+      "market": "TPEx",
+      "industry": "光通訊元件 (Optical Component)",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": true,
+        "F4": false,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 51.07,
+        "band": "mean ~ +1σ",
+        "upside_pct": -32.0,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 90,
+      "ticker": "5009",
+      "name": "榮剛",
+      "market": "TPEx",
+      "industry": "鋼鐵工業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 11.66,
+        "band": "−1σ ~ mean",
+        "upside_pct": 5.43,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 91,
+      "ticker": "5015",
+      "name": "華祺",
+      "market": "TPEx",
+      "industry": "鋼鐵工業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 1.11,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 37.32,
+        "decision": "BUY"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 92,
+      "ticker": "5292",
+      "name": "華懋",
+      "market": "TWSE",
+      "industry": "綠能環保",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 18.73,
+        "band": "mean ~ +1σ",
+        "upside_pct": -13.17,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 93,
+      "ticker": "5392",
+      "name": "能率",
+      "market": "TPEx",
+      "industry": "光電業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PB",
+        "multiple": 0.99,
+        "band": "mean ~ +1σ",
+        "upside_pct": -4.56,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 94,
+      "ticker": "5536",
+      "name": "聖暉*",
+      "market": "TPEx",
+      "industry": "廠務系統",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "F4": false,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 16.32,
+        "band": "mean ~ +1σ",
+        "upside_pct": -0.96,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 95,
+      "ticker": "6108",
+      "name": "競國",
+      "market": "TWSE",
+      "industry": "硬板 / 多層板",
       "industry_source": "chain",
       "score": 6,
       "grade": "B",
@@ -2991,18 +2841,173 @@
         "F8": true
       },
       "valuation": {
-        "method": "PS",
-        "multiple": 1.94,
+        "method": "PB",
+        "multiple": 1.18,
+        "band": "> +2σ",
+        "upside_pct": -29.97,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 96,
+      "ticker": "6182",
+      "name": "合晶",
+      "market": "TPEx",
+      "industry": "矽晶圓",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 211.61,
         "band": "−1σ ~ mean",
-        "upside_pct": 27.81,
+        "upside_pct": 55.81,
         "decision": "BUY"
       },
-      "is_new": false,
-      "prev_rank": 100,
-      "rank_delta": 0
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 97,
+      "ticker": "6185",
+      "name": "幃翔",
+      "market": "TPEx",
+      "industry": "電子零組件業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": -69.06,
+        "band": "−1σ ~ mean",
+        "upside_pct": -132.87,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 98,
+      "ticker": "6234",
+      "name": "高僑",
+      "market": "TPEx",
+      "industry": "光電業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": false,
+        "F2": true,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 51.31,
+        "band": "−1σ ~ mean",
+        "upside_pct": 11.78,
+        "decision": "HOLD"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 99,
+      "ticker": "6248",
+      "name": "沛波",
+      "market": "TPEx",
+      "industry": "鋼鐵工業",
+      "industry_source": "official",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "F4": true,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 11.01,
+        "band": "mean ~ +1σ",
+        "upside_pct": -5.08,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
+    },
+    {
+      "rank": 100,
+      "ticker": "6271",
+      "name": "同欣電",
+      "market": "TWSE",
+      "industry": "封裝測試代工 (OSAT)",
+      "industry_source": "chain",
+      "score": 6,
+      "grade": "B",
+      "rules": {
+        "F1": true,
+        "F2": false,
+        "F3": true,
+        "F4": false,
+        "F5": true,
+        "F6": true,
+        "F7": true,
+        "F8": true
+      },
+      "valuation": {
+        "method": "PE",
+        "multiple": 21.16,
+        "band": "mean ~ +1σ",
+        "upside_pct": -17.08,
+        "decision": "SELL"
+      },
+      "is_new": true,
+      "prev_rank": null,
+      "rank_delta": null
     }
   ],
   "history": [
+    {
+      "date": "2026-12-10",
+      "top_n": 100,
+      "new_count": 53
+    },
     {
       "date": "2026-12-09",
       "top_n": 100,
@@ -3145,11 +3150,6 @@
     },
     {
       "date": "2026-10-30",
-      "top_n": 100,
-      "new_count": 0
-    },
-    {
-      "date": "2026-10-29",
       "top_n": 100,
       "new_count": 0
     }
