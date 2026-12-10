@@ -1,5 +1,5 @@
 {
-  "latest_date": "2026-12-08",
+  "latest_date": "2026-12-09",
   "thresholds": {
     "flat": 0.0,
     "normal": 0.5,
@@ -8,28 +8,20 @@
   "spread_2y": {
     "label": "10Y - 2Y",
     "latest": {
-      "spread": 0.18,
+      "spread": 0.14,
       "rating": "flat",
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     }
   },
   "spread_3m": {
     "label": "10Y - 3M",
     "latest": {
-      "spread": 0.64,
+      "spread": 0.54,
       "rating": "normal",
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     }
   },
   "series": [
-    {
-      "date": "2023-12-06",
-      "dgs10": 4.12,
-      "dgs2": 4.6,
-      "dgs3mo": 5.45,
-      "spread_2y": -0.48,
-      "spread_3m": -1.33
-    },
     {
       "date": "2023-12-07",
       "dgs10": 4.14,
@@ -6021,6 +6013,14 @@
       "dgs3mo": 4.37,
       "spread_2y": 0.18,
       "spread_3m": 0.64
+    },
+    {
+      "date": "2026-12-09",
+      "dgs10": 4.92,
+      "dgs2": 4.78,
+      "dgs3mo": 4.38,
+      "spread_2y": 0.14,
+      "spread_3m": 0.54
     }
   ]
 }
