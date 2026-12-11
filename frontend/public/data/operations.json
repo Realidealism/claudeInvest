@@ -1,51 +1,255 @@
 {
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-11",
   "signals": {
     "pick": [],
-    "touch": [],
+    "touch": [
+      {
+        "ticker": "4583",
+        "name": "台灣精銳",
+        "market": "TWSE",
+        "turnover": 80061808.0,
+        "streak": 1
+      }
+    ],
     "buy": [
       {
-        "ticker": "4105",
-        "name": "東洋",
+        "ticker": "3285",
+        "name": "微端",
         "market": "TPEx",
-        "turnover": 272160544.0,
-        "streak": 1
-      },
-      {
-        "ticker": "8272",
-        "name": "全景軟體",
-        "market": "TPEx",
-        "turnover": 176565184.0,
-        "streak": 2
-      },
-      {
-        "ticker": "2597",
-        "name": "潤弘",
-        "market": "TWSE",
-        "turnover": 171650624.0,
-        "streak": 1
-      },
-      {
-        "ticker": "1229",
-        "name": "聯華",
-        "market": "TWSE",
-        "turnover": 170173904.0,
-        "streak": 1
-      },
-      {
-        "ticker": "1232",
-        "name": "大統益",
-        "market": "TWSE",
-        "turnover": 84799136.0,
+        "turnover": 123019824.0,
         "streak": 1
       }
     ],
     "sell": [
       {
-        "ticker": "3535",
-        "name": "晶彩科",
+        "ticker": "2317",
+        "name": "鴻海",
         "market": "TWSE",
-        "turnover": 84478304.0,
+        "turnover": 7112061440.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3260",
+        "name": "威剛",
+        "market": "TPEx",
+        "turnover": 1079867136.0,
+        "streak": 1
+      },
+      {
+        "ticker": "5289",
+        "name": "宜鼎",
+        "market": "TPEx",
+        "turnover": 851828352.0,
+        "streak": 1
+      },
+      {
+        "ticker": "1101",
+        "name": "台泥",
+        "market": "TWSE",
+        "turnover": 781351680.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3034",
+        "name": "聯詠",
+        "market": "TWSE",
+        "turnover": 720480640.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6182",
+        "name": "合晶",
+        "market": "TPEx",
+        "turnover": 614715584.0,
+        "streak": 1
+      },
+      {
+        "ticker": "5269",
+        "name": "祥碩",
+        "market": "TWSE",
+        "turnover": 369286464.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2347",
+        "name": "聯強",
+        "market": "TWSE",
+        "turnover": 354834624.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3680",
+        "name": "家登",
+        "market": "TPEx",
+        "turnover": 276240064.0,
+        "streak": 1
+      },
+      {
+        "ticker": "1504",
+        "name": "東元",
+        "market": "TWSE",
+        "turnover": 262273664.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6789",
+        "name": "采鈺",
+        "market": "TWSE",
+        "turnover": 252608096.0,
+        "streak": 1
+      },
+      {
+        "ticker": "4927",
+        "name": "泰鼎-KY",
+        "market": "TWSE",
+        "turnover": 249562704.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2486",
+        "name": "一詮",
+        "market": "TWSE",
+        "turnover": 241152384.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3211",
+        "name": "順達",
+        "market": "TPEx",
+        "turnover": 195241216.0,
+        "streak": 1
+      },
+      {
+        "ticker": "1717",
+        "name": "長興",
+        "market": "TWSE",
+        "turnover": 156126656.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2351",
+        "name": "順德",
+        "market": "TWSE",
+        "turnover": 143728272.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2645",
+        "name": "長榮航太",
+        "market": "TWSE",
+        "turnover": 134252416.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2476",
+        "name": "鉅祥",
+        "market": "TWSE",
+        "turnover": 106049448.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2439",
+        "name": "美律",
+        "market": "TWSE",
+        "turnover": 93478064.0,
+        "streak": 1
+      },
+      {
+        "ticker": "7822",
+        "name": "倍利科",
+        "market": "TWSE",
+        "turnover": 90658136.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2329",
+        "name": "華泰",
+        "market": "TWSE",
+        "turnover": 81445864.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3219",
+        "name": "倚強科",
+        "market": "TPEx",
+        "turnover": 67485704.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3675",
+        "name": "德微",
+        "market": "TPEx",
+        "turnover": 58420792.0,
+        "streak": 1
+      },
+      {
+        "ticker": "1727",
+        "name": "中華化",
+        "market": "TWSE",
+        "turnover": 50370608.0,
+        "streak": 1
+      },
+      {
+        "ticker": "8110",
+        "name": "華東",
+        "market": "TWSE",
+        "turnover": 45869152.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2406",
+        "name": "國碩",
+        "market": "TWSE",
+        "turnover": 42764008.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6138",
+        "name": "茂達",
+        "market": "TPEx",
+        "turnover": 42489060.0,
+        "streak": 1
+      },
+      {
+        "ticker": "1609",
+        "name": "大亞",
+        "market": "TWSE",
+        "turnover": 40199544.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2402",
+        "name": "毅嘉",
+        "market": "TWSE",
+        "turnover": 37306756.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6438",
+        "name": "迅得",
+        "market": "TWSE",
+        "turnover": 37300552.0,
+        "streak": 1
+      },
+      {
+        "ticker": "8091",
+        "name": "翔名",
+        "market": "TPEx",
+        "turnover": 35925876.0,
+        "streak": 1
+      },
+      {
+        "ticker": "4720",
+        "name": "德淵",
+        "market": "TWSE",
+        "turnover": 29981016.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6861",
+        "name": "睿生光電",
+        "market": "TWSE",
+        "turnover": 27325580.0,
         "streak": 1
       }
     ],

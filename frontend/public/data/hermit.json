@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-11",
   "picks": [
     {
       "rank": 1,
@@ -22,9 +22,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.87,
+        "multiple": 18.8,
         "band": "mean ~ +1σ",
-        "upside_pct": -33.24,
+        "upside_pct": -25.84,
         "decision": "SELL"
       },
       "is_new": false,
@@ -52,14 +52,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 42.52,
+        "multiple": 38.45,
         "band": "mean ~ +1σ",
-        "upside_pct": -22.71,
+        "upside_pct": -14.49,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 3,
-      "rank_delta": 1
+      "prev_rank": 2,
+      "rank_delta": 0
     },
     {
       "rank": 3,
@@ -82,14 +82,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.55,
+        "multiple": 12.69,
         "band": "−1σ ~ mean",
-        "upside_pct": 12.56,
-        "decision": "HOLD"
+        "upside_pct": 20.24,
+        "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 3,
+      "rank_delta": 0
     },
     {
       "rank": 4,
@@ -112,10 +112,10 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 28.25,
+        "multiple": 25.47,
         "band": "−1σ ~ mean",
-        "upside_pct": 12.5,
-        "decision": "HOLD"
+        "upside_pct": 24.84,
+        "decision": "BUY"
       },
       "is_new": false,
       "prev_rank": 4,
@@ -142,14 +142,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.25,
+        "multiple": 18.24,
         "band": "−1σ ~ mean",
-        "upside_pct": 38.47,
+        "upside_pct": 53.76,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 5,
+      "rank_delta": 0
     },
     {
       "rank": 6,
@@ -172,14 +172,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 92.96,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -38.18,
+        "multiple": 86.04,
+        "band": "mean ~ +1σ",
+        "upside_pct": -33.17,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 6,
+      "rank_delta": 0
     },
     {
       "rank": 7,
@@ -202,14 +202,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 9.89,
+        "multiple": 9.27,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 38.44,
+        "upside_pct": 47.75,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 7,
+      "rank_delta": 0
     },
     {
       "rank": 8,
@@ -232,14 +232,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 30.54,
+        "multiple": 27.92,
         "band": "mean ~ +1σ",
-        "upside_pct": -33.62,
+        "upside_pct": -27.33,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 5,
-      "rank_delta": -3
+      "prev_rank": 8,
+      "rank_delta": 0
     },
     {
       "rank": 9,
@@ -262,14 +262,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 53.22,
+        "multiple": 47.92,
         "band": "−1σ ~ mean",
-        "upside_pct": 205.1,
+        "upside_pct": 238.86,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 9,
+      "rank_delta": 0
     },
     {
       "rank": 10,
@@ -292,14 +292,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 14.88,
+        "multiple": 14.21,
         "band": "−1σ ~ mean",
-        "upside_pct": 74.86,
+        "upside_pct": 88.14,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 10,
+      "rank_delta": 0
     },
     {
       "rank": 11,
@@ -322,14 +322,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 77.41,
+        "multiple": 69.7,
         "band": "mean ~ +1σ",
-        "upside_pct": -43.52,
+        "upside_pct": -37.22,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 8,
-      "rank_delta": -3
+      "prev_rank": 11,
+      "rank_delta": 0
     },
     {
       "rank": 12,
@@ -352,14 +352,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 35.55,
-        "band": "mean ~ +1σ",
-        "upside_pct": -6.32,
-        "decision": "SELL"
+        "multiple": 32.04,
+        "band": "−1σ ~ mean",
+        "upside_pct": 3.97,
+        "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 10,
-      "rank_delta": -2
+      "prev_rank": 12,
+      "rank_delta": 0
     },
     {
       "rank": 13,
@@ -382,14 +382,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.48,
+        "multiple": 16.86,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 15.6,
+        "upside_pct": 12.97,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 13,
+      "rank_delta": 0
     },
     {
       "rank": 14,
@@ -412,14 +412,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 23.11,
+        "multiple": 20.81,
         "band": "mean ~ +1σ",
-        "upside_pct": -2088.12,
+        "upside_pct": -2306.99,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 11,
-      "rank_delta": -3
+      "prev_rank": 14,
+      "rank_delta": 0
     },
     {
       "rank": 15,
@@ -442,14 +442,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.89,
+        "multiple": 19.89,
         "band": "−1σ ~ mean",
-        "upside_pct": 2.43,
+        "upside_pct": 7.58,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 15,
+      "rank_delta": 0
     },
     {
       "rank": 16,
@@ -472,14 +472,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 51.62,
+        "multiple": 46.62,
         "band": "mean ~ +1σ",
-        "upside_pct": -27.51,
+        "upside_pct": -19.7,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 14,
-      "rank_delta": -2
+      "prev_rank": 16,
+      "rank_delta": 0
     },
     {
       "rank": 17,
@@ -502,14 +502,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 7.98,
+        "multiple": 8.04,
         "band": "< −2σ",
-        "upside_pct": 29.55,
+        "upside_pct": 28.53,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 17,
+      "rank_delta": 0
     },
     {
       "rank": 18,
@@ -532,9 +532,9 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 36.17,
+        "multiple": 32.6,
         "band": "−1σ ~ mean",
-        "upside_pct": 2.58,
+        "upside_pct": 13.83,
         "decision": "HOLD"
       },
       "is_new": false,
@@ -562,14 +562,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 4.36,
+        "multiple": 4.47,
         "band": "> +2σ",
-        "upside_pct": -60.25,
+        "upside_pct": -61.09,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 20,
-      "rank_delta": 1
+      "prev_rank": 19,
+      "rank_delta": 0
     },
     {
       "rank": 20,
@@ -592,14 +592,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 23.07,
+        "multiple": 21.02,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 31.6,
+        "upside_pct": 44.4,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 23,
-      "rank_delta": 3
+      "prev_rank": 20,
+      "rank_delta": 0
     },
     {
       "rank": 21,
@@ -622,14 +622,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 21.36,
+        "multiple": 19.48,
         "band": "−1σ ~ mean",
-        "upside_pct": 59.34,
+        "upside_pct": 74.69,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 24,
-      "rank_delta": 3
+      "prev_rank": 21,
+      "rank_delta": 0
     },
     {
       "rank": 22,
@@ -652,14 +652,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 34.07,
+        "multiple": 32.81,
         "band": "mean ~ +1σ",
-        "upside_pct": -9.7,
+        "upside_pct": -6.23,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 26,
-      "rank_delta": 4
+      "prev_rank": 22,
+      "rank_delta": 0
     },
     {
       "rank": 23,
@@ -682,14 +682,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 1.74,
+        "multiple": 1.58,
         "band": "−1σ ~ mean",
-        "upside_pct": 24.96,
+        "upside_pct": 37.95,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 27,
-      "rank_delta": 4
+      "prev_rank": 23,
+      "rank_delta": 0
     },
     {
       "rank": 24,
@@ -712,14 +712,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 85.37,
+        "multiple": 77.13,
         "band": "−1σ ~ mean",
-        "upside_pct": 115.94,
+        "upside_pct": 139.02,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 28,
-      "rank_delta": 4
+      "prev_rank": 24,
+      "rank_delta": 0
     },
     {
       "rank": 25,
@@ -742,14 +742,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 5.4,
+        "multiple": 5.28,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 422.65,
+        "upside_pct": 433.46,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 30,
-      "rank_delta": 5
+      "prev_rank": 25,
+      "rank_delta": 0
     },
     {
       "rank": 26,
@@ -772,14 +772,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 14.08,
+        "multiple": 13.2,
         "band": "mean ~ +1σ",
-        "upside_pct": -822.85,
+        "upside_pct": -870.57,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 31,
-      "rank_delta": 5
+      "prev_rank": 26,
+      "rank_delta": 0
     },
     {
       "rank": 27,
@@ -802,14 +802,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 20.16,
+        "multiple": 19.49,
         "band": "mean ~ +1σ",
-        "upside_pct": -18.93,
+        "upside_pct": -16.09,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 33,
-      "rank_delta": 6
+      "prev_rank": 27,
+      "rank_delta": 0
     },
     {
       "rank": 28,
@@ -832,14 +832,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 17.46,
+        "multiple": 16.25,
         "band": "mean ~ +1σ",
-        "upside_pct": -15.44,
+        "upside_pct": -9.1,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 28,
+      "rank_delta": 0
     },
     {
       "rank": 29,
@@ -862,14 +862,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 22.83,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 7.69,
+        "multiple": 23.1,
+        "band": "−1σ ~ mean",
+        "upside_pct": 6.42,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 29,
+      "rank_delta": 0
     },
     {
       "rank": 30,
@@ -892,14 +892,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 50.91,
+        "multiple": 45.83,
         "band": "mean ~ +1σ",
-        "upside_pct": -15.48,
+        "upside_pct": -6.16,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 30,
+      "rank_delta": 0
     },
     {
       "rank": 31,
@@ -922,14 +922,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.74,
+        "multiple": 1.69,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 22.29,
+        "upside_pct": 25.81,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 31,
+      "rank_delta": 0
     },
     {
       "rank": 32,
@@ -952,14 +952,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 48.72,
+        "multiple": 43.85,
         "band": "−1σ ~ mean",
-        "upside_pct": 207.14,
+        "upside_pct": 241.28,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 34,
-      "rank_delta": 2
+      "prev_rank": 32,
+      "rank_delta": 0
     },
     {
       "rank": 33,
@@ -982,14 +982,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 9.7,
+        "multiple": 9.24,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 68.56,
+        "upside_pct": 77.03,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 33,
+      "rank_delta": 0
     },
     {
       "rank": 34,
@@ -1012,14 +1012,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.07,
+        "multiple": 12.5,
         "band": "−1σ ~ mean",
-        "upside_pct": 16.93,
-        "decision": "HOLD"
+        "upside_pct": 22.3,
+        "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 34,
+      "rank_delta": 0
     },
     {
       "rank": 35,
@@ -1042,14 +1042,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 31.36,
+        "multiple": 28.35,
         "band": "−1σ ~ mean",
-        "upside_pct": 55.22,
+        "upside_pct": 71.74,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 38,
-      "rank_delta": 3
+      "prev_rank": 35,
+      "rank_delta": 0
     },
     {
       "rank": 36,
@@ -1072,14 +1072,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 30.0,
+        "multiple": 31.04,
         "band": "−1σ ~ mean",
-        "upside_pct": 204.41,
+        "upside_pct": 192.37,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 39,
-      "rank_delta": 3
+      "prev_rank": 36,
+      "rank_delta": 0
     },
     {
       "rank": 37,
@@ -1102,14 +1102,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 22.0,
+        "multiple": 19.82,
         "band": "−1σ ~ mean",
-        "upside_pct": 2.98,
+        "upside_pct": 14.33,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 37,
+      "rank_delta": 0
     },
     {
       "rank": 38,
@@ -1132,14 +1132,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 3.48,
+        "multiple": 3.26,
         "band": "−1σ ~ mean",
-        "upside_pct": 40.1,
+        "upside_pct": 49.31,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 41,
-      "rank_delta": 3
+      "prev_rank": 38,
+      "rank_delta": 0
     },
     {
       "rank": 39,
@@ -1162,14 +1162,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 4.01,
+        "multiple": 3.79,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 36.13,
+        "upside_pct": 44.0,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 39,
+      "rank_delta": 0
     },
     {
       "rank": 40,
@@ -1192,14 +1192,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.54,
+        "multiple": 16.49,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 141.74,
+        "upside_pct": 142.15,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 40,
+      "rank_delta": 0
     },
     {
       "rank": 41,
@@ -1222,14 +1222,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 6.74,
+        "multiple": 6.59,
         "band": "−1σ ~ mean",
-        "upside_pct": 451.36,
+        "upside_pct": 463.74,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 44,
-      "rank_delta": 3
+      "prev_rank": 41,
+      "rank_delta": 0
     },
     {
       "rank": 42,
@@ -1252,14 +1252,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 73.78,
+        "multiple": 66.41,
         "band": "−1σ ~ mean",
-        "upside_pct": 8.86,
-        "decision": "HOLD"
+        "upside_pct": 20.89,
+        "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 48,
-      "rank_delta": 6
+      "prev_rank": 42,
+      "rank_delta": 0
     },
     {
       "rank": 43,
@@ -1282,14 +1282,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 123.59,
-        "band": "mean ~ +1σ",
-        "upside_pct": -4.2,
-        "decision": "SELL"
+        "multiple": 115.26,
+        "band": "−1σ ~ mean",
+        "upside_pct": 2.67,
+        "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 49,
-      "rank_delta": 6
+      "prev_rank": 43,
+      "rank_delta": 0
     },
     {
       "rank": 44,
@@ -1312,14 +1312,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 33.97,
+        "multiple": 31.37,
         "band": "−1σ ~ mean",
-        "upside_pct": 419.39,
+        "upside_pct": 462.21,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 50,
-      "rank_delta": 6
+      "prev_rank": 44,
+      "rank_delta": 0
     },
     {
       "rank": 45,
@@ -1342,14 +1342,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.61,
+        "multiple": 12.51,
         "band": "−1σ ~ mean",
-        "upside_pct": 5.47,
+        "upside_pct": 14.7,
         "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 52,
-      "rank_delta": 7
+      "prev_rank": 45,
+      "rank_delta": 0
     },
     {
       "rank": 46,
@@ -1372,14 +1372,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 0.53,
+        "multiple": 0.52,
         "band": "< −2σ",
-        "upside_pct": 29.14,
+        "upside_pct": 31.6,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 46,
+      "rank_delta": 0
     },
     {
       "rank": 47,
@@ -1402,14 +1402,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 2.32,
+        "multiple": 2.4,
         "band": "mean ~ +1σ",
-        "upside_pct": -2.41,
+        "upside_pct": -5.61,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 53,
-      "rank_delta": 6
+      "prev_rank": 47,
+      "rank_delta": 0
     },
     {
       "rank": 48,
@@ -1432,14 +1432,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 36.77,
-        "band": "mean ~ +1σ",
-        "upside_pct": -4.79,
-        "decision": "SELL"
+        "multiple": 33.12,
+        "band": "−1σ ~ mean",
+        "upside_pct": 5.75,
+        "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 55,
-      "rank_delta": 7
+      "prev_rank": 48,
+      "rank_delta": 0
     },
     {
       "rank": 49,
@@ -1462,14 +1462,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 15.63,
-        "band": "mean ~ +1σ",
-        "upside_pct": -2.07,
-        "decision": "SELL"
+        "multiple": 14.14,
+        "band": "−1σ ~ mean",
+        "upside_pct": 8.33,
+        "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 56,
-      "rank_delta": 7
+      "prev_rank": 49,
+      "rank_delta": 0
     },
     {
       "rank": 50,
@@ -1492,14 +1492,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.26,
-        "band": "−1σ ~ mean",
-        "upside_pct": 28.84,
+        "multiple": 1.21,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 34.15,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 50,
+      "rank_delta": 0
     },
     {
       "rank": 51,
@@ -1522,14 +1522,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 46.48,
+        "multiple": 41.86,
         "band": "−1σ ~ mean",
-        "upside_pct": 70.36,
+        "upside_pct": 89.19,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 57,
-      "rank_delta": 6
+      "prev_rank": 51,
+      "rank_delta": 0
     },
     {
       "rank": 52,
@@ -1552,14 +1552,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 24.41,
+        "multiple": 22.8,
         "band": "mean ~ +1σ",
-        "upside_pct": -17.49,
+        "upside_pct": -11.66,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 59,
-      "rank_delta": 7
+      "prev_rank": 52,
+      "rank_delta": 0
     },
     {
       "rank": 53,
@@ -1582,14 +1582,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.23,
+        "multiple": 12.61,
         "band": "mean ~ +1σ",
-        "upside_pct": -16.4,
+        "upside_pct": -12.28,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 53,
+      "rank_delta": 0
     },
     {
       "rank": 54,
@@ -1612,14 +1612,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 24.65,
+        "multiple": 24.12,
         "band": "−1σ ~ mean",
-        "upside_pct": 5.0,
+        "upside_pct": 7.33,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 54,
+      "rank_delta": 0
     },
     {
       "rank": 55,
@@ -1642,14 +1642,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.71,
+        "multiple": 15.77,
         "band": "mean ~ +1σ",
-        "upside_pct": -8.44,
+        "upside_pct": -2.99,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 60,
-      "rank_delta": 5
+      "prev_rank": 55,
+      "rank_delta": 0
     },
     {
       "rank": 56,
@@ -1672,14 +1672,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 5.44,
-        "band": "> +2σ",
-        "upside_pct": -56.87,
+        "multiple": 4.96,
+        "band": "+1σ ~ +2σ",
+        "upside_pct": -52.62,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 61,
-      "rank_delta": 5
+      "prev_rank": 56,
+      "rank_delta": 0
     },
     {
       "rank": 57,
@@ -1702,14 +1702,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 5.79,
+        "multiple": 5.21,
         "band": "mean ~ +1σ",
-        "upside_pct": -49.59,
+        "upside_pct": -43.95,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 62,
-      "rank_delta": 5
+      "prev_rank": 57,
+      "rank_delta": 0
     },
     {
       "rank": 58,
@@ -1732,14 +1732,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 0.15,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 16.33,
-        "decision": "HOLD"
+        "multiple": 0.14,
+        "band": "< −2σ",
+        "upside_pct": 21.65,
+        "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 58,
+      "rank_delta": 0
     },
     {
       "rank": 59,
@@ -1762,14 +1762,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.19,
+        "multiple": 1.12,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 34.43,
+        "upside_pct": 42.16,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 63,
-      "rank_delta": 4
+      "prev_rank": 59,
+      "rank_delta": 0
     },
     {
       "rank": 60,
@@ -1792,14 +1792,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 10.75,
+        "multiple": 11.57,
         "band": "−1σ ~ mean",
-        "upside_pct": 305.64,
+        "upside_pct": 276.86,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 60,
+      "rank_delta": 0
     },
     {
       "rank": 61,
@@ -1822,14 +1822,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 10.02,
+        "multiple": 9.9,
         "band": "< −2σ",
-        "upside_pct": 47.37,
+        "upside_pct": 49.07,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 61,
+      "rank_delta": 0
     },
     {
       "rank": 62,
@@ -1854,12 +1854,12 @@
         "method": "PB",
         "multiple": 0.5,
         "band": "< −2σ",
-        "upside_pct": 69.63,
+        "upside_pct": 70.87,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 67,
-      "rank_delta": 5
+      "prev_rank": 62,
+      "rank_delta": 0
     },
     {
       "rank": 63,
@@ -1882,14 +1882,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 72.27,
+        "multiple": 68.07,
         "band": "mean ~ +1σ",
-        "upside_pct": -14.11,
+        "upside_pct": -8.77,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 63,
+      "rank_delta": 0
     },
     {
       "rank": 64,
@@ -1912,14 +1912,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 3.57,
+        "multiple": 3.51,
         "band": "−1σ ~ mean",
-        "upside_pct": 51.92,
+        "upside_pct": 54.49,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 64,
+      "rank_delta": 0
     },
     {
       "rank": 65,
@@ -1942,14 +1942,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 12.44,
+        "multiple": 12.49,
         "band": "−1σ ~ mean",
-        "upside_pct": 24.05,
+        "upside_pct": 23.54,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 65,
+      "rank_delta": 0
     },
     {
       "rank": 66,
@@ -1972,14 +1972,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.8,
+        "multiple": 0.77,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 33.57,
+        "upside_pct": 38.97,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 66,
+      "rank_delta": 0
     },
     {
       "rank": 67,
@@ -2002,14 +2002,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 10.95,
+        "multiple": 10.65,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 64.69,
+        "upside_pct": 69.12,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 67,
+      "rank_delta": 0
     },
     {
       "rank": 68,
@@ -2034,7 +2034,7 @@
         "method": "PE",
         "multiple": 12.98,
         "band": "−1σ ~ mean",
-        "upside_pct": 17.51,
+        "upside_pct": 17.69,
         "decision": "HOLD"
       },
       "is_new": false,
@@ -2062,14 +2062,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 3.41,
+        "multiple": 3.16,
         "band": "+1σ ~ +2σ",
-        "upside_pct": -51.32,
+        "upside_pct": -47.45,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 71,
-      "rank_delta": 2
+      "prev_rank": 69,
+      "rank_delta": 0
     },
     {
       "rank": 70,
@@ -2092,14 +2092,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 9.51,
+        "multiple": 9.01,
         "band": "−1σ ~ mean",
-        "upside_pct": 168.1,
+        "upside_pct": 182.81,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 70,
+      "rank_delta": 0
     },
     {
       "rank": 71,
@@ -2122,14 +2122,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.52,
+        "multiple": 0.51,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 21.03,
+        "upside_pct": 23.34,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 71,
+      "rank_delta": 0
     },
     {
       "rank": 72,
@@ -2152,14 +2152,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 6.82,
+        "multiple": 6.32,
         "band": "mean ~ +1σ",
-        "upside_pct": -3059.25,
+        "upside_pct": -3293.73,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 75,
-      "rank_delta": 3
+      "prev_rank": 72,
+      "rank_delta": 0
     },
     {
       "rank": 73,
@@ -2182,14 +2182,14 @@
       },
       "valuation": {
         "method": "PS",
-        "multiple": 2.7,
+        "multiple": 2.56,
         "band": "−1σ ~ mean",
-        "upside_pct": 8.63,
+        "upside_pct": 14.53,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 73,
+      "rank_delta": 0
     },
     {
       "rank": 74,
@@ -2214,12 +2214,12 @@
         "method": "PE",
         "multiple": 12.02,
         "band": "mean ~ +1σ",
-        "upside_pct": -3.68,
+        "upside_pct": -3.67,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 74,
+      "rank_delta": 0
     },
     {
       "rank": 75,
@@ -2242,14 +2242,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 5.3,
+        "multiple": 4.78,
         "band": "+1σ ~ +2σ",
-        "upside_pct": -45.43,
+        "upside_pct": -39.48,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 77,
-      "rank_delta": 2
+      "prev_rank": 75,
+      "rank_delta": 0
     },
     {
       "rank": 76,
@@ -2272,14 +2272,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 14.42,
-        "band": "−1σ ~ mean",
-        "upside_pct": 86.0,
+        "multiple": 13.97,
+        "band": "−2σ ~ −1σ",
+        "upside_pct": 91.69,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 76,
+      "rank_delta": 0
     },
     {
       "rank": 77,
@@ -2302,14 +2302,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.56,
-        "band": "−2σ ~ −1σ",
-        "upside_pct": 22.34,
+        "multiple": 0.54,
+        "band": "< −2σ",
+        "upside_pct": 25.8,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 82,
-      "rank_delta": 5
+      "prev_rank": 77,
+      "rank_delta": 0
     },
     {
       "rank": 78,
@@ -2332,14 +2332,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": -53.21,
+        "multiple": -50.71,
         "band": "−1σ ~ mean",
-        "upside_pct": -140.85,
+        "upside_pct": -142.29,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 78,
+      "rank_delta": 0
     },
     {
       "rank": 79,
@@ -2362,14 +2362,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 32.88,
+        "multiple": 29.59,
         "band": "−1σ ~ mean",
-        "upside_pct": 41.82,
+        "upside_pct": 57.55,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 83,
-      "rank_delta": 4
+      "prev_rank": 79,
+      "rank_delta": 0
     },
     {
       "rank": 80,
@@ -2392,14 +2392,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.23,
+        "multiple": 1.16,
         "band": "−1σ ~ mean",
-        "upside_pct": 30.59,
+        "upside_pct": 38.4,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 80,
+      "rank_delta": 0
     },
     {
       "rank": 81,
@@ -2424,12 +2424,12 @@
         "method": "PB",
         "multiple": 1.67,
         "band": "< −2σ",
-        "upside_pct": 49.44,
+        "upside_pct": 49.1,
         "decision": "BUY"
       },
       "is_new": false,
-      "prev_rank": 86,
-      "rank_delta": 5
+      "prev_rank": 81,
+      "rank_delta": 0
     },
     {
       "rank": 82,
@@ -2452,14 +2452,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 17.35,
+        "multiple": 16.06,
         "band": "mean ~ +1σ",
-        "upside_pct": -15.11,
+        "upside_pct": -8.24,
         "decision": "SELL"
       },
       "is_new": false,
-      "prev_rank": 87,
-      "rank_delta": 5
+      "prev_rank": 82,
+      "rank_delta": 0
     },
     {
       "rank": 83,
@@ -2482,14 +2482,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 22.54,
+        "multiple": 21.95,
         "band": "mean ~ +1σ",
-        "upside_pct": -17.93,
+        "upside_pct": -15.77,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 83,
+      "rank_delta": 0
     },
     {
       "rank": 84,
@@ -2512,14 +2512,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 13.93,
+        "multiple": 13.11,
         "band": "−1σ ~ mean",
-        "upside_pct": 0.74,
+        "upside_pct": 7.01,
         "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 90,
-      "rank_delta": 6
+      "prev_rank": 84,
+      "rank_delta": 0
     },
     {
       "rank": 85,
@@ -2542,14 +2542,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 9.59,
+        "multiple": 9.19,
         "band": "−1σ ~ mean",
-        "upside_pct": 51.42,
+        "upside_pct": 58.09,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 85,
+      "rank_delta": 0
     },
     {
       "rank": 86,
@@ -2572,14 +2572,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 21.78,
-        "band": "mean ~ +1σ",
-        "upside_pct": -2.92,
-        "decision": "SELL"
+        "multiple": 20.01,
+        "band": "−1σ ~ mean",
+        "upside_pct": 5.61,
+        "decision": "HOLD"
       },
       "is_new": false,
-      "prev_rank": 93,
-      "rank_delta": 7
+      "prev_rank": 86,
+      "rank_delta": 0
     },
     {
       "rank": 87,
@@ -2607,9 +2607,9 @@
         "upside_pct": null,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 87,
+      "rank_delta": 0
     },
     {
       "rank": 88,
@@ -2632,14 +2632,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.32,
-        "band": "+1σ ~ +2σ",
-        "upside_pct": -18.87,
+        "multiple": 1.24,
+        "band": "mean ~ +1σ",
+        "upside_pct": -13.05,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 88,
+      "rank_delta": 0
     },
     {
       "rank": 89,
@@ -2662,14 +2662,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 51.07,
+        "multiple": 46.09,
         "band": "mean ~ +1σ",
-        "upside_pct": -32.0,
+        "upside_pct": -24.61,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 89,
+      "rank_delta": 0
     },
     {
       "rank": 90,
@@ -2692,14 +2692,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 11.66,
+        "multiple": 11.99,
         "band": "−1σ ~ mean",
-        "upside_pct": 5.43,
+        "upside_pct": 2.48,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 90,
+      "rank_delta": 0
     },
     {
       "rank": 91,
@@ -2722,14 +2722,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 1.11,
+        "multiple": 1.08,
         "band": "−2σ ~ −1σ",
-        "upside_pct": 37.32,
+        "upside_pct": 41.0,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 91,
+      "rank_delta": 0
     },
     {
       "rank": 92,
@@ -2752,14 +2752,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 18.73,
+        "multiple": 18.33,
         "band": "mean ~ +1σ",
-        "upside_pct": -13.17,
+        "upside_pct": -11.24,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 92,
+      "rank_delta": 0
     },
     {
       "rank": 93,
@@ -2782,14 +2782,14 @@
       },
       "valuation": {
         "method": "PB",
-        "multiple": 0.99,
-        "band": "mean ~ +1σ",
-        "upside_pct": -4.56,
-        "decision": "SELL"
+        "multiple": 0.94,
+        "band": "−1σ ~ mean",
+        "upside_pct": 0.75,
+        "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 93,
+      "rank_delta": 0
     },
     {
       "rank": 94,
@@ -2812,14 +2812,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 16.32,
-        "band": "mean ~ +1σ",
-        "upside_pct": -0.96,
-        "decision": "SELL"
+        "multiple": 15.38,
+        "band": "−1σ ~ mean",
+        "upside_pct": 5.12,
+        "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 94,
+      "rank_delta": 0
     },
     {
       "rank": 95,
@@ -2847,9 +2847,9 @@
         "upside_pct": -29.97,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 95,
+      "rank_delta": 0
     },
     {
       "rank": 96,
@@ -2872,14 +2872,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 211.61,
+        "multiple": 190.65,
         "band": "−1σ ~ mean",
-        "upside_pct": 55.81,
+        "upside_pct": 73.0,
         "decision": "BUY"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 96,
+      "rank_delta": 0
     },
     {
       "rank": 97,
@@ -2902,14 +2902,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": -69.06,
+        "multiple": -66.88,
         "band": "−1σ ~ mean",
-        "upside_pct": -132.87,
+        "upside_pct": -133.88,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 97,
+      "rank_delta": 0
     },
     {
       "rank": 98,
@@ -2932,14 +2932,14 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 51.31,
+        "multiple": 48.39,
         "band": "−1σ ~ mean",
-        "upside_pct": 11.78,
+        "upside_pct": 18.57,
         "decision": "HOLD"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 98,
+      "rank_delta": 0
     },
     {
       "rank": 99,
@@ -2964,12 +2964,12 @@
         "method": "PE",
         "multiple": 11.01,
         "band": "mean ~ +1σ",
-        "upside_pct": -5.08,
+        "upside_pct": -5.07,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 99,
+      "rank_delta": 0
     },
     {
       "rank": 100,
@@ -2992,17 +2992,22 @@
       },
       "valuation": {
         "method": "PE",
-        "multiple": 21.16,
+        "multiple": 19.4,
         "band": "mean ~ +1σ",
-        "upside_pct": -17.08,
+        "upside_pct": -9.56,
         "decision": "SELL"
       },
-      "is_new": true,
-      "prev_rank": null,
-      "rank_delta": null
+      "is_new": false,
+      "prev_rank": 100,
+      "rank_delta": 0
     }
   ],
   "history": [
+    {
+      "date": "2026-12-11",
+      "top_n": 100,
+      "new_count": 0
+    },
     {
       "date": "2026-12-10",
       "top_n": 100,
@@ -3145,11 +3150,6 @@
     },
     {
       "date": "2026-11-02",
-      "top_n": 100,
-      "new_count": 0
-    },
-    {
-      "date": "2026-10-30",
       "top_n": 100,
       "new_count": 0
     }
