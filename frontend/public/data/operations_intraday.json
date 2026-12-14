@@ -1,61 +1,63 @@
 {
   "snapshot_date": "2026-12-14",
-  "snapshot_time": "2026-12-14T01:38:28.616230+00:00",
+  "snapshot_time": "2026-12-14T01:47:09.410533+00:00",
   "signals": {
     "pick": [],
-    "touch": [],
-    "buy": [
+    "touch": [
       {
-        "ticker": "6150",
-        "name": "撼訊",
-        "market": "TPEx",
-        "turnover": 1676329856.0,
+        "ticker": "2359",
+        "name": "所羅門",
+        "market": "TWSE",
+        "turnover": 1790319744.0,
         "streak": 1
-      },
+      }
+    ],
+    "buy": [
       {
         "ticker": "2412",
         "name": "中華電",
         "market": "TWSE",
-        "turnover": 1246196352.0,
+        "turnover": 1158150784.0,
         "streak": 1
       },
       {
         "ticker": "6245",
         "name": "立端",
         "market": "TPEx",
-        "turnover": 1042685440.0,
+        "turnover": 961551488.0,
         "streak": 1
       },
       {
         "ticker": "3685",
         "name": "元創精密",
         "market": "TPEx",
-        "turnover": 162711536.0,
+        "turnover": 199059760.0,
         "streak": 1
       },
       {
         "ticker": "4105",
         "name": "東洋",
         "market": "TPEx",
-        "turnover": 160652784.0,
-        "streak": 1
-      },
-      {
-        "ticker": "8415",
-        "name": "大國鋼",
-        "market": "TPEx",
-        "turnover": 142391280.0,
+        "turnover": 163266352.0,
         "streak": 1
       }
     ],
-    "sell": [],
+    "sell": [
+      {
+        "ticker": "4760",
+        "name": "勤凱",
+        "market": "TPEx",
+        "turnover": 202716656.0,
+        "streak": 1
+      }
+    ],
     "buy_flee": [],
     "sell_flee": [
       {
         "ticker": "6285",
         "name": "啟碁",
         "market": "TWSE",
-        "turnover": 4412490240.0,
+        "turnover": 4483795968.0,
         "streak": 1
       }
     ]
