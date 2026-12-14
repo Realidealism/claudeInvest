@@ -1,23 +1,19 @@
 {
-  "latest_date": "2026-12-11",
+  "latest_date": "2026-12-14",
   "us": {
     "symbol": "^VIX",
     "label": "美股 VIX",
     "source": "Cboe",
     "latest": {
-      "close": 26.23,
+      "close": 23.25,
       "rating": "panic"
     },
     "thresholds": {
-      "p20": 15.53,
-      "p50": 17.44,
-      "p80": 20.83
+      "p20": 15.58,
+      "p50": 17.46,
+      "p80": 20.97
     },
     "series": [
-      {
-        "date": "2025-12-19",
-        "close": 14.91
-      },
       {
         "date": "2025-12-22",
         "close": 14.08
@@ -1021,6 +1017,10 @@
       {
         "date": "2026-12-10",
         "close": 26.23
+      },
+      {
+        "date": "2026-12-11",
+        "close": 23.25
       }
     ]
   },
@@ -1029,19 +1029,15 @@
     "label": "半導體 VXSMH",
     "source": "Cboe (SMH ETF)",
     "latest": {
-      "close": 59.5,
-      "rating": "panic"
+      "close": 55.98,
+      "rating": "elevated"
     },
     "thresholds": {
-      "p20": 37.48,
+      "p20": 37.52,
       "p50": 44.8,
       "p80": 57.01
     },
     "series": [
-      {
-        "date": "2025-12-10",
-        "close": 34.76
-      },
       {
         "date": "2025-12-11",
         "close": 34.37
@@ -2045,6 +2041,10 @@
       {
         "date": "2026-12-10",
         "close": 59.5
+      },
+      {
+        "date": "2026-12-11",
+        "close": 55.98
       }
     ]
   },
@@ -2053,14 +2053,14 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 42.56,
-      "rating": "panic",
-      "intraday_time": "134030"
+      "close": 0.0,
+      "rating": "calm",
+      "intraday_time": "000000"
     },
     "thresholds": {
-      "p20": 28.37,
-      "p50": 35.87,
-      "p80": 39.5
+      "p20": 28.25,
+      "p50": 35.8,
+      "p80": 39.49
     },
     "series": [
       {
@@ -2841,7 +2841,11 @@
       },
       {
         "date": "2026-12-11",
-        "close": 42.56
+        "close": 42.69
+      },
+      {
+        "date": "2026-12-14",
+        "close": 0.0
       }
     ]
   }
