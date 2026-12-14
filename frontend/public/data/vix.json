@@ -2053,14 +2053,14 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 0.0,
-      "rating": "calm",
-      "intraday_time": "000000"
+      "close": 41.48,
+      "rating": "panic",
+      "intraday_time": "090945"
     },
     "thresholds": {
-      "p20": 28.25,
-      "p50": 35.8,
-      "p80": 39.49
+      "p20": 28.4,
+      "p50": 35.88,
+      "p80": 39.53
     },
     "series": [
       {
@@ -2845,7 +2845,7 @@
       },
       {
         "date": "2026-12-14",
-        "close": 0.0
+        "close": 41.48
       }
     ]
   }
