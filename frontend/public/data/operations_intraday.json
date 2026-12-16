@@ -1,41 +1,40 @@
 {
   "snapshot_date": "2026-12-16",
-  "snapshot_time": "2026-12-16T02:56:23.089751+00:00",
+  "snapshot_time": "2026-12-16T03:07:42.456477+00:00",
   "signals": {
     "pick": [],
     "touch": [],
     "buy": [
       {
+        "ticker": "2468",
+        "name": "華經",
+        "market": "TWSE",
+        "turnover": 5954299392.0,
+        "streak": 1
+      },
+      {
         "ticker": "2471",
         "name": "資通",
         "market": "TWSE",
-        "turnover": 6015752192.0,
+        "turnover": 5845488128.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3029",
+        "name": "零壹",
+        "market": "TWSE",
+        "turnover": 1725183488.0,
         "streak": 1
       },
       {
         "ticker": "5490",
         "name": "同亨",
         "market": "TPEx",
-        "turnover": 210350496.0,
+        "turnover": 216153920.0,
         "streak": 1
       }
     ],
-    "sell": [
-      {
-        "ticker": "6944",
-        "name": "兆聯實業",
-        "market": "TWSE",
-        "turnover": 160403520.0,
-        "streak": 1
-      },
-      {
-        "ticker": "4566",
-        "name": "時碩工業",
-        "market": "TWSE",
-        "turnover": 76352928.0,
-        "streak": 1
-      }
-    ],
+    "sell": [],
     "buy_flee": [],
     "sell_flee": []
   }
