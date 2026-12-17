@@ -1,90 +1,76 @@
 {
   "snapshot_date": "2026-12-17",
-  "snapshot_time": "2026-12-17T01:56:15.336696+00:00",
+  "snapshot_time": "2026-12-17T02:08:01.754781+00:00",
   "signals": {
-    "pick": [],
+    "pick": [
+      {
+        "ticker": "2501",
+        "name": "國建",
+        "market": "TWSE",
+        "turnover": 43868012.0,
+        "streak": 1
+      }
+    ],
     "touch": [],
     "buy": [
       {
         "ticker": "6416",
         "name": "瑞祺電通",
         "market": "TWSE",
-        "turnover": 1330235776.0,
+        "turnover": 1379492992.0,
         "streak": 1
       },
       {
         "ticker": "6199",
         "name": "天品",
         "market": "TPEx",
-        "turnover": 811072832.0,
+        "turnover": 1017726144.0,
         "streak": 1
       },
       {
         "ticker": "8272",
         "name": "全景軟體",
         "market": "TPEx",
-        "turnover": 477932000.0,
-        "streak": 1
-      },
-      {
-        "ticker": "4105",
-        "name": "東洋",
-        "market": "TPEx",
-        "turnover": 272527616.0,
+        "turnover": 445479776.0,
         "streak": 1
       },
       {
         "ticker": "5490",
         "name": "同亨",
         "market": "TPEx",
-        "turnover": 238757632.0,
+        "turnover": 270025024.0,
         "streak": 2
+      },
+      {
+        "ticker": "4105",
+        "name": "東洋",
+        "market": "TPEx",
+        "turnover": 263051440.0,
+        "streak": 1
       },
       {
         "ticker": "8415",
         "name": "大國鋼",
         "market": "TPEx",
-        "turnover": 165744160.0,
-        "streak": 1
-      },
-      {
-        "ticker": "6183",
-        "name": "關貿",
-        "market": "TWSE",
-        "turnover": 117237264.0,
+        "turnover": 199751952.0,
         "streak": 1
       },
       {
         "ticker": "6922",
         "name": "宸曜",
         "market": "TPEx",
-        "turnover": 101455392.0,
+        "turnover": 134434352.0,
         "streak": 1
       },
       {
         "ticker": "1232",
         "name": "大統益",
         "market": "TWSE",
-        "turnover": 68606400.0,
-        "streak": 1
-      },
-      {
-        "ticker": "4198",
-        "name": "欣大健康",
-        "market": "TPEx",
-        "turnover": 18722394.0,
+        "turnover": 102728056.0,
         "streak": 1
       }
     ],
-    "sell": [
-      {
-        "ticker": "2903",
-        "name": "遠百",
-        "market": "TWSE",
-        "turnover": 57138132.0,
-        "streak": 1
-      }
-    ],
+    "sell": [],
     "buy_flee": [],
     "sell_flee": []
   }
