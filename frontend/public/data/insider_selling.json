@@ -1,6 +1,18 @@
 {
-  "updated_at": "2026-12-16T21:52:58",
+  "updated_at": "2026-12-17T22:03:16",
   "events": [
+    {
+      "type": "placement",
+      "stock_id": "2258",
+      "company_name": "鴻華先進-創",
+      "date": "2026-12-17",
+      "insider_role": null,
+      "insider_name": null,
+      "method": null,
+      "shares": null,
+      "security_kind": "普通股",
+      "period": null
+    },
     {
       "type": "transfer",
       "stock_id": "2106",
@@ -595,9 +607,9 @@
       "company_name": "美利達",
       "date": "2026-10-21",
       "insider_role": "董事本人",
-      "insider_name": "曾崧柱",
+      "insider_name": "曾呂敏華",
       "method": "洽特定人",
-      "shares": 48664715,
+      "shares": 10500819,
       "security_kind": null,
       "period": "115/10/21\r\n~\r\n115/10/23"
     },
@@ -607,9 +619,9 @@
       "company_name": "美利達",
       "date": "2026-10-21",
       "insider_role": "董事本人",
-      "insider_name": "曾呂敏華",
+      "insider_name": "曾崧柱",
       "method": "洽特定人",
-      "shares": 10500819,
+      "shares": 48664715,
       "security_kind": null,
       "period": "115/10/21\r\n~\r\n115/10/23"
     },
@@ -753,7 +765,7 @@
       "insider_role": "董事本人",
       "insider_name": "蔡慶泰",
       "method": "洽特定人",
-      "shares": 2148750,
+      "shares": 1948750,
       "security_kind": null,
       "period": "115/10/08\r\n~\r\n115/10/10"
     },
@@ -765,7 +777,7 @@
       "insider_role": "董事本人",
       "insider_name": "蔡慶泰",
       "method": "洽特定人",
-      "shares": 1948750,
+      "shares": 2148750,
       "security_kind": null,
       "period": "115/10/08\r\n~\r\n115/10/10"
     },
@@ -948,35 +960,11 @@
       "shares": null,
       "security_kind": "普通股",
       "period": null
-    },
-    {
-      "type": "transfer",
-      "stock_id": "6204",
-      "company_name": "艾華",
-      "date": "2026-09-17",
-      "insider_role": "董事本人",
-      "insider_name": "旭黃投資股份有限公司",
-      "method": "洽特定人",
-      "shares": 3516747,
-      "security_kind": null,
-      "period": "115/09/17\r\n~\r\n115/09/19"
-    },
-    {
-      "type": "transfer",
-      "stock_id": "6204",
-      "company_name": "艾華",
-      "date": "2026-09-17",
-      "insider_role": "董事本人",
-      "insider_name": "旭黃投資股份有限公司",
-      "method": "洽特定人",
-      "shares": 3915747,
-      "security_kind": null,
-      "period": "115/09/17\r\n~\r\n115/09/19"
     }
   ],
   "stats": {
     "transfer_events_30d": 15,
     "transfer_stocks_30d": 10,
-    "placement_events_30d": 4
+    "placement_events_30d": 5
   }
 }
