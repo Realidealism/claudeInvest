@@ -1,6 +1,30 @@
 {
-  "updated_at": "2026-12-18T21:51:47",
+  "updated_at": "2026-12-21T21:51:02",
   "events": [
+    {
+      "type": "transfer",
+      "stock_id": "2755",
+      "company_name": "揚秦",
+      "date": "2026-12-21",
+      "insider_role": "大股東利用他人名義持有者",
+      "insider_name": "元裕創展股份有限公司",
+      "method": "洽特定人",
+      "shares": 4498350,
+      "security_kind": null,
+      "period": "115/12/21\r\n~\r\n115/12/23"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6968",
+      "company_name": "萬達寵物",
+      "date": "2026-12-21",
+      "insider_role": "董事本人",
+      "insider_name": "羅至玄",
+      "method": "洽特定人",
+      "shares": 691306,
+      "security_kind": null,
+      "period": "115/12/21\r\n~\r\n115/12/23"
+    },
     {
       "type": "placement",
       "stock_id": "2258",
@@ -948,23 +972,11 @@
       "shares": null,
       "security_kind": "普通股",
       "period": null
-    },
-    {
-      "type": "placement",
-      "stock_id": "5210",
-      "company_name": "寶碩",
-      "date": "2026-09-21",
-      "insider_role": null,
-      "insider_name": null,
-      "method": null,
-      "shares": null,
-      "security_kind": "普通股",
-      "period": null
     }
   ],
   "stats": {
-    "transfer_events_30d": 15,
-    "transfer_stocks_30d": 10,
+    "transfer_events_30d": 17,
+    "transfer_stocks_30d": 12,
     "placement_events_30d": 5
   }
 }
