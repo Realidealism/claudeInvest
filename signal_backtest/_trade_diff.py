@@ -3,7 +3,11 @@
 Reads {snapshot_path}/{signal}/trades.parquet from two versions, merges
 on (code, entry_date) and prints five sections per signal:
 
-  1. Overview        — removed / added / changed / unchanged counts + pnl sums
+  1. Overview        — removed / added / changed / unchanged counts + pnl sums,
+                       then whether the two files hold exactly the same trades
+                       (every column, no tolerance, row order ignored), with a
+                       warning when they are byte-identical. It compares contents
+                       only: a file left over from an earlier run can match too
   2. Yearly attribution — dCum bucketed by entry year (Rubric 5 mechanised:
                           warn when a single year exceeds 50% of total dCum)
   3. Victim stocks A — common trades whose net degraded by more than 5pp
@@ -22,9 +26,11 @@ from __future__ import annotations
 
 import io
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 # UTF-8 on Windows console (idempotent: skipped if _versions already wrapped)
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
@@ -57,6 +63,8 @@ CHANGED_EPS_PP = 0.01     # |d raw pnl| threshold (percent points) for "changed"
 VICTIM_A_PP = -5.0        # common-trade net degradation threshold
 VICTIM_B_PP = -10.0       # new-trade net loss threshold
 
+SAME, SAME_BYTES, DIFFERENT, SKIPPED = "是", "⚠ 位元組相同，可能沒重跑", "否", "未比"
+
 
 def _load(snapshot: Path, signal: str, cost_pct: float) -> pd.DataFrame:
     df = pd.read_parquet(snapshot / signal / "trades.parquet")
@@ -67,6 +75,29 @@ def _load(snapshot: Path, signal: str, cost_pct: float) -> pd.DataFrame:
     df["net"] = (df["pnl"] - cost_pct) * 100.0       # net pnl in pp
     keep = ["code", "name", "entry_date", "exit_reason", "days", "raw", "net"]
     return df[keep]
+
+
+def _exact_match(snap_a: Path, snap_b: Path, signal: str, va: str, vb: str) -> tuple[str, str]:
+    """Compare every column of the two files exactly; return (verdict, detail).
+
+    The backtest writes trades in worker completion order, so rows are compared
+    as a multiset. repr() of a float round-trips, so one ulp is a difference.
+    For the same reason a real rerun rarely reproduces the file byte for byte:
+    identical bytes usually mean one side was copied, not rerun.
+    """
+    paths = [s / signal / "trades.parquet" for s in (snap_a, snap_b)]
+    tables = [pq.read_table(p) for p in paths]
+    columns = [set(t.column_names) for t in tables]
+    if columns[0] != columns[1]:
+        return DIFFERENT, f"欄位不同：{'、'.join(sorted(columns[0] ^ columns[1]))}"
+    order = sorted(columns[0])
+    rows_a, rows_b = (Counter(map(repr, t.select(order).to_pylist())) for t in tables)
+    only_a, only_b = (rows_a - rows_b).total(), (rows_b - rows_a).total()
+    if only_a or only_b:
+        return DIFFERENT, f"僅 {va} 有 {only_a} 列，僅 {vb} 有 {only_b} 列"
+    if paths[0].read_bytes() == paths[1].read_bytes():
+        return SAME_BYTES, f"{rows_a.total()} 筆；⚠ 兩檔位元組相同，可能是沒重跑的舊檔"
+    return SAME, f"{rows_a.total()} 筆"
 
 
 def _available_signals(snapshot: Path) -> list[str]:
@@ -171,8 +202,11 @@ def _print_month_concentration(victims_a: pd.DataFrame,
 
 
 def diff_signal(snap_a: Path, snap_b: Path, signal: str,
-                va: str, vb: str, cost_a: float, cost_b: float) -> None:
-    """Diff one signal's trades between two version snapshots and print report."""
+                va: str, vb: str, cost_a: float, cost_b: float) -> str:
+    """Diff one signal's trades between two version snapshots and print report.
+
+    Returns the verdict of _exact_match.
+    """
     old = _load(snap_a, signal, cost_a)
     new = _load(snap_b, signal, cost_b)
 
@@ -194,10 +228,13 @@ def diff_signal(snap_a: Path, snap_b: Path, signal: str,
     print(f"\n=== tdiff {va} → {vb}  [{signal}] ===")
     _print_overview(va, vb, old, new, removed, added, changed, unchanged_n,
                     cost_a, cost_b)
+    verdict, detail = _exact_match(snap_a, snap_b, signal, va, vb)
+    print(f"  逐筆完全相同：{DIFFERENT if verdict == DIFFERENT else SAME}（{detail}）")
     _print_yearly(va, vb, old, new)
     _print_victims_a(victims_a)
     _print_victims_b(victims_b)
     _print_month_concentration(victims_a, victims_b)
+    return verdict
 
 
 def run_tdiff(snap_a: Path, snap_b: Path, va: str, vb: str,
@@ -206,14 +243,18 @@ def run_tdiff(snap_a: Path, snap_b: Path, va: str, vb: str,
     if all_signals:
         avail_a = set(_available_signals(snap_a))
         avail_b = set(_available_signals(snap_b))
+        verdicts: dict[str, list[str]] = {v: [] for v in (SAME, SAME_BYTES, DIFFERENT, SKIPPED)}
         for sig in ALL_SIGNALS:
             if sig not in avail_a or sig not in avail_b:
                 missing = [v for v, av in ((va, avail_a), (vb, avail_b))
                            if sig not in av]
                 print(f"\n=== tdiff {va} → {vb}  [{sig}] ===")
                 print(f"  跳過：{'、'.join(missing)} 缺 {sig}/trades.parquet")
+                verdicts[SKIPPED].append(sig)
                 continue
-            diff_signal(snap_a, snap_b, sig, va, vb, cost_a, cost_b)
+            verdicts[diff_signal(snap_a, snap_b, sig, va, vb, cost_a, cost_b)].append(sig)
+        print("\n【逐筆完全相同】（只比內容，不證明重跑過）"
+              + "｜".join(f"{k}：{', '.join(v) or '（無）'}" for k, v in verdicts.items()))
         return
 
     for v, snap in ((va, snap_a), (vb, snap_b)):

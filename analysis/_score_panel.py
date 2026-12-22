@@ -4,7 +4,8 @@ For every active TWSE/TPEx stock and every bar with i >= 400 (long-MA warmup),
 record total_long, the 18 category × timeframe contributions on the long side,
 close, and forward returns at H=5/20/60.
 
-Output: tmp/score_panel.parquet
+Output: tmp/score_panel.parquet; a run limited to N stocks writes
+tmp/score_panel_smoke.parquet instead, so it cannot replace the full panel.
 
 Usage:
     python -m analysis._score_panel              # full universe
@@ -36,10 +37,12 @@ TIMEFRAMES = ["short", "medium", "long"]
 # MACD_medium / 大盤_long — exclude their columns from the panel schema.
 DROPPED_CELLS = {"MACD_medium", "大盤_long"}
 OUTPUT = Path("tmp/score_panel.parquet")
+SMOKE_OUTPUT = Path("tmp/score_panel_smoke.parquet")
 
 
 def main():
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    output = SMOKE_OUTPUT if len(sys.argv) > 1 else OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
 
     with get_cursor(commit=False) as cur:
         cur.execute("""
@@ -131,9 +134,9 @@ def main():
     )
 
     df = pd.DataFrame(rows)
-    df.to_parquet(OUTPUT, index=False)
+    df.to_parquet(output, index=False)
     mb = df.memory_usage(deep=True).sum() / 1e6
-    print(f"Wrote {OUTPUT}  ({mb:.1f} MB in memory)", file=sys.stderr)
+    print(f"Wrote {output}  ({mb:.1f} MB in memory)", file=sys.stderr)
 
 
 if __name__ == "__main__":

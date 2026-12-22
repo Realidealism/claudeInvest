@@ -18,6 +18,7 @@ Usage:
     python -m signal_backtest._versions show v1
     python -m signal_backtest._versions diff v0 v1
     python -m signal_backtest._versions tdiff v0 v1 --signal pick
+    python -m signal_backtest._versions tdiff tmp/run_a tmp/run_b --all-signals
 """
 
 from __future__ import annotations
@@ -352,7 +353,7 @@ def cmd_diff(args: argparse.Namespace) -> None:
 
 
 def cmd_tdiff(args: argparse.Namespace) -> None:
-    """Per-trade diff between two versions (delegates to _trade_diff)."""
+    """Per-trade diff between two versions or output folders (see _trade_diff)."""
     from signal_backtest._trade_diff import run_tdiff
 
     conn = _connect()
@@ -360,11 +361,16 @@ def cmd_tdiff(args: argparse.Namespace) -> None:
         cur = conn.cursor()
         rows = {}
         for vid in (args.version_a, args.version_b):
-            cur.execute("SELECT snapshot_path, cost_pct FROM versions "
+            if Path(vid).is_dir():  # a run that was not archived
+                pool = compute_pool(Path(vid)) or {}
+                rows[vid] = dict(snapshot_path=vid, cost_pct=COST_PCT,
+                                 data_cutoff=pool.get("data_cutoff"))
+                continue
+            cur.execute("SELECT snapshot_path, cost_pct, data_cutoff FROM versions "
                         "WHERE version_id = ?", (vid,))
             r = cur.fetchone()
             if r is None:
-                print(f"版本 {vid} 不存在", file=sys.stderr)
+                print(f"{vid} 不是已歸檔的版本，也不是既有資料夾", file=sys.stderr)
                 sys.exit(1)
             if not r["snapshot_path"]:
                 print(f"版本 {vid} 無 snapshot_path，無法讀 trades.parquet",
@@ -379,6 +385,16 @@ def cmd_tdiff(args: argparse.Namespace) -> None:
               args.version_a, args.version_b,
               ra["cost_pct"], rb["cost_pct"],
               signal=args.signal, all_signals=args.all_signals)
+
+    # Printed last: with a different data window, trades still open at its end
+    # differ even for a signal nobody touched.
+    cut_a, cut_b = ra["data_cutoff"], rb["data_cutoff"]
+    warning = ""
+    if not (cut_a and cut_b) or cut_a != cut_b:
+        reason = "兩版不同" if cut_a and cut_b else "無法確認兩版相同"
+        warning = f"  ⚠ {reason}，未平倉交易會讓沒改的訊號也判「否」"
+    print(f"\n資料截止：{args.version_a} {cut_a or '未記錄'}"
+          f"｜{args.version_b} {cut_b or '未記錄'}{warning}")
 
 
 def cmd_delete(args: argparse.Namespace) -> None:
@@ -541,8 +557,8 @@ def main() -> None:
     p_diff.set_defaults(func=cmd_diff)
 
     p_tdiff = sub.add_parser("tdiff", help="逐筆交易 diff + 受害股報告")
-    p_tdiff.add_argument("version_a")
-    p_tdiff.add_argument("version_b")
+    p_tdiff.add_argument("version_a", help="版本號，或還沒歸檔的輸出資料夾")
+    p_tdiff.add_argument("version_b", help="同上")
     g = p_tdiff.add_mutually_exclusive_group(required=True)
     g.add_argument("--signal", help="單一訊號 (e.g. pick)")
     g.add_argument("--all-signals", action="store_true",
