@@ -21,7 +21,7 @@
 - 核心 / 回測用一般 64-bit Python 3.11+（測試在此跑）
 - Live 群益 SKCOM 用 64-bit Python + comtypes（已註冊 x64 SKCOM.dll，登入/收 tick/抓歷史 K 實測 OK）
 
-## 目前進度（pytest 50 passed）
+## 目前進度
 **離線 + live 資料 + 紙上交易 + 韌性 全部打通。** 整條管線 tick→1m/5m 聚合→策略→風控→部位→broker，回測與即時路徑對拍一致，含成本模型（每口手續費 20 + 交易稅 0.00002）。
 
 **進入點**
@@ -30,7 +30,7 @@
 - 抓歷史 K：`tools\fetch_kbars.py TM0000 YYYYMMDD YYYYMMDD 5 out.csv`（讀 .env）
 - 即時：`run_live.py`（observe）/ `--paper`（真實 tick + SimBroker 模擬成交）/ `--trade --real`（正式環境真單，max_lots=1）
 
-**策略**：`engulfing`（吞噬+相對低/高），lookback=20 最佳但 PF 僅 ~1.15（偏弱、逆勢摸頂底）。改良 deferred；可考慮 B2 順勢回檔過濾。`ma_cross` 為更早的佔位策略。
+**策略**：live 使用 `CompositeStrategy`。現況、結論與封存清單以 memory 的 `project_microtaiex_daytrade.md` 為準，提任何策略改動前先讀全文。
 
 **live 關鍵事實**
 - 微台近月群益代碼 = `TM0000`（大台 TX00 / 小台 MTX00）；報價 decimal=2（tick ×100，新版歷史 K 已處理小數）
@@ -41,4 +41,3 @@
 
 **待辦 / TODO(verify)**
 - `OnNewData` 成交回報欄位索引（`_RPT_PRICE=15`/`_RPT_QTY=24`）、`serve()` 斷線碼（3002/3022/3033）、`get_kbars` K 行格式、`list_positions` 未完成 — 全需「真實成交/真實斷線」時用 log 核對
-- 下一步：非假日盤中跑 `--paper` 驗證即時迴路；之後策略改良
