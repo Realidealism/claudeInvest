@@ -105,6 +105,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 
 判準：
 - **mean 為正、但 median 反向或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
+- mean 上升、上一條沒有命中，但 **D10 最慘 5% 變差** → 附數字交使用者裁決，不自行採用（regime 格或逐年表已否決的，仍不採用）。假設例：mean 與 median 都上升、D10 勝率 53%，但 D10 最慘 5% 由 -27% 變 -29% → 交裁決。
 - mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
 - 三個新指標的計算範本：`analysis/_score_skew_audit.py`（逐 cell 的 mean/median/勝率對照）與 `analysis/_score_vol_neutral_sim.py`（board 層級 tradeoff 曲線），皆為凍結 panel 欄位算術、零 rebuild
 
