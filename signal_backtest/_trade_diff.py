@@ -11,8 +11,8 @@ on (code, entry_date) and prints five sections per signal:
   5. Month concentration — entry-month distribution of victims (A union B)
 
 Units: net = raw_pnl - cost_pct (each version uses its own cost), and all
-display / thresholds are x100 percent points, matching the SKILL 1a
-inline template (-5 / -10 thresholds). Raw sums (x100) reconcile with
+display / thresholds are x100 percent points, matching the
+victim thresholds in SKILL 1a (-5 / -10). Raw sums (x100) reconcile with
 `metrics.cum` of the versions DB.
 
 Invoked via: python -m signal_backtest._versions tdiff vA vB --signal X
@@ -32,7 +32,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 
-# Canonical rename: Chinese parquet columns -> English (SKILL 1a template)
+# Canonical rename: Chinese parquet columns -> English
 CANON = {
     "股票代號": "code",
     "股票名稱": "name",

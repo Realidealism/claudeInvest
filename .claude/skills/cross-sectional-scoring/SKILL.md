@@ -52,7 +52,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
    - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
    - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight` 與 `_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 換成改動後的 total_long 另寫一次性腳本。
-   - 三項結論衝突時，先看偏態閘門：mean 微降、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
+   - 三項結論衝突時，先看偏態閘門：mean 下降（不論幅度）、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
 6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
 
@@ -85,7 +85,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 
 採用 tier（由上往下判，先命中的算數）：
 - **Clean win**：全 H × (full/bull_L/bear_L) ≥ 0。例：2026-05-13 扣抵_long ±5→±15（舊制數字 H=60 full +0.253）。
-- **Drag**：full／bull_L／bear_L 任一個的 H=5、20、60 三格 Δ 全為負 → 拒絕，不再算 gain/loss（唯一例外：工作流第 5 步寫的「mean 微降、但偏態三指標同時改善」，交使用者裁決）。例：波浪 Round 1（五個事件全塞 medium）全 regime 全 horizon 皆負（舊制數字 H=60 full -0.070pp）。
+- **Drag**：full／bull_L／bear_L 任一個的 H=5、20、60 三格 Δ 全為負 → 拒絕，不再算 gain/loss（唯一例外：工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決）。例：波浪 Round 1（五個事件全塞 medium）全 regime 全 horizon 皆負（舊制數字 H=60 full -0.070pp）。
 - **Tradeoff**：full 三格皆正、bull_L 或 bear_L 有一兩格為負。每個負格各算 gain/loss 比（同一 horizon 的 full Δ ÷ 該 regime 負 Δ 的絕對值；算法例：洪量 ±15→±10 的 H=60 是 +0.140 與 -0.060，比值 2.33，舊制數字）：> 2 偏採用；1.5～2（含兩端）附數字交使用者裁決；< 1.5 拒絕或找中間 weight。
 - **以上得不出單一結果** → 附九格數字交使用者裁決，不自行採用。例：full 有一兩格為負或為 0；兩個負格的比值一個 2.67、一個 1.67。
 - `_score_reweight` 只要這九格有一格為負就印「DRAG」，不等於上面的 Drag，照本節重判。
@@ -105,7 +105,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 
 判準：
 - **mean 為正、但 median 反向或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
-- mean 微降、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
+- mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
 - 三個新指標的計算範本：`analysis/_score_skew_audit.py`（逐 cell 的 mean/median/勝率對照）與 `analysis/_score_vol_neutral_sim.py`（board 層級 tradeoff 曲線），皆為凍結 panel 欄位算術、零 rebuild
 
 **cell 性格體檢（已跑，2026-07-11）**：載波動率最重的正是史上兩大改良——扣抵_long（rho +0.362）與 距離 cells（p233 +0.342 / p377 +0.331 / p144 +0.310）；它們的多方 cohort 平均數是中位數的 4~6 倍、勝率僅 50.6~50.9%。**最誠實的 cell 是洪量家族**（洪量_long 平均 +2.37 / 中位數 +1.34 / 勝率 53.5%，且唯一負向載波動率 rho -0.128）。紅旗：**大盤_medium 多方 cohort 中位數 -0.10、勝率 49.6%**（純右尾）；OBV 三 scope 的空方 cohort 平均數全為正（符號反向）。註：cohort 性格 ≠ 邊際貢獻，此表**不構成拔除依據**，只說明「那個 Δ 是用什麼買來的」。
