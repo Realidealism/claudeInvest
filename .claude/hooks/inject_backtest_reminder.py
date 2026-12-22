@@ -14,9 +14,9 @@ TRIGGERS = ["回測", "試看看", "跑一下", "看效果"]
 REMINDER = """[signal-factory protocol reminder]
 用戶訊息含「回測/試看看/跑一下/看效果」之一。若下一步要跑 signal_backtest 全套回測：
   MUST: --signals pick,touch,buy,sell,buy_flee,sell_flee,unified_long,unified_short (8 訊號)
-  MUST: --workers 16 (或更高)
+  MUST: --workers 16
   Ad-hoc 測試例外: 在指令最後加註解 # --ad-hoc 才能繞過 PreToolUse 檢查（不要當成參數傳給程式）
-  決策依據: unified_long/unified_short PF（單訊號 PF 不可單獨採用）
+  決策依據: 6 訊號合池淨 PF（Rubric 5、skill §4），並列出 unified_long/unified_short 的 Δ；單訊號 PF 不可單獨採用
 參考: feedback_signal_version_workflow.md / .claude/skills/signal-factory/SKILL.md"""
 
 
