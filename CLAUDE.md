@@ -20,7 +20,8 @@ subagent 也會載入本檔。判斷方式：任務來自一份派工 prompt，�
 | 要寫派工 prompt（搜尋／實作／重構／研究／審查） | `.claude/ref/03_templates.md` |
 | 要修改本檔、`.claude/rules/`、`.claude/ref/`、memory/ 下任何檔（含 MEMORY.md）或 memory 制度 | `.claude/rules/04_maintenance.md` |
 | 寫或改常駐服務／排程長迴圈／.bat | `.claude/rules/06_service_safety.md` |
-| 新 session 接手大型或跨對話任務；想知道制度的待辦與已知弱點 | `.claude/ref/05_letter.md` |
+| 新 session 接手未完成的任務 | 使用者給的交接檔全文；沒給就照 MEMORY.md 該任務那一行去讀，再看 `tmp/handoff/`；對不出是哪一件就問 |
+| 想知道制度的待辦與已知弱點 | `.claude/ref/05_letter.md` |
 | 懷疑某條規則已不需要、想知道它的成因 | `.claude/ref/00_diagnosis.md` |
 | 使用者說「回測」，或要改 `signal_backtest/factories` | skill `signal-factory` |
 | ScoreBoard cell ablation／權重調整 | skill `cross-sectional-scoring` |
@@ -110,5 +111,5 @@ harness 預設「除非使用者要求，否則不要 spawn subagent」。本專
 ## 記憶與跨對話任務
 
 - 只有預期較大、可能跨對話的任務，才把計畫與關鍵進度記到 memory/；任務完成後清理進度紀錄。
-- 進度寫在該專案自己的 memory 檔。MEMORY.md 每行只寫「這是什麼＋什麼情況要讀」，單行 ≤450 bytes（約 150 個中文字），不記逐日進度（細則見 `04_maintenance.md`）。
+- 進度寫在該專案自己的 memory 檔。交接紀錄寫在哪裡、寫什麼，照 memory 的 `feedback_usage_handoff.md`。MEMORY.md 每行只寫「這是什麼＋什麼情況要讀」，單行 ≤450 bytes（約 150 個中文字），不記逐日進度（細則見 `04_maintenance.md`）。
 - 改完 MEMORY.md 或任何制度檔，跑 `python c:/Claude/Invest/.claude/ref/check_budget.py`；有 FAIL 就還沒完成。
