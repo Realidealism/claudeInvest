@@ -702,12 +702,24 @@ def export_revenue_screens(cur, out: Path, n_months: int = 4):
     # Cache screen() results so a prev-month baseline is not recomputed.
     screen_cache: dict[tuple[str, str], list] = {}
 
+    # off_season and peak_miss each reloaded the whole revenue table and refit
+    # every stock's seasonality on every call (ten calls a night); neither
+    # depends on the month, so do it once. On failure they load their own.
+    seasonal = {"analysis.revenue_off_season", "analysis.revenue_peak_miss"}
+    try:
+        from analysis.revenue_off_season import load_history
+        history = load_history()
+    except Exception as e:
+        print(f"  [WARN] seasonal history not preloaded: {e}")
+        history = None
+
     def _screen(ym: str, s: dict) -> list:
         cache_key = (ym, s["key"])
         if cache_key not in screen_cache:
             mod = importlib.import_module(s["module"])
+            kwargs = {"history": history} if s["module"] in seasonal else {}
             try:
-                screen_cache[cache_key] = mod.screen(ym)
+                screen_cache[cache_key] = mod.screen(ym, **kwargs)
             except Exception as e:
                 print(f"  [WARN] {s['key']} {ym} failed: {e}")
                 screen_cache[cache_key] = []
@@ -868,8 +880,12 @@ def _compute_signal_streaks(
     from datetime import timedelta
     from backtest.data import load_stock_data
     from db.price_availability import PriceUnavailable
+    from signal_backtest.factories._conditions import clear_live_caches
 
     fns = _get_streak_signal_fns()
+    # The intraday daemon and a range run outlive a night; re-read the stance
+    # and reduction seams instead of serving their first call's copy.
+    clear_live_caches()
     start = snapshot_date - timedelta(days=_STREAK_HISTORY_DAYS)
     out: dict = {}
 

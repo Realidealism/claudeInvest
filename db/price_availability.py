@@ -67,3 +67,28 @@ def require_available(cur, code: str) -> None:
     """Raise PriceUnavailable when ``code`` is in U."""
     if unavailable_codes(cur, [code]):
         raise PriceUnavailable(code)
+
+
+def latest_closes(cur, codes) -> dict[str, float]:
+    """Latest non-null close per code, for the given codes that are not in U.
+
+    The same answer, for these codes, as the whole-table
+    ``DISTINCT ON (stock_id) ... WHERE close_price IS NOT NULL AND stock_id NOT
+    IN (U) ORDER BY stock_id, trade_date DESC`` the ETF scans each ran (6 s a
+    call). Both the U check and the price read are limited to these codes, so
+    the cost follows their number: 0.2 s for 40 codes, 7.7 s for all 2,862
+    (measured 2026-11-23).
+    """
+    codes = set(codes)
+    wanted = sorted(codes - unavailable_codes(cur, codes)) if codes else []
+    if not wanted:
+        return {}
+    cur.execute("""
+        SELECT DISTINCT ON (stock_id) stock_id, close_price
+        FROM tw.daily_prices
+        WHERE stock_id = ANY(%s) AND close_price IS NOT NULL
+        ORDER BY stock_id, trade_date DESC
+    """, (wanted,))
+    return {(r["stock_id"] if isinstance(r, dict) else r[0]):
+            float(r["close_price"] if isinstance(r, dict) else r[1])
+            for r in cur.fetchall()}

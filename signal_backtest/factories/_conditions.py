@@ -357,6 +357,25 @@ def _stance_long_held(data: "StockData", min_held: int = 8) -> BoolArray:
                        dtype=np.bool_, count=data.n)
 
 
+def clear_live_caches() -> None:
+    """Drop the per-process copies of live DB state these conditions read: the
+    reduction seams, the stance frame with its two date sets, and the market
+    breadth behind data.market_state (analysis.market_state).
+
+    A backtest or a snapshot worker lives for one run, so reading these once is
+    right there. A process that outlives a night is not: the intraday daemon
+    (up for days) and a daily_update range run (one process, many dates) kept
+    their first call's copy, so a streak could run through days the stance gate
+    had closed. export.generate calls this before each streak pass; re-reading
+    the stance costs about 0.5 s (2026-11-23).
+    """
+    from analysis import market_state
+    for fn in (_reduction_seam_dates, _stance_rows,
+               _stance_block_dates, _stance_long_held_dates):
+        fn.cache_clear()
+    market_state.clear_cache()
+
+
 def _market_strongly_bullish(data: "StockData") -> BoolArray:
     """Strong bull at any scope (trend code >= 2). Filter for short entries."""
     ms = data.market_state

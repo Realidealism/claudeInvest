@@ -2,7 +2,7 @@
 
 from strategies.base import BaseStrategy
 from strategies.registry import register
-from db.price_availability import UNAVAILABLE_CODES_SQL
+from db.price_availability import latest_closes
 
 
 @register
@@ -62,14 +62,7 @@ class QuarterlyDormantEtfActive(BaseStrategy):
                 etf_activity[key] = r
 
         # Latest close price per stock for amount calculation
-        cur.execute(f"""
-            SELECT DISTINCT ON (stock_id) stock_id, close_price
-            FROM tw.daily_prices
-            WHERE close_price IS NOT NULL
-              AND stock_id NOT IN ({UNAVAILABLE_CODES_SQL})
-            ORDER BY stock_id, trade_date DESC
-        """)
-        prices = {r["stock_id"]: float(r["close_price"]) for r in cur.fetchall()}
+        prices = latest_closes(cur, {key[1] for key in etf_activity})
 
         # Match: fund quarterly holding × same-manager ETF recent buy
         ticker_signals = {}

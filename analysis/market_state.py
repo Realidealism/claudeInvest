@@ -187,6 +187,13 @@ def _load_cache() -> dict[str, tuple]:
     return _CACHE
 
 
+def clear_cache() -> None:
+    """Forget the loaded breadth so the next call re-reads tw.market_breadth.
+    For processes that outlive a night (see _conditions.clear_live_caches)."""
+    global _CACHE
+    _CACHE = None
+
+
 def _to_iso(d) -> str:
     """Accept either date objects or ISO strings."""
     return d if isinstance(d, str) else d.isoformat()

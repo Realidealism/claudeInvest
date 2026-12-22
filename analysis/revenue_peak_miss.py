@@ -16,12 +16,14 @@ Usage:
 import sys
 from db.connection import get_cursor
 from analysis.revenue_off_season import (
-    _compute_seasonality, _same_month_history, MIN_CV, MIN_YEARS
+    _compute_seasonality, _load_stock_data, _same_month_history, MIN_CV, MIN_YEARS
 )
-from collections import defaultdict
 
 
-def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
+def screen(year_month: str = None, min_cv: float = MIN_CV,
+           history: tuple[dict, dict] | None = None) -> list[dict]:
+    """history: revenue_off_season.load_history()'s result, to skip reloading
+    and refitting."""
     with get_cursor(commit=False) as cur:
         if not year_month:
             cur.execute("SELECT MAX(year_month) AS ym FROM tw.monthly_revenue")
@@ -35,19 +37,11 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
         else:
             target_period = str(target_month)
 
-        # Load all revenue data for seasonality computation
-        cur.execute("""
-            SELECT r.stock_id, r.year_month, r.revenue
-            FROM tw.monthly_revenue r
-            JOIN tw.stocks s ON r.stock_id = s.stock_id
-            WHERE s.is_active = TRUE
-            ORDER BY r.stock_id, r.year_month
-        """)
-        all_rows = cur.fetchall()
-
-        stock_data = defaultdict(list)
-        for r in all_rows:
-            stock_data[r["stock_id"]].append((r["year_month"], r["revenue"]))
+        # All revenue data for seasonality computation
+        if history is None:
+            stock_data, fitted = _load_stock_data(cur), None
+        else:
+            stock_data, fitted = history
 
         # Get target month revenue and stock info
         cur.execute("""
@@ -78,7 +72,7 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
             if stock_id not in target_rows:
                 continue
 
-            seasonality = _compute_seasonality(data)
+            seasonality = _compute_seasonality(data) if fitted is None else fitted[stock_id]
             if seasonality is None:
                 continue
 
@@ -104,8 +98,7 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
             else:
                 current_rev = float(c["revenue"])
 
-            hist_avg, year_count = _same_month_history(
-                cur, stock_id, target_period, year_month)
+            hist_avg, year_count = _same_month_history(data, target_period, year_month)
             if not hist_avg or year_count < MIN_YEARS:
                 continue
 

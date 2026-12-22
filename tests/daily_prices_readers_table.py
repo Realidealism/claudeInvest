@@ -49,7 +49,9 @@ READERS = {
     "charts/app.py": ("2", "guarded", "fetch_price_data raises, watchlist prices excluded and labelled"),
     "chip_model/db_access.py": ("2", "excludes-U", "load_common_universe excludes U"),
     "daily_update.py": ("3", "unchanged", ":658 only subtracts; :705 codes come from the TWSE/TPEx universe"),
-    "db/price_availability.py": ("X", "n/a", "the shared definition of U itself"),
+    "db/price_availability.py": ("2", "guarded",
+                                 "the shared definition of U; latest_closes reads only the "
+                                 "codes passed in, after dropping U (the ETF scans' prices)"),
     "export/generate.py": ("3", "excludes-U", "_month_prices and export_signals exclude U; streaks drop unavailable codes"),
     "hermit_stock/scripts/batch_analyze_top20.py": ("5", "n/a", "research script"),
     "hermit_stock/scripts/compare_elite.py": ("5", "n/a", "research script"),
@@ -86,13 +88,6 @@ READERS = {
     "signal_backtest/short_constraints.py": ("3", "unchanged",
                                              "MAX(trade_date) only, to tell a stock futures feed "
                                              "behind the prices; reads no prices"),
-    "signals/etf_abnormal_exit.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "signals/etf_consecutive_reduction.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "signals/etf_multi_exit.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "strategies/etf_abnormal_position.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "strategies/etf_consecutive_accumulation.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "strategies/etf_multi_consensus.py": ("3", "excludes-U", "latest-close query excludes U"),
-    "strategies/quarterly_dormant_etf_active.py": ("3", "excludes-U", "latest-close query excludes U"),
     "strategies/utils.py": ("2", "guarded", "month_end_prices drops U"),
     "telegram_bot/handlers/_attention_predict_intraday.py": (
         "2", "known-gap", "limited to ALERT_MARKETS only; reached via score._get_disposal_status from "

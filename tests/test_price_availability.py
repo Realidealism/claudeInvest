@@ -465,9 +465,12 @@ class _CaptureCursor:
         self._needle = needle
         self._capturing = False
         self.captured = []
+        self.args = []
 
     def execute(self, sql, args=None):
         self._capturing = all(n in sql for n in self._needle)
+        if self._capturing:
+            self.args.append(args)
         return self._cur.execute(sql, args)
 
     def fetchall(self):
@@ -521,20 +524,28 @@ def _etf_scanners(cur):
 
 
 def test_etf_latest_close_queries_exclude_u_and_keep_the_rest():
+    """Each ETF scan reads its latest closes through db.price_availability.
+    latest_closes, for the codes it needs only: no U code is asked for, and
+    every asked code that has a close comes back with the plain query's close."""
     from db.connection import get_cursor
 
     u = _u_codes()
     with get_cursor(commit=False) as cur:
         plain = _latest_close_plain(cur)
         assert set(plain) & u, "plain query should see emerging-board codes"
-        expected = {k: v for k, v in plain.items() if k not in u}
+        reached = 0
         for name, run in _etf_scanners(cur):
             cap = _CaptureCursor(cur, _LATEST_CLOSE)
             run(cap)
-            assert len(cap.captured) == 1, f"{name}: latest-close query not reached"
-            got = {r["stock_id"]: r["close_price"] for r in cap.captured[0]}
-            assert set(got) & u == set(), name
-            assert got == expected, f"{name}: non-U prices changed"
+            assert len(cap.captured) <= 1, f"{name}: latest-close query ran {len(cap.captured)} times"
+            if not cap.captured:
+                continue  # nothing to price for this scan today
+            reached += 1
+            (asked,), rows = cap.args[0], cap.captured[0]
+            got = {r["stock_id"]: r["close_price"] for r in rows}
+            assert set(asked) & u == set(), f"{name}: asked for U codes"
+            assert got == {k: plain[k] for k in asked if k in plain}, f"{name}: prices changed"
+        assert reached, "no ETF scan reached its latest-close query"
 
 
 def test_flow_month_prices_exclude_u(tmp_path):

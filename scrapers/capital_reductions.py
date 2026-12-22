@@ -30,9 +30,22 @@ from utils.format_shift import ScrapeResult
 
 DATASET = "TaiwanStockCapitalReductionReferencePrice"
 
-# Trading days back to look for resumptions. Wide enough that a run skipped for
-# a few days still catches up, cheap enough to stay a handful of tickers.
-LOOKBACK_DAYS = 20
+# Trading days back to look for resumptions. Each candidate is one FinMind
+# request at the 6 s interval: 20 days asked about 51 stocks a night (~5 min),
+# 10 asks 27-36. All 18 reductions the daily run inserted from 2026-10-06 to
+# 2026-11-20 were found on the resumption night itself; the later nights cover
+# a night that got no answer (FinMind failing, the step not running, the price
+# row arriving late). Days the nightly run skipped are caught up only when range
+# mode (daily_update.exe <start> <end>) is run over them.
+LOOKBACK_DAYS = 10
+
+# Longest suspension (trading days) still visible on the resumption night: the
+# price window reaches this far back from the run's day. It used to be tied to
+# LOOKBACK_DAYS (60 days before the oldest lookback day, 79 at a lookback of 20)
+# and is now fixed at that 79, so a shorter lookback asks fewer nights without
+# also missing longer suspensions. Of 495 past reductions with a measurable gap,
+# one was longer than 34 (133, 2016) and the p99 was 12.
+MAX_GAP_DAYS = 79
 
 # Minimum suspended trading days for a resumption to be worth asking about.
 # Every recorded reduction with a bar in the price window except one was
@@ -64,7 +77,7 @@ def _candidates(trade_date: date) -> list[str]:
                   AND s.delisted_date IS NULL
                   AND s.market IN ('TWSE', 'TPEx')
                   AND s.security_type = 'STOCK'
-                  AND c.i >= (SELECT MIN(i) FROM recent) - 60
+                  AND c.i >= (SELECT MAX(i) FROM recent) - %s
             ),
             seq AS (
                 SELECT stock_id, trade_date, i, lag(i) OVER (
@@ -77,7 +90,7 @@ def _candidates(trade_date: date) -> list[str]:
               AND trade_date >= (SELECT MIN(trade_date) FROM recent)
             ORDER BY stock_id
             """,
-            (trade_date, LOOKBACK_DAYS, MIN_GAP_DAYS),
+            (trade_date, LOOKBACK_DAYS, MAX_GAP_DAYS, MIN_GAP_DAYS),
         )
         return [r["stock_id"] for r in cur.fetchall()]
 

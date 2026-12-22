@@ -108,6 +108,15 @@ CALLS_CHECK = [
     ("strategies/registry.py", "save_signals", "unavailable_codes"),
     (HERMIT_ADAPTER, "load_daily_prices", "_unavailable_codes"),
     (HERMIT_ADAPTER, "load_all_daily_prices", "_unavailable_codes"),
+    # The ETF scans read their latest closes through latest_closes, which
+    # drops U before reading (test_latest_closes_checks_before_reading_prices).
+    ("signals/etf_abnormal_exit.py", "scan", "latest_closes"),
+    ("signals/etf_consecutive_reduction.py", "scan", "latest_closes"),
+    ("signals/etf_multi_exit.py", "scan", "latest_closes"),
+    ("strategies/etf_abnormal_position.py", "scan_daily", "latest_closes"),
+    ("strategies/etf_consecutive_accumulation.py", "scan_daily", "latest_closes"),
+    ("strategies/etf_multi_consensus.py", "scan_daily", "latest_closes"),
+    ("strategies/quarterly_dormant_etf_active.py", "scan", "latest_closes"),
 ]
 
 
@@ -122,18 +131,17 @@ def test_batch_fetch_checks_before_reading_prices():
     assert src.index("unavailable_codes(") < src.index("tw.daily_prices")
 
 
+def test_latest_closes_checks_before_reading_prices():
+    fn = _func("db/price_availability.py", "latest_closes")
+    src = ast.unparse(fn)
+    assert src.index("unavailable_codes(") < src.index("tw.daily_prices")
+
+
 # Whole-table queries that must exclude U through the shared fragment.
 EXCLUDES_U = [
     ("chip_model/db_access.py", "load_common_universe"),
     ("export/generate.py", "_month_prices"),
     ("export/generate.py", "export_signals"),
-    ("signals/etf_abnormal_exit.py", "scan"),
-    ("signals/etf_consecutive_reduction.py", "scan"),
-    ("signals/etf_multi_exit.py", "scan"),
-    ("strategies/etf_abnormal_position.py", "scan_daily"),
-    ("strategies/etf_consecutive_accumulation.py", "scan_daily"),
-    ("strategies/etf_multi_consensus.py", "scan_daily"),
-    ("strategies/quarterly_dormant_etf_active.py", "scan"),
 ]
 
 

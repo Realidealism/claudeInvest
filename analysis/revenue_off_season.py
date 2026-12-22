@@ -69,50 +69,68 @@ def _compute_seasonality(data: list[tuple]) -> dict | None:
     return avg_coeffs
 
 
-def _same_month_history(cur, stock_id: str, period: str,
+def _same_month_history(data: list[tuple], period: str,
                         year_month: str) -> tuple[float | None, int]:
     """
-    Get average revenue for the same period across previous years.
-    Returns (avg_revenue, year_count).
+    Get average revenue for the same period across previous years, from the
+    stock's (year_month, revenue) history. Returns (avg_revenue, year_count).
+
+    This used to be one query per stock over the same table rows; mean() sums
+    exactly, so the row order does not change the result.
     """
     target_year = int(year_month[:4])
 
     if period == "1+2":
-        # Sum Jan+Feb per year, then average across years
-        cur.execute("""
-            SELECT CAST(LEFT(year_month, 4) AS INT) AS y,
-                   SUM(revenue) AS total
-            FROM tw.monthly_revenue
-            WHERE stock_id = %s
-              AND RIGHT(year_month, 2) IN ('01', '02')
-              AND CAST(LEFT(year_month, 4) AS INT) < %s
-            GROUP BY y
-            HAVING COUNT(*) = 2
-        """, (stock_id, target_year))
-        rows = cur.fetchall()
-        if not rows:
+        # Sum Jan+Feb per year (only years with both), then average across years
+        by_year = defaultdict(list)
+        for ym, rev in data:
+            if ym[5:7] in ("01", "02") and int(ym[:4]) < target_year:
+                by_year[int(ym[:4])].append(rev)
+        totals = [sum(revs) for revs in by_year.values() if len(revs) == 2]
+        if not totals:
             return None, 0
         # Divide by 2 to get monthly average for comparison.
-        # SUM(BIGINT) returns Decimal in postgres; cast so callers don't have
-        # to mix Decimal and float arithmetic.
-        avg = mean(float(r["total"]) / 2 for r in rows)
-        return avg, len(rows)
+        avg = mean(float(t) / 2 for t in totals)
+        return avg, len(totals)
     else:
         month_str = period.zfill(2)
-        cur.execute("""
-            SELECT revenue FROM tw.monthly_revenue
-            WHERE stock_id = %s
-              AND RIGHT(year_month, 2) = %s
-              AND year_month < %s
-        """, (stock_id, month_str, year_month))
-        rows = cur.fetchall()
-        if not rows:
+        revs = [rev for ym, rev in data if ym[5:7] == month_str and ym < year_month]
+        if not revs:
             return None, 0
-        avg = mean(r["revenue"] for r in rows)
-        return avg, len(rows)
+        avg = mean(revs)
+        return avg, len(revs)
 
 
-def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
+def _load_stock_data(cur) -> dict[str, list[tuple]]:
+    """Every active stock's (year_month, revenue) history, oldest first."""
+    cur.execute("""
+        SELECT r.stock_id, r.year_month, r.revenue
+        FROM tw.monthly_revenue r
+        JOIN tw.stocks s ON r.stock_id = s.stock_id
+        WHERE s.is_active = TRUE
+        ORDER BY r.stock_id, r.year_month
+    """)
+    stock_data = defaultdict(list)
+    for r in cur.fetchall():
+        stock_data[r["stock_id"]].append((r["year_month"], r["revenue"]))
+    return dict(stock_data)
+
+
+def load_history() -> tuple[dict, dict]:
+    """(stock_data, seasonality per stock) for screen(history=...).
+
+    Neither depends on the month screened, so a caller screening several
+    months with this module and revenue_peak_miss loads and fits them once
+    instead of on every call.
+    """
+    with get_cursor(commit=False) as cur:
+        stock_data = _load_stock_data(cur)
+    return stock_data, {sid: _compute_seasonality(d) for sid, d in stock_data.items()}
+
+
+def screen(year_month: str = None, min_cv: float = MIN_CV,
+           history: tuple[dict, dict] | None = None) -> list[dict]:
+    """history: load_history()'s result, to skip reloading and refitting."""
     with get_cursor(commit=False) as cur:
         if not year_month:
             cur.execute("SELECT MAX(year_month) AS ym FROM tw.monthly_revenue")
@@ -127,19 +145,11 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
         else:
             target_period = str(target_month)
 
-        # Load all revenue data for seasonality computation
-        cur.execute("""
-            SELECT r.stock_id, r.year_month, r.revenue
-            FROM tw.monthly_revenue r
-            JOIN tw.stocks s ON r.stock_id = s.stock_id
-            WHERE s.is_active = TRUE
-            ORDER BY r.stock_id, r.year_month
-        """)
-        all_rows = cur.fetchall()
-
-        stock_data = defaultdict(list)
-        for r in all_rows:
-            stock_data[r["stock_id"]].append((r["year_month"], r["revenue"]))
+        # All revenue data for seasonality computation
+        if history is None:
+            stock_data, fitted = _load_stock_data(cur), None
+        else:
+            stock_data, fitted = history
 
         # Get target month revenue and stock info
         cur.execute("""
@@ -170,7 +180,7 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
             if stock_id not in target_rows:
                 continue
 
-            seasonality = _compute_seasonality(data)
+            seasonality = _compute_seasonality(data) if fitted is None else fitted[stock_id]
             if seasonality is None:
                 continue
 
@@ -199,8 +209,7 @@ def screen(year_month: str = None, min_cv: float = MIN_CV) -> list[dict]:
                 current_rev = float(c["revenue"])
 
             # Compare against historical same-month average
-            hist_avg, year_count = _same_month_history(
-                cur, stock_id, target_period, year_month)
+            hist_avg, year_count = _same_month_history(data, target_period, year_month)
             if not hist_avg or year_count < MIN_YEARS:
                 continue
 

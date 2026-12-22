@@ -122,6 +122,49 @@ def test_a_day_never_governs_itself(stance):
     assert TAIEX[8] not in c._stance_block_dates()
 
 
+def test_streak_pass_rereads_a_stance_cached_on_an_earlier_day(stance, monkeypatch):
+    # The intraday daemon and a range run outlive a night: the stance their
+    # first call cached must not carry into a later streak pass.
+    stance([calm(TAIEX[1]), calm(TAIEX[2])])
+    assert c._stance_block_dates() == frozenset()
+    rows = [calm(TAIEX[1]), top(TAIEX[2])]
+    monkeypatch.setattr(mt, "daily_stance_frame", lambda cur: frame(rows))
+    gen._compute_signal_streaks(TAIEX[4], {})
+    assert c._stance_block_dates() == {TAIEX[3]}
+
+
+def test_streak_pass_drops_every_live_cache(monkeypatch):
+    # Every per-process copy of live DB state on the streak path goes, so a
+    # cache left out of clear_live_caches fails here, not only the stance one.
+    import analysis.market_state as ms
+
+    class _AnyCursor:
+        def execute(self, sql, params=None):
+            assert sql.lstrip().upper().startswith("SELECT"), sql
+
+        def fetchall(self):
+            return []
+
+    @contextmanager
+    def get_cursor(commit=True):
+        yield _AnyCursor()
+    monkeypatch.setattr(db.connection, "get_cursor", get_cursor)
+    monkeypatch.setattr(mt, "daily_stance_frame", lambda cur: frame([calm(TAIEX[0])]))
+    caches = (c._reduction_seam_dates, c._stance_rows,
+              c._stance_block_dates, c._stance_long_held_dates)
+    for fn in caches:
+        fn.cache_clear()
+    c._reduction_seam_dates()
+    c._stance_block_dates()
+    c._stance_long_held_dates(3)
+    monkeypatch.setattr(ms, "_CACHE", {"2026-10-05": None})
+    assert [fn.cache_info().currsize for fn in caches] == [1, 1, 1, 1]
+
+    gen._compute_signal_streaks(TAIEX[4], {})
+    assert [fn.cache_info().currsize for fn in caches] == [0, 0, 0, 0]
+    assert ms._CACHE is None
+
+
 # ── the frontend's "pending" flag for today's buy entries ──────────────────
 
 class _FlagCursor:

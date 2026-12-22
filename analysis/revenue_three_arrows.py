@@ -55,20 +55,34 @@ def screen(year_month: str = None) -> list[dict]:
         """, (year_month,))
         candidates = cur.fetchall()
 
+        # The history each arrow reads, for every candidate in one pass. Each
+        # aggregate is the one the per-stock queries ran (four a stock, about
+        # 1,900 stocks a month), restricted by FILTER to the same rows.
+        cur.execute("""
+            SELECT stock_id,
+                   AVG(revenue) FILTER (WHERE year_month < %(ym)s) AS avg_rev,
+                   COUNT(*) FILTER (WHERE year_month < %(ym)s) AS months,
+                   SUM(revenue) FILTER (WHERE year_month >= %(ytd_start)s
+                                          AND year_month <= %(ym)s) AS ytd_sum,
+                   SUM(revenue) FILTER (WHERE year_month >= %(ly_start)s
+                                          AND year_month <= %(ly_end)s) AS ly_ytd_sum,
+                   MAX(revenue) FILTER (WHERE year_month < %(ym)s) AS max_rev
+            FROM tw.monthly_revenue
+            WHERE stock_id = ANY(%(ids)s)
+            GROUP BY stock_id
+        """, {"ym": year_month, "ytd_start": ytd_start, "ly_start": ly_ytd_start,
+              "ly_end": ly_ytd_end, "ids": [c["stock_id"] for c in candidates]})
+        history = {r["stock_id"]: r for r in cur.fetchall()}
+
         results = []
 
         for c in candidates:
             stock_id = c["stock_id"]
             revenue = c["revenue"]
             yoy_pct = float(c["yoy_pct"]) if c["yoy_pct"] is not None else None
+            hist = history[stock_id]
 
             # --- Arrow 1: Revenue > historical average ---
-            cur.execute("""
-                SELECT AVG(revenue) AS avg_rev, COUNT(*) AS months
-                FROM tw.monthly_revenue
-                WHERE stock_id = %s AND year_month < %s
-            """, (stock_id, year_month))
-            hist = cur.fetchone()
             avg_rev = float(hist["avg_rev"]) if hist["avg_rev"] else None
             hist_months = hist["months"]
 
@@ -81,19 +95,8 @@ def screen(year_month: str = None) -> list[dict]:
             if yoy_pct is None:
                 continue
 
-            cur.execute("""
-                SELECT SUM(revenue) AS ytd_sum
-                FROM tw.monthly_revenue
-                WHERE stock_id = %s AND year_month >= %s AND year_month <= %s
-            """, (stock_id, ytd_start, year_month))
-            ytd_sum = cur.fetchone()["ytd_sum"]
-
-            cur.execute("""
-                SELECT SUM(revenue) AS ly_ytd_sum
-                FROM tw.monthly_revenue
-                WHERE stock_id = %s AND year_month >= %s AND year_month <= %s
-            """, (stock_id, ly_ytd_start, ly_ytd_end))
-            ly_ytd_sum = cur.fetchone()["ly_ytd_sum"]
+            ytd_sum = hist["ytd_sum"]
+            ly_ytd_sum = hist["ly_ytd_sum"]
 
             if not ytd_sum or not ly_ytd_sum or ly_ytd_sum == 0:
                 continue
@@ -102,12 +105,7 @@ def screen(year_month: str = None) -> list[dict]:
             arrow2 = yoy_pct > cum_yoy
 
             # --- Arrow 3: All-time high revenue ---
-            cur.execute("""
-                SELECT MAX(revenue) AS max_rev
-                FROM tw.monthly_revenue
-                WHERE stock_id = %s AND year_month < %s
-            """, (stock_id, year_month))
-            max_rev = cur.fetchone()["max_rev"] or 0
+            max_rev = hist["max_rev"] or 0
             arrow3 = revenue > max_rev
 
             # All three arrows
