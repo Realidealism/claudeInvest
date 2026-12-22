@@ -36,7 +36,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
 ⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別對權重皆線性，任意 scale 可用；連續型的 `波動_long`（clip(z×K, ±2.5K)）也是，scale ＝ 新 K ÷ 舊 K，只動 K 或只動上限則不是線性，這支工具算不出來。
 
-⚠️ **只有三種改動可用算術**：非距離的既有 cell 整格乘上同一個倍數、任何既有 cell 歸零、距離 cap 調降。**其他改動一律 rebuild**，走下面完整流程，例如：新 cell、訊號形式轉換（trend↔event）、改窗口或觸發條件、只改 cell 內的部分點數、距離 cap 調升、`波動_long` 只動 K 或只動上限。**工具不會替你擋**：只有欄名不存在或距離 cap 調升會報錯，其他情況照樣印出錯的數字和 verdict。
+⚠️ **只有三種改動可用算術**：非距離的既有 cell 整格乘上同一個倍數、任何既有 cell 歸零、距離 cap 調降。**其他改動一律 rebuild**，走下面完整流程，例如：新 cell、訊號形式轉換（trend↔event）、改窗口或觸發條件、只改 cell 內的部分點數、距離 cap 調升、`波動_long` 只動 K 或只動上限。**工具看不出你想改什麼**：它會擋下不存在或全零的欄、重複的欄、負的倍數和距離 cap 調升；其他不適用的改動照樣印出數字。先核對輸出的 `computed:` 是不是你要做的改動，不是就 rebuild。
 
 ## 標準 cell 改動工作流（新 cell / 換形式 / 需持久化採用結果時）
 
@@ -88,7 +88,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 - **Drag**：full／bull_L／bear_L 任一個的 H=5、20、60 三格 Δ 全為負 → 拒絕，不再算 gain/loss（唯一例外：工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決）。例：波浪 Round 1（五個事件全塞 medium）全 regime 全 horizon 皆負（舊制數字 H=60 full -0.070pp）。
 - **Tradeoff**：full 三格皆正、bull_L 或 bear_L 有一兩格為負。每個負格各算 gain/loss 比（同一 horizon 的 full Δ ÷ 該 regime 負 Δ 的絕對值；算法例：洪量 ±15→±10 的 H=60 是 +0.140 與 -0.060，比值 2.33，舊制數字）：> 2 偏採用；1.5～2（含兩端）附數字交使用者裁決；< 1.5 拒絕或找中間 weight。
 - **以上得不出單一結果** → 附九格數字交使用者裁決，不自行採用。例：full 有一兩格為負或為 0；兩個負格的比值一個 2.67、一個 1.67。
-- `_score_reweight` 只要這九格有一格為負就印「DRAG」，不等於上面的 Drag，照本節重判。
+- `_score_reweight` 只要這九格有一格為負就印「有負格」，這不是結論，照上面的採用 tier 判。
 
 **逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
 

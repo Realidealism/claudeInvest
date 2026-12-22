@@ -1,9 +1,8 @@
 """Reweight cells by column arithmetic — no 27-min panel rebuild.
 
-Boolean cells (all categories except 距離) score pts = points × trigger
-(analysis/score.py _eval_side), so their stored contribution column
-{cat}_{tf} is exactly linear in the weight: rescale the column, re-add the
-delta to total_long. Exact on non-knot-rescue bars (99.96% of the production
+Every cell except 距離 is linear when ALL of its points move by the same
+factor (波動: K and clip together), so rescale its stored contribution column
+{cat}_{tf} and re-add the delta to total_long. Exact on non-knot-rescue bars (99.96% of the production
 panel, measured 2026-07-07); knot-rescue bars are approximated to the SAME
 degree the accepted _score_ablation.py (total_long - col) already is.
 
@@ -20,8 +19,11 @@ _score_all_ablation_dead.py). --full-universe for reference numbers only.
 
 Scope:
     ✓ reweight existing cells / ablation (scale=0) — column already in panel.
-    ✗ brand-new cells or signal-form (trend↔event) changes — no column exists,
-      MUST rebuild via `python -m analysis._score_panel`.
+    ✗ anything else MUST rebuild via `python -m analysis._score_panel`: new
+      cells, signal-form (trend↔event), window or trigger changes, changing
+      only some of a cell's points, 波動 K or clip alone. The tool only sees
+      col=scale, so it CANNOT detect these: compare the printed "computed:"
+      lines with the change you mean to make.
 
 scale = new_weight / old_weight. Examples:
     boolean ±5 → ±15 base points   → scale 3.0
@@ -37,12 +39,14 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 from analysis._score_ablation import (
+    EXCLUDE_COLS,
     HORIZONS,
     MIN_DAILY_N,
     daily_spread_series,
@@ -51,7 +55,6 @@ from analysis._score_ablation import (
 )
 
 DEAD_PANEL = Path("tmp/dead_fish_panel.parquet")
-_DISTANCE_CAP = 10.0  # mirrors score.py _DISTANCE_CAP; 距離 column = clip(z×3, ±cap)
 
 
 def parse_changes(spec: str) -> dict[str, float]:
@@ -64,20 +67,34 @@ def parse_changes(spec: str) -> dict[str, float]:
         if "=" not in part:
             sys.exit(f"bad change '{part}': expected col=scale")
         col, scale = part.split("=", 1)
-        changes[col.strip()] = float(scale)
+        col, value = col.strip(), float(scale)
+        if col in changes:
+            sys.exit(f"'{col}' listed twice")
+        if not math.isfinite(value) or value < 0:
+            sys.exit(f"'{col}={value}': scale must be a finite number >= 0")
+        changes[col] = value
     if not changes:
         sys.exit("no changes parsed")
     return changes
 
 
-def reweighted_total(df: pd.DataFrame, changes: dict[str, float]) -> pd.Series:
-    """total_long with each changed cell's column contribution replaced."""
+def reweighted_total(
+    df: pd.DataFrame, changes: dict[str, float],
+) -> tuple[pd.Series, list[str]]:
+    """total_long with each changed cell replaced, plus what was computed."""
     total = df["total_long"].copy()
+    computed: list[str] = []
     for col, scale in changes.items():
-        if col not in df.columns:
+        if col not in df.columns or col in EXCLUDE_COLS or col.startswith("fwd_"):
             sys.exit(
-                f"column '{col}' not in panel — is it a brand-new cell? "
-                f"Those have no column and MUST be rebuilt via _score_panel."
+                f"'{col}' is not a cell column of the panel — a brand-new cell "
+                f"MUST be rebuilt via _score_panel."
+            )
+        cap = df[col].abs().max()
+        if cap == 0:
+            sys.exit(
+                f"'{col}' is all zero: score.py has no such cell, so there is "
+                f"nothing to scale. Add it in score.py and rebuild via _score_panel."
             )
         if col.startswith("距離") and scale not in (0.0, 1.0):
             # Continuous cap-clipped cell: column = clip(z×3, ±cap).
@@ -87,11 +104,16 @@ def reweighted_total(df: pd.DataFrame, changes: dict[str, float]) -> pd.Series:
                     f"derived from the panel (clipped bars lost the raw z). "
                     f"Change the cap in score.py and rebuild via _score_panel."
                 )
-            new_cap = _DISTANCE_CAP * scale
+            new_cap = cap * scale
             total = total - df[col] + df[col].clip(-new_cap, new_cap)
+            computed.append(f"{col}: 上限 {cap:g} → {new_cap:g}，斜率不變")
         else:
             total = total + df[col] * (scale - 1.0)
-    return total
+            computed.append(
+                f"{col}: 拔除整格" if scale == 0
+                else f"{col}: 整格所有點數 ×{scale:g}（最大 {cap:g} → {cap * scale:g}）"
+            )
+    return total, computed
 
 
 def main() -> None:
@@ -129,7 +151,7 @@ def main() -> None:
     print(f"Changes: {changes}", file=sys.stderr)
 
     df = df.copy()
-    df["_reweighted"] = reweighted_total(df, changes)
+    df["_reweighted"], computed = reweighted_total(df, changes)
 
     date_n = df.groupby("date").size()
     valid_dates = date_n[date_n >= MIN_DAILY_N].index
@@ -199,16 +221,20 @@ def main() -> None:
 
     # Adoption verdict — based on full + bull_L + bear_L only
     if all(d == 0 for d in all_deltas):
-        verdict = "NO-OP — 所有 Δ 為 0（scale=1 或欄全零）"
+        verdict = "NO-OP — 所有 Δ 為 0（scale=1）"
     elif all(d >= 0 for d in verdict_deltas):
         if all(d >= 0 for d in all_deltas):
-            verdict = "CLEAN WIN — 全 H×regime Δ≥0，直接採用候選"
+            verdict = "CLEAN WIN — 全 H×regime Δ≥0；還要過逐年表與偏態閘門才能採用"
         else:
-            verdict = "CLEAN WIN (long) — full+bull_L+bear_L 皆正（neutral/M 桶有負，供參考）"
+            verdict = "CLEAN WIN (long) — full+bull_L+bear_L 皆正（neutral/M 桶有負，供參考）；還要過逐年表與偏態閘門才能採用"
     else:
-        verdict = "DRAG — full 或 bull_L/bear_L 桶有負，拒絕或找中間 weight"
-    print(f"\nverdict: {verdict}")
-    print("note: knot-rescue 列為近似（同 _score_ablation.py）；新 cell/換形式/距離 cap 調升須 rebuild")
+        verdict = "有負格 — full 或 bull_L/bear_L 至少一格為負；這不是結論，照 skill「Regime split」的採用 tier 判"
+    print()
+    for line in computed:
+        print(f"computed: {line}")
+    print("computed 與你要做的改動不同（只改部分點數、觸發條件、窗口、波動只動 K 或上限…）→ 以上數字不適用，須 rebuild")
+    print(f"verdict: {verdict}")
+    print("note: knot-rescue 列為近似（同 _score_ablation.py）")
     print("note: medium 桶標 [ref]，不進 verdict 判準")
 
 
