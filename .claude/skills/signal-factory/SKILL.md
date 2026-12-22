@@ -20,6 +20,8 @@ python -m signal_backtest._versions list  # → 抓最大 v{N}，下一版 v{N+1
 #         例「加洪量 defense」→ flood-defense-short
 
 # Step 3: 8 訊號合跑（背景，等通知）
+# MUST 先刪上次的交易檔：沒重跑的訊號會顯示缺檔，不會混進舊結果
+rm -f tmp/sb_compare/*/trades.parquet
 python -m signal_backtest --signals pick,touch,buy,sell,buy_flee,sell_flee,unified_long,unified_short \
     --output tmp/sb_compare --cache --workers 16
 # MUST 跑 8 個（6 基本 + 2 unified）
@@ -35,6 +37,8 @@ python -m signal_backtest._versions add v{N} "用戶描述" --scan-dir tmp/sb_ve
 python -m signal_backtest._versions diff v{N-1} v{N}
 # 逐筆層 diff（五節：概覽/年度歸因/受害股A/受害股B/集中時段，年度佔比>50% 自動標警）
 python -m signal_backtest._versions tdiff v{N-1} v{N} --all-signals
+# 沒改到的訊號是否 bit-identical 看結尾【逐筆完全相同】；兩版資料截止不同時不能用這行，
+# 改做同資料窗的受控對照（tdiff 可直接收兩個輸出資料夾）
 
 # Step 7: 完整報告（MUST 包含全部 8 項 (a)–(h)，不可省略）：
 #  (a) per-signal 表：python -m signal_backtest._compare tmp/sb_versions/v{N}_{slug}/
