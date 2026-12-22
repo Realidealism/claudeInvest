@@ -36,7 +36,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
 ⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別對權重皆線性，任意 scale 可用；連續型的 `波動_long`（clip(z×K, ±2.5K)）也是，scale ＝ 新 K ÷ 舊 K，只動 K 或只動上限則不是線性，這支工具算不出來。
 
-⚠️ **僅限既有 cell 權重**。**新增從未算過的 cell** 或 **訊號形式轉換（trend↔event）** panel 沒有對應欄，`_score_reweight` 會報錯要你 rebuild——這類仍走下面完整流程。
+⚠️ **只有三種改動可用算術**：非距離的既有 cell 整格乘上同一個倍數、任何既有 cell 歸零、距離 cap 調降。**其他改動一律 rebuild**，走下面完整流程，例如：新 cell、訊號形式轉換（trend↔event）、改窗口或觸發條件、只改 cell 內的部分點數、距離 cap 調升、`波動_long` 只動 K 或只動上限。**工具不會替你擋**：只有欄名不存在或距離 cap 調升會報錯，其他情況照樣印出錯的數字和 verdict。
 
 ## 標準 cell 改動工作流（新 cell / 換形式 / 需持久化採用結果時）
 
@@ -56,7 +56,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
 
-多 cell 組合採用（例如 cell A 升權 + cell B 降權）：先單獨測各自，最後做 **combo rebuild** 驗證 naive sum 是否成立。
+多 cell 組合採用（例如 cell A 升權 + cell B 降權）：先單獨測各自，最後實測組合，做法見下方「Combo verification」。
 
 ## Universe：永遠用 ~dead 過濾
 
@@ -106,7 +106,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 判準（上升、下降、反向、改善、變差都是比改動前後；「勝率 < 50%」看改動後的數值）：
 - **mean 上升、但 median 反向（下降）或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
 - mean 上升、上一條沒有命中，但 **D10 最慘 5% 變差** → 附數字交使用者裁決，不自行採用（regime 格或逐年表已否決的，仍不採用）。假設例：mean 與 median 都上升、D10 勝率 53%，但 D10 最慘 5% 由 -27% 變 -29% → 交裁決。
-- mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
+- mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **交使用者裁決**（不自行採用，也不自行拒絕），附 tradeoff 表；採用後在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」
 - **新增 cell 或升權時，另看該 cell 自己的多方 cohort 中位數**（跑 `analysis/_score_skew_audit.py`，看 C 段該 cell `bull` 列的 `median`，H=60）：為負，或樣本不足 500 列而沒印出該列 → 即使以上各條都過，仍附數字交使用者裁決，不自行採用（有任一項否決時，照工作流第 5 步的衝突處理）。例：大盤_medium 多方中位數 -0.10，要升權就屬這種。本條只管新增與升權，不是拔除或重審現行 cell 的依據。
 - 三個新指標的計算範本：`analysis/_score_skew_audit.py`（逐 cell 的 mean/median/勝率對照）與 `analysis/_score_vol_neutral_sim.py`（board 層級 tradeoff 曲線），皆為凍結 panel 欄位算術、零 rebuild
 
@@ -115,9 +115,9 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 ## Rebuild 漂移底線（2026-07-07 null rebuild 實測，判讀 rebuild 對照的前提）
 
 程式碼零改動、只隔兩個月資料的 null rebuild，row-aligned 對照出的「純漂移」：**64.8% rows 的 total 變了**；Δspread 底線 H5/H20/H60 full = -0.013/-0.027/-0.020，bear_L 到 -0.077，**逐年格可達 ±0.27**（2020 H60 -0.269）。含義：
-- **cell 權重/拔除決策一律用 `_score_reweight`（凍結 panel 欄位算術，精確、零漂移）**，這也是專案歷來 ablation 的正統方法
+- **可用算術的權重／拔除決策一律用 `_score_reweight`（凍結 panel 欄位算術，精確、零漂移）**，這也是專案歷來 ablation 的正統方法
 - rebuild 對照（兩個不同時間建的 panel 相比）混入漂移，|Δ| 低於上述底線的格子不可信；「reweight 值 vs rebuild 對照值」可差 3~5 倍（排列_long 實測 +0.086 vs +0.017），差異是漂移不是工具錯
-- rebuild 的正當用途：新 cell / 訊號形式轉換（panel 無對應欄）、以及定期重錨 baseline。重錨後所有舊 baseline 數字失效，需重跑 reweight 取新基準
+- rebuild 的正當用途：不能用算術的改動、以及定期重錨 baseline。重錨後所有舊 baseline 數字失效，需重跑 reweight 取新基準
 
 ## Weight-upgrade 陷阱（三度驗證）
 
@@ -153,7 +153,7 @@ Event form 標準設計：±5 fresh (0-1d 窗口) / ±3 carry (2-5d 窗口) / 6d
 
 ## Combo verification
 
-兩個獨立 cell Δ 的 naive sum 是估算起點，**必須** combo rebuild 驗證。
+兩個獨立 cell Δ 的 naive sum 只是估算起點，**必須**實測組合：全部都可用算術（三種改動見上方「快速路徑」節）→ 用 `_score_reweight` 一次列出全部 `col=scale`，不 rebuild；只要有一項不行 → combo rebuild。
 
 實例（2026-05-13）：
 - 扣抵_long ±15 單跑：+0.253 H=60 full
@@ -196,7 +196,7 @@ Event form 標準設計：±5 fresh (0-1d 窗口) / ±3 carry (2-5d 窗口) / 6d
 | 用途 | 腳本 |
 |---|---|
 | 純 weight 改動免 rebuild（欄位算術，秒級，預設 ~dead）| [analysis/_score_reweight.py](analysis/_score_reweight.py) — `"col=scale,..."`（scale=新/舊權重，ablation=0；距離 cap 只可降不可升）|
-| 建 score panel（新 cell / 換形式才需）| [analysis/_score_panel.py](analysis/_score_panel.py)（33~65 min）|
+| 建 score panel（不能用算術的改動才需）| [analysis/_score_panel.py](analysis/_score_panel.py)（33~65 min）|
 | 建 dead_fish 過濾 panel | [analysis/_build_dead_fish_panel.py](analysis/_build_dead_fish_panel.py)（~1 min）|
 | 兩 panel 對照 | [analysis/_score_compare_panels.py](analysis/_score_compare_panels.py) |
 | 全 cell 雙宇宙 ablation（含排列/大盤等無專屬模組的類別）| [analysis/_score_all_ablation_dead.py](analysis/_score_all_ablation_dead.py)（~dead）/ [analysis/_score_ablation.py](analysis/_score_ablation.py)（全宇宙）|
