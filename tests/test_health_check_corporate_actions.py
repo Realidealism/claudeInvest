@@ -189,6 +189,7 @@ def daily(monkeypatch):
     monkeypatch.setattr(hc, "_calendar_gap", lambda today, latest: ([], latest))
     monkeypatch.setattr(hc, "_nightly_run_problems", lambda today: [])
     monkeypatch.setattr(hc, "_backup_section", lambda now: None)
+    monkeypatch.setattr(hc, "_launch_section", lambda: None)
     monkeypatch.setattr(hc, "send_sync", lambda text, **kw: sent.append((text, kw)) or True)
     return sent
 

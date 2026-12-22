@@ -27,8 +27,11 @@ CLI:
 from __future__ import annotations
 
 import ast
+import base64
+import json
 import os
 import re
+import subprocess
 import sys
 from collections import deque
 from datetime import date, datetime, time as dtime, timedelta, timezone
@@ -645,6 +648,141 @@ def _stale_exes() -> list[str]:
     return problems
 
 
+# ── Files that scheduled tasks and services start ──────────────────────────
+# A task keeps its slot after the file behind it is gone, and fails without
+# telling anyone: backup_monthly was lost on 2026-07-02 and noticed three
+# months later. This follows every task and service that starts something under
+# C:\Claude to the file it names, and through a batch file to the Python it runs.
+#
+# Left out: disabled ones, and tasks with no next run (a finished one-off would
+# be reported every morning). Not seen: a .bat or .exe given as a relative path
+# or as an argument of cmd.exe or powershell.exe, anything but `python.exe`
+# lines in a .bat, and this module's own files -- when those are gone no message
+# arrives at all. Wrongly reported as missing: `python.exe -m` of an installed
+# package, and a service path with spaces but no quotes; neither is in use.
+
+_LAUNCH_KINDS = {"task": "排程", "service": "服務"}
+_LAUNCH_QUERY_TIMEOUT = 60
+
+# Base64 because the console code page would garble the Chinese task names.
+_LAUNCH_QUERY = r"""
+$ErrorActionPreference = 'Stop'
+$rows = @(Get-ScheduledTask | ForEach-Object {
+  $t = $_
+  foreach ($a in $t.Actions) {
+    if ("$($a.Execute) $($a.Arguments) $($a.WorkingDirectory)" -match ':[\\/]Claude[\\/]') {
+      [pscustomobject]@{ kind = 'task'; name = $t.TaskPath + $t.TaskName
+        enabled = [string]$t.State -ne 'Disabled'; next = [bool]($t | Get-ScheduledTaskInfo).NextRunTime
+        host = ''; execute = [string]$a.Execute; arguments = [string]$a.Arguments; directory = [string]$a.WorkingDirectory }
+    }
+  }
+})
+$rows += @(Get-CimInstance Win32_Service | ForEach-Object {
+  $p = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$($_.Name)\Parameters" -ErrorAction SilentlyContinue
+  if ("$($_.PathName) $($p.Application) $($p.AppParameters) $($p.AppDirectory)" -match ':[\\/]Claude[\\/]') {
+    [pscustomobject]@{ kind = 'service'; name = $_.Name; enabled = $_.StartMode -ne 'Disabled'; next = $true
+      host = [string]$_.PathName; execute = [string]$p.Application; arguments = [string]$p.AppParameters; directory = [string]$p.AppDirectory }
+  }
+})
+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject $rows -Depth 3)))
+"""
+
+
+def _launch_config() -> list[dict]:
+    """What Windows is set up to start under C:\\Claude, one row per task action or service."""
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", _LAUNCH_QUERY],
+            capture_output=True, timeout=_LAUNCH_QUERY_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:  # its own text quotes the whole query
+        raise RuntimeError(f"查詢超過 {_LAUNCH_QUERY_TIMEOUT} 秒") from None
+    if out.returncode:
+        raise RuntimeError(out.stderr.decode("mbcs", "replace").strip()[:200])
+    rows = json.loads(base64.b64decode(out.stdout) or "[]")
+    for kind, label in _LAUNCH_KINDS.items():
+        # This probe is itself started by a task: finding none due means the query failed.
+        if not any(r["kind"] == kind and r["enabled"] and r["next"] for r in rows):
+            raise RuntimeError(f"查不到任何使用中的{label}")
+    return rows
+
+
+def _tokens(command: str) -> list[str]:
+    return [t.strip('"') for t in re.findall(r'"[^"]*"|\S+', command)]
+
+
+def _python_entry(tokens: list[str], cwd: Path) -> Path | None:
+    """The file a Python command line starts, or None if it starts none."""
+    names = [t.replace("\\", "/").rsplit("/", 1)[-1].lower() for t in tokens]
+    if "python.exe" not in names:
+        return None
+    rest = iter(tokens[names.index("python.exe") + 1:])
+    for tok in rest:
+        if tok == "-m":
+            module = cwd / next(rest, "").replace(".", "/")
+            return module / "__main__.py" if module.is_dir() else module.with_suffix(".py")
+        if tok in ("-X", "-W"):
+            next(rest, None)
+        elif not tok.startswith("-"):
+            return cwd / tok if tok.lower().endswith(".py") else None
+    return None
+
+
+def _batch_entries(bat: Path, cwd: Path) -> list[Path]:
+    """Every Python file a batch file starts, following its `set` and `cd` lines."""
+    env = dict(os.environ)
+    found = []
+    for line in bat.read_text(encoding="ascii", errors="ignore").splitlines():
+        line = line.strip().lstrip("@").replace("%~dp0", f"{bat.parent}\\")
+        line = re.sub(r"%(\w+)%", lambda m: env.get(m[1].upper(), m[0]), line)
+        word, _, rest = line.partition(" ")
+        word = word.lower()
+        if word in ("rem", "echo") or word.startswith("::"):
+            continue
+        if word == "set":
+            name, _, value = rest.strip().strip('"').partition("=")
+            env[name.upper()] = value
+            continue
+        if word == "cd":
+            target = [t for t in _tokens(rest) if t.lower() != "/d"][:1]
+            cwd = cwd.joinpath(*target)
+        entry = _python_entry(_tokens(line), cwd)
+        if entry:
+            found.append(entry)
+    return found
+
+
+def _launch_problems() -> list[str]:
+    """One line per file that something is due to start but that is not there."""
+    lines = []
+    for row in _launch_config():
+        if not (row["enabled"] and row["next"]):
+            continue
+        cwd = Path(row["directory"] or _REPO_ROOT)
+        execute = row["execute"].strip('"')
+        files = [Path(p) for p in (*_tokens(row["host"])[:1], execute) if Path(p).is_absolute()]
+        for path in list(files):
+            if path.suffix.lower() == ".bat" and path.exists():
+                files += _batch_entries(path, cwd)
+        entry = _python_entry([execute, *_tokens(row["arguments"])], cwd)
+        if entry:
+            files.append(entry)
+        lines += [f"{_LAUNCH_KINDS[row['kind']]} {row['name']}：{f} 不存在"
+                  for f in dict.fromkeys(files) if not f.exists()]
+    return lines
+
+
+def _launch_section() -> str | None:
+    """The launch-file paragraph of the daily message, or None when all are there."""
+    try:
+        problems = _launch_problems()
+    except Exception as exc:
+        problems = [f"檢查本身失敗：{type(exc).__name__}: {exc}"]
+    if not problems:
+        return None
+    return "排程與服務的啟動檔異常：\n- " + "\n- ".join(problems)
+
+
 def _corporate_actions(latest: date) -> list[str]:
     """Resumptions at a new price scale that the signal factory does not blank out.
 
@@ -904,6 +1042,9 @@ def run_daily() -> int:
     backup = _backup_section(datetime.now())
     if backup:
         sections.append(backup)
+    launch = _launch_section()
+    if launch:
+        sections.append(launch)
     if sections:
         send_sync(f"[{_TAG}] " + "\n\n".join(sections))
         return 1
