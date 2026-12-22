@@ -90,7 +90,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 - **以上得不出單一結果** → 附九格數字交使用者裁決，不自行採用。例：full 有一兩格為負或為 0；兩個負格的比值一個 2.67、一個 1.67。
 - `_score_reweight` 只要這九格有一格為負就印「DRAG」，不等於上面的 Drag，照本節重判。
 
-**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）。
+**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
 
 ## ★ 偏態閘門：decile spread 是平均數，會獎勵「加載變異數」（2026-07-11 新增，必跑）
 
@@ -103,8 +103,8 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 2. **D10 勝率**（top decile 中贏過當日全市場中位數的比例）
 3. **D10 最慘 5%**（top decile 報酬的 5% 分位，尾部風險）
 
-判準：
-- **mean 為正、但 median 反向或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
+判準（上升、下降、反向、改善、變差都是比改動前後；「勝率 < 50%」看改動後的數值）：
+- **mean 上升、但 median 反向（下降）或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
 - mean 上升、上一條沒有命中，但 **D10 最慘 5% 變差** → 附數字交使用者裁決，不自行採用（regime 格或逐年表已否決的，仍不採用）。假設例：mean 與 median 都上升、D10 勝率 53%，但 D10 最慘 5% 由 -27% 變 -29% → 交裁決。
 - mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
 - 三個新指標的計算範本：`analysis/_score_skew_audit.py`（逐 cell 的 mean/median/勝率對照）與 `analysis/_score_vol_neutral_sim.py`（board 層級 tradeoff 曲線），皆為凍結 panel 欄位算術、零 rebuild
