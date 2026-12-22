@@ -81,7 +81,7 @@ _KNOWN_PAUSES = [
                   "parser against the production database while that parser is "
                   "being repaired",
         "started": date(2026, 9, 14),
-        "expires": date(2026, 11, 6),
+        "expires": date(2027, 1, 31),
         "resume_condition": "re-enabling the task is ruled on separately, after "
                             "the write boundary of the 447-company re-judgement "
                             "is complete",
