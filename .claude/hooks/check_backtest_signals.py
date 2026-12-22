@@ -39,7 +39,7 @@ def main():
     signals = set(sig_m.group(1).split(",")) if sig_m else set()
     missing = REQUIRED - signals
 
-    workers_m = re.search(r'--workers\s+(\d+)', cmd)
+    workers_m = re.search(r'--workers[\s=]+["\']?(\d+)', cmd)
     workers = int(workers_m.group(1)) if workers_m else 1
 
     errors = []
