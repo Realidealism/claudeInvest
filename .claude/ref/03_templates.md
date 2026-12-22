@@ -119,7 +119,7 @@ fresh context：prompt 不含實作過程、不含你自己的結論。你自己
 
 **範例**：
 > 背景：制度檔剛改完，未來所有 session 都會依它行動，錯誤會被長期放大。
-> 被審物：c:\Claude\Invest\CLAUDE.md、c:\Claude\Invest\.claude\rules\ 下四檔、c:\Claude\Invest\.claude\ref\ 下各檔。
+> 被審物：c:\Claude\Invest\CLAUDE.md、c:\Claude\Invest\.claude\rules\ 下各檔、c:\Claude\Invest\.claude\ref\ 下各檔。
 > 審查面向：(1) 規則互相打架 (2) 檔案路徑／工具名／模型名是否真實存在 (3) 較弱的模型會誤讀的模糊語句 (4) 路由表有沒有斷鏈。
 > 立場：找問題，不是背書。每檔至少提出一個「這句會被怎麼誤讀」的嘗試。
 > 限制：唯讀，不得執行專案程式。

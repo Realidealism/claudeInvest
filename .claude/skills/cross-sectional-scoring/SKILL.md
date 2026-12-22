@@ -5,7 +5,7 @@ description: ScoreBoard cell ablation / weight tuning / 訊號形式選擇方法
 
 # ScoreBoard cell ablation 方法論（此專案版）
 
-針對 [analysis/score.py](analysis/score.py) 的 ScoreBoard 系統。所有 ablation 用 `~dead_fish` 過濾（佔 panel 49.4%），由 [_score_panel.py](analysis/_score_panel.py) 建構的 ~3.4M panel rows，21+ cells。配合 memory [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md) 永久封存的失敗清單避免重蹈。
+針對 [analysis/score.py](analysis/score.py) 的 ScoreBoard 系統。所有 ablation 用 `~dead_fish` 過濾（佔 panel 49.4%），由 [_score_panel.py](analysis/_score_panel.py) 建構的 ~3.4M panel rows，現行 cell 見下方「已採用 production state」。配合 memory [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md) 永久封存的失敗清單避免重蹈。
 
 ## ★ 參數提案卡（MUST，先於任何 cell / 權重 / 窗口提案）
 
