@@ -15,7 +15,7 @@ Agent tool 的 `subagent_type`：
 | `general-purpose`、`claude` | 多步驟執行：改檔、跑指令 | 會載入 CLAUDE.md、常駐 rules 與 MEMORY.md（2026-11-11 實測），看不到對話歷史。**載入的是 session 開始時的版本**：本 session 改過的制度檔，要在 prompt 裡叫它從磁碟 Read |
 | `claude-code-guide` | 查 Claude Code 官方文件 | 唯讀＋上網。自動授權只及於查閱 Claude Code 官方文件（§1）；拿它查 Claude API 文件或其他網頁屬先問 |
 | `web-fetch` | 讀一個公開網頁 | 你自己的工具清單（含 deferred）有 WebFetch 就直接用，沒有才派它 |
-| `classify-readonly` | 產業分類起草與審查 | 只有 Read、Grep、Glob；派工文字照該專案的交接手冊 |
+| `classify-readonly` | 產業分類起草與審查 | 工具與載入同下一列；派工文字照該專案的交接手冊 |
 | `review-readonly` | 驗收、對抗審查、評審 | 只有 Read、Grep、Glob，**不載入 CLAUDE.md 與 rules**；git 差異先存檔再給路徑 |
 | `fork` | 複製你自己（含完整對話） | **不是 fresh context**，不可用於驗收或第二意見 |
 

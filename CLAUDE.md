@@ -11,7 +11,7 @@ subagent 也會載入本檔。判斷方式：任務來自一份派工 prompt，�
 
 ## 制度檔地圖
 
-**常駐（已在你的 context 裡，不必再 Read）**：本檔、`.claude/rules/01_dispatch.md`（派工）、`.claude/rules/02_judgment.md`（判斷 Rubric 1–12）、`MEMORY.md`（記憶索引）。
+**常駐（已在你的 context 裡，不必再 Read）**：本檔、`.claude/rules/01_dispatch.md`（派工）、`.claude/rules/02_judgment.md`（判斷 Rubric 1–12）、`MEMORY.md`（記憶索引）；其中「不得／勿／MUST NOT」條目與本檔同效。
 
 **按需（命中觸發就先 Read，讀了再動手，不要憑印象）**：
 

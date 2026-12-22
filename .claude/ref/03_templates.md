@@ -6,9 +6,9 @@
 ## 每個 prompt 都要有的東西
 
 - 五段：背景與動機／目標／範圍（含「不要做」）／驗收條件／回報格式
-- **agent 看不到你的對話歷史**，`Explore`、`Plan`、`review-readonly` 連 CLAUDE.md 與 rules 都看不到。它需要的背景全部寫進 prompt，路徑寫絕對路徑。
+- **agent 看不到你的對話歷史**，`Explore`、`Plan`、`review-readonly`、`classify-readonly` 連 CLAUDE.md 與 rules 都看不到。它需要的背景全部寫進 prompt，路徑寫絕對路徑。
 - 其他型別的 agent 會載入 CLAUDE.md 與常駐 rules，但載入的是 **session 開始時的版本**。被驗物若是本 session 改過的制度檔，prompt 要明寫「從磁碟 Read 下列路徑，不要依你 context 裡已有的版本」。
-- **主題涉及訊號工廠、訊號、防守、出場、進場過濾、評分或溫度計攻防時**（含只是要它想點子、找改善方向）：prompt 寫入主題索引的絕對路徑 `C:/Users/Real/.claude/projects/c--Claude-Invest/memory/INDEX_signal_factory.md`，要它照索引讀法第 2 點讀完全文再動手，並在回報裡對每個方案註明命中索引哪一條（沒有就寫沒有）。`Explore`、`Plan`、`review-readonly` 看不到 MEMORY.md 的指標行，不寫就讀不到。收到回報後，每個方案由主對話自己對照索引；命中禁止條目的方案照 Rubric 4 處理，不轉述成可行建議。
+- **主題涉及訊號工廠、訊號、防守、出場、進場過濾、評分或溫度計攻防時**（含只是要它想點子、找改善方向）：prompt 寫入主題索引的絕對路徑 `C:/Users/Real/.claude/projects/c--Claude-Invest/memory/INDEX_signal_factory.md`，要它照索引讀法第 2 點讀完全文再動手，並在回報裡對每個方案註明命中索引哪一條（沒有就寫沒有）。`Explore`、`Plan`、`review-readonly`、`classify-readonly` 看不到 MEMORY.md 的指標行，不寫就讀不到。收到回報後，每個方案由主對話自己對照索引；命中禁止條目的方案照 Rubric 4 處理，不轉述成可行建議。
 - 回報格式永遠包含這兩句：「不確定處明確標注」「長產物寫到 `c:\Claude\Invest\tmp\【子目錄】\`，回報只傳路徑」。派 `review-readonly` 時第二句換成「報告全文放在最後一則回覆，總長 ≤【N】行；放不下時寫明省略了幾項」（它不能寫檔）；報告要留存就由主對話存檔
 - Agent tool 呼叫時顯式傳 `model` 與 `effort`（每個模板標題都寫了該傳什麼；依據是 01_dispatch §3）
 - 驗收與審查類的 prompt **不可**出現「應該沒問題」「我認為已完成」「確認一下」這類引導語，也不要描述實作過程
