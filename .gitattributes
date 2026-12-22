@@ -1,1 +1,5 @@
 db/exposure_writes/** -text
+# These files have byte budgets (check_budget.py); CRLF would push two of them over
+/CLAUDE.md text eol=lf
+/.claude/rules/*.md text eol=lf
+/.claude/ref/*.md text eol=lf
