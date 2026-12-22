@@ -16,6 +16,7 @@ Agent tool 的 `subagent_type`：
 | `claude-code-guide` | 查 Claude Code 官方文件 | 唯讀＋上網。自動授權只及於查閱 Claude Code 官方文件（§1）；拿它查 Claude API 文件或其他網頁屬先問 |
 | `web-fetch` | 讀一個公開網頁 | 你自己的工具清單（含 deferred）有 WebFetch 就直接用，沒有才派它 |
 | `classify-readonly` | 產業分類起草與審查 | 只有 Read、Grep、Glob；派工文字照該專案的交接手冊 |
+| `review-readonly` | 驗收、對抗審查、評審 | 只有 Read、Grep、Glob，**不載入 CLAUDE.md 與 rules**；git 差異先存檔再給路徑 |
 | `fork` | 複製你自己（含完整對話） | **不是 fresh context**，不可用於驗收或第二意見 |
 
 Agent tool 的參數：
@@ -37,7 +38,7 @@ Agent tool 的參數：
 | 情況 | 派 | 授權 |
 |---|---|---|
 | 還不知道答案在哪，要翻很多檔或「掃一遍」某目錄／慣例／命名，而且只需要結論 | `Explore` | 自動 |
-| 驗收 read-back、fresh-context 對抗審查（§6） | `Explore` 或 `general-purpose`，prompt 明寫「唯讀，不得改檔、不得跑專案程式或會寫入的指令」 | 自動，但只限**不跑專案程式**的驗收。要 agent 跑測試或實跑（例：`pytest`）→ 一律「先問」，不論會不會寫入；問之前先過 Rubric 11，把要跑的指令寫給使用者 |
+| 驗收 read-back、fresh-context 對抗審查（§6） | `review-readonly` | 自動。要 agent 跑測試或實跑（例：`pytest`）→ 改派 `general-purpose`，一律「先問」，不論會不會寫入；問之前先過 Rubric 11，把要跑的指令寫給使用者 |
 | 主對話自己跑的回測、build、長輸出指令 | `run_in_background`，或輸出重導到檔案，主對話只讀摘要 | 自動 |
 | 核對 harness 事實：查閱 Claude Code 官方文件 | `claude-code-guide`，prompt 明寫「只查 Claude Code 官方文件、唯讀檢索與整理、不執行任何指令」 | 自動。只授權查閱：照文件去執行指令、安裝、改設定、改 repo 都要另外取得授權 |
 | 查其他網頁（含第三方網站、GitHub 討論）、讀外部文件、做研究 | `general-purpose`、`web-fetch`（回報附來源 URL；prompt 不得含使用者個資） | 先問 |
@@ -75,7 +76,7 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 ## §4 回報合約（寫進每個派工 prompt）
 
 - subagent 只回：**結論、關鍵證據（檔案:行號）、明確標注的不確定處**
-- 長產物（完整報告、大 diff、數據表）寫進檔案（`c:\Claude\Invest\tmp\` 下），回報只傳路徑
+- 長產物（完整報告、大 diff、數據表）寫進檔案（`c:\Claude\Invest\tmp\` 下），回報只傳路徑。例外：`review-readonly` 不能寫檔，報告全文放最後一則回覆，prompt 寫明長度上限
 - 禁止在回報中貼整個檔案內容
 - 找不到就說找不到，做不到就說做不到＋卡在哪，禁止腦補
 
@@ -94,7 +95,6 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 - **同一種做法最多重試 2 輪**。第 3 次動手前必須三選一：換方法、升級模型、問使用者。
 
 正例：sonnet 兩次改同一個 parser 都讓另一條測試壞掉 → 升 opus，prompt 附兩次的 diff 與失敗輸出。
-反例：sonnet 第一次失敗就升 opus 而且沒附錯誤訊息——對方從零重跑，犯同樣的錯。
 
 ## §6 驗證不自驗
 
