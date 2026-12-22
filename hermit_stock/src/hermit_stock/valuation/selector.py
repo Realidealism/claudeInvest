@@ -61,6 +61,10 @@ def _three_year_revenue_growth(reports: list[QuarterlyReport]) -> Decimal | None
     if end_rev is None or start_rev is None or start_rev == 0:
         return None
     ratio = end_rev / start_rev
+    # A sign flip (e.g. negative revenue after adjustments) has no real cube root;
+    # treat it as not computable so the caller falls back to TTM growth.
+    if ratio < 0:
+        return None
     # CAGR = ratio^(1/3) - 1; pow on Decimal is fragile, use float here
     cagr = float(ratio) ** (1 / 3) - 1
     return Decimal(str(cagr))

@@ -173,6 +173,17 @@ def test_selector_falls_back_to_pb_when_unprofitable_and_low_growth() -> None:
     assert method == "PB"
 
 
+def test_selector_falls_back_to_ttm_when_start_revenue_negative() -> None:
+    # 2491-style data: negative annual revenue three years back, positive now.
+    qs = []
+    for year, rev in ((2021, -60), (2022, -60), (2023, 100), (2024, 200)):
+        for q in (1, 2, 3, 4):
+            qs.append(make_quarter(year, q, net_income=Decimal(-10), revenue=Decimal(rev)))
+    # TTM growth is +100%, so the fallback must select PS.
+    method = select_valuation_method(qs)
+    assert method == "PS"
+
+
 # --- methods (snapshot + decision) ---
 
 
