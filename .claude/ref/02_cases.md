@@ -1,7 +1,7 @@
 # 02 判斷力 Rubrics：細節與事故原文
 
 > 按需讀取檔。常駐核心是 `.claude/rules/02_judgment.md`（每條只有觸發與動作）。
-> 本檔放同編號 Rubric 核心沒寫的部分：事故經過、完整條件與表格、狀態碼、例子。核心已寫的不在這裡重複。
+> 本檔放同編號 Rubric 核心沒寫的部分：事故經過、完整條件與表格、狀態碼、例子。核心已寫的規則不在這裡重複，但各節的觸發行、完整條件清單和例子前的說明句除外。
 > **何時讀**：核心某條命中、而且你要據以動手（寫入、採用、宣告完成、設計比對或驗收器）時，讀本檔同編號那一節。
 > 核心與本檔互相矛盾時：暫停與該 Rubric 相關的操作，把兩邊原文並列回報使用者，由使用者裁定；不自行挑一份當權威（處理方式見 [04_maintenance.md](../rules/04_maintenance.md)「改法」第 5 條）。
 > 例子後括號註明的是 memory/ 內的檔名（路徑見 [00_diagnosis.md](00_diagnosis.md) 名詞節）。
@@ -63,12 +63,12 @@
 
 ## Rubric 6：背景工作與長指令的完成判定
 
-**觸發**：派背景 agent、跑 `run_in_background`、等任何長指令。（由 2026-07-06／07-07／07-21 三次踩坑歸納）
+（由 2026-07-06／07-07／07-21 三次踩坑歸納）
 
-- **「完成通知」不等於完成**：`run_in_background` 的指令**直接寫本體**，不可再套 `&`／`nohup`／`Start-Process`——雙重背景會讓外層 shell 立即 fork-and-return exit 0，harness 秒發**假完成通知**（PyInstaller 那次 exe 根本還沒覆寫）。harness 自己會背景化並在真正結束時通知。
-- **完成判定一律看產出檔實況**（mtime／大小／內容變更），不看 log 的中間字樣（PyInstaller 的「PYZ completed successfully」是中間步驟），不等 agent 自醒。
-- **agent 回報「已派出／執行中／等通知」＝角色混淆的空回報，不是進度**：先 `SendMessage` 糾正一次（「你自己就是執行者，沒有別人在跑，立即親自執行原 prompt」），不要急著重派——重派會丟掉它已讀的 context。此為高頻失效模式（2026-07-06～08 至少 8 次）。
-- **預期 >10 分鐘的指令不要掛 tool timeout**：曾在 98% 進度被 timeout 精準砍掉，後續兩次 rebuild 完成後 agent 未被喚醒，pipeline 各停擺 18h／5h，靠主對話查產出檔時間戳才發現。（`Start-Process` 式的 detached 啟動**只用於 `run_in_background` 之外**的直接啟動；走 `run_in_background` 時仍照第一條，指令直接寫本體。）
+- **假完成通知**：PyInstaller 那次在 `run_in_background` 裡又套一層背景，外層 shell 立刻以 exit 0 結束，通知來時 exe 還沒被覆寫。harness 自己會背景化，並在真正結束時通知。`Start-Process` 式的 detached 啟動只用於不走 `run_in_background` 的直接啟動。
+- **log 的中間字樣**：PyInstaller 的「PYZ completed successfully」只是中間步驟。
+- **空回報為什麼不急著重派**：重派會丟掉它已讀的 context。這是高頻失效模式，2026-07-06～08 至少 8 次。
+- **掛 tool timeout 的代價**：曾在 98% 進度被砍掉；後續兩次 rebuild 完成後 agent 沒被喚醒，pipeline 各停擺 18h／5h，靠主對話查產出檔時間戳才發現。
 
 **正例**：build 完成通知來了，仍去查 exe 的 mtime 確認真的被覆寫。
 
@@ -85,36 +85,23 @@
 
 ## Rubric 8：受控比對的分母必須自己閉合
 
-**觸發**：任何 controlled comparison、批次重跑、A/B 兩臂實驗。（由 2026-09-11 兩次同型失效歸納：F11 選檔 49 家實際只比 43 家、prose reader 222 家實際只比 215 家）
+**名詞**：母體中的每一家公司恰好一筆結果紀錄（不只嘗試過的），紀錄的狀態恰好是三種之一：受測 reader 的 outcome（如 rescue／unchanged／changed／lost）、`measurement_error`、獨立 stratum。獨立 stratum＝核心說的「非受測 producer 的列」：母體取自共用資料表，但該列由別的 producer 寫入；它不剔出母體，也不歸入本 reader 的 outcome。
 
-名詞：母體中的每一家公司恰好一筆 result record；record 的狀態恰好是以下三種之一：受測 reader 的 outcome（如 rescue／unchanged／changed／lost）、`measurement_error`、或非受測 producer 的獨立 stratum（母體取自共用資料表、但該列由別的 producer 寫入）。母體閉合＝`reported_population == count(result records) == sum(各 reader outcome) + count(measurement_error) + count(獨立 stratum)`；獨立 stratum 的列不得歸入本 reader 的 outcome。
+**核心沒寫的條件**：
+- 印出來的總數只是母體數，不能當成已比對數。
+- 選不出檔也算 `measurement_error`。它說的是實驗沒完成，不是程式的表現，所以成效的分子和分母都不計。
+- 進度列印不得與結果寫入共用失敗路徑，否則一個 `continue` 會同時抹掉兩者。
 
-四條硬性不變量，驗收時逐條斷言，不以「腳本正常結束」代替：
+**三個實例，同一個形狀：用寬鬆的存在性條件冒充完整性判準**：
+- **受控比對的分母**（2026-09-11）：F11 選檔比對印出「49 家、changed 2」，實際只比了 43 家，整批立論所依的 8906 花王正好落在沒有紀錄的失敗裡；prose reader 比對印出 222 家，實際 215 家。後者補跑後閉合為 222 = rescue 4 + unchanged 217 + measurement_error 1，但**原本失敗的是哪幾家**永遠查不回來——閉合能補，身分不能。
+- **「當日有列」不等於抓成功**（2026-08-07）：查三個月漏抓，先只比交易日曆，7 張市場級表 64/64 全到齊；真正的漏抓是**有列但整個市場側欄位全 NULL**（TWSE 四類共 8 個日期），日期層級的檢查完全看不到。→ 要同時查「每欄位群每日有值檔數 vs 該欄中位數」。按市場別分開的原因：多數 scraper 一支同時抓兩市場，單邊失效時另一邊照樣寫入，合併統計會被稀釋掉。
+- **「>0 即視為完成」**（2026-08-07）：零股回填用「當日價格筆數 >0」做續跑判定，2580 天跳過 1996 天——歷史每天都有 1–14 筆零星非空殘值，那個門檻被殘值全面誤判。→ 續跑與完成判定用**與同列參考欄位的比例**（如 價格筆數 >= 0.8 × 成交量筆數），並先跑一次分布查詢確認乾淨值長什麼樣。
 
-| 不變量 | 為什麼 |
-|---|---|
-| `reported_population == count(result records)`（定義見上） | 印出來的總數是母體，不是已比對數 |
-| `every attempted company == exactly one result record` | 沒有結果的樣本不是「沒事」，是「沒測到」 |
-| `measurement_error` 不是 reader outcome | 下載失敗、請求逾時、選不出檔，都不進成效的分子或分母。它說的是實驗沒完成，不是程式的表現。但仍是一筆 result record，計入母體閉合。 |
-| progress reporting 不得與 result persistence 共用 failure path | 失敗路徑 `continue` 會同時抹掉結果與進度列印。**失敗本身必須產生紀錄**——observability 不能被它要觀察的那件事關掉 |
+**聚合 key 太粗**（2026-09-12）：同一份比對的兩支腳本，權威腳本以**公司**逐筆記錄 → 90/90 閉合；診斷腳本以**頁碼**當 key，同頁多張表互相覆蓋 → 31 家 changed 只印出 25 筆差異，6 家的差異被自己的輸出吃掉。寫比對或稽核腳本前先問「我要主張的單位是什麼」（每家公司的 reader 行為、每個欄位群的每日有值檔數…）。
 
-**三個實例，同一個形狀——用一個寬鬆的存在性條件冒充完整性判準**（原為獨立踩坑條目，2026-09-11 併入）：
-
-- **受控比對的分母**（2026-09-11）：F11 選檔比對印出「49 家、changed 2」，實際只比了 43 家；prose reader 比對印出 222 家，實際 215 家。失敗路徑 `continue` 既不寫結果也跳過進度列印，而 F11 整批立論所依的 8906 花王正好落在未記錄的失敗裡。補跑後閉合為 222 = rescue 4 + unchanged 217 + measurement_error 1；但**原本失敗的是哪幾家**永遠查不回來——閉合能補，身分不能。
-- **「當日有列」不等於抓成功**（2026-08-07）：查三個月漏抓，先只比交易日曆，7 張市場級表 64/64 全到齊；真正的漏抓是**有列但整個市場側欄位全 NULL**（TWSE 四類共 8 個日期），日期層級的檢查完全看不到。→ 查資料完整性 MUST 同時查「每欄位群每日有值檔數 vs 該欄中位數」，且**按市場別分開統計**：多數 scraper 一支同時抓兩市場，單邊失效時另一邊照樣寫入，合併統計會被稀釋掉。
-- **「>0 即視為完成」**（2026-08-07）：零股回填用「當日價格筆數 >0」做續跑判定，2580 天跳過 1996 天——歷史每天都有 1–14 筆零星非空殘值，那個門檻被殘值全面誤判。→ 續跑／完成判定 MUST 用**與同列參考欄位的比例**（如 價格筆數 >= 0.8 × 成交量筆數），並先跑一次分布查詢確認乾淨值長什麼樣。
-
-★**診斷腳本的聚合 key 不得比它要主張的單位更粗**（2026-09-12 追加）：
-同一輪比對，權威腳本以**公司**逐筆記錄 → 90/90 閉合；診斷腳本以**頁碼**當 key，
-同頁多張表互相覆蓋 → 31 家 changed 只印出 25 筆差異，6 家的差異被自己的輸出吃掉。
-觸發條件＝寫任何比對／稽核腳本時；動作＝先問「我要主張的單位是什麼」（每家公司的
-reader 行為、每個欄位群的每日有值檔數…），聚合 key 至少要等於那個單位，比它粗就會
-把 finding 藏起來。這是本 Rubric 第四條的同一個病：observability 不能被它要觀察的
-那件事關掉——差別只在那次是失敗路徑吃掉紀錄，這次是 key 碰撞吃掉紀錄。
-
-★**比對與閉合檢查自己的前提也要先驗**（2026-09-12／10-05 追加）：
-- **兩臂經過不同序列化路徑**（DB/JSON vs 記憶體物件）→ 先正規化型別與排序再比，並用一組已知應為 unchanged 的樣本 smoke test 比對函式本身。`[('a',1)] == [['a',1]]` 恆為 False，1213 大飲內容相同卻被判 changed（2026-09-12）
-- **母體取自共用資料表** → 先查該表有幾個 producer（method／writer 模組）；非受測 producer 的列不計入本 reader 的 outcome，也不剔出母體，獨立成 stratum。1303 南亞等 141 家的列由另兩支 scraper 寫入，曾被誤判 lost（2026-09-12）
+**比對與閉合檢查自己的前提也要先驗**：
+- **兩臂序列化路徑不同**（DB/JSON vs 記憶體物件）：型別和排序都要正規化。`[('a',1)] == [['a',1]]` 恆為 False，1213 大飲內容相同卻被判 changed（2026-09-12）
+- **母體取自共用資料表** → 先查該表有幾個 producer（method／writer 模組）。1303 南亞等 141 家的列由另兩支 scraper 寫入，曾被誤判 lost（2026-09-12）
 - **「每個樣本都要有終局狀態」型檢查** → 狀態集合必須先從被驗 producer 的實際狀態定義與所有產生／回傳路徑確認，不憑印象列舉；補漏列的值標成 validator defect correction，不說成放寬條件。漏列 parse_failed 曾產生 2 家假陽性（2026-10-05）
 
 ## Rubric 9：結構化原始碼不以裸字串替換編輯
@@ -131,36 +118,36 @@ reader 行為、每個欄位群的每日有值檔數…），聚合 key 至少�
 
 ## Rubric 10：寫入權是一份合約——範圍、授權、條件、執行都要對上
 
-**觸發**：要做任何有持久效果的動作（DB 寫入、分類／exposure 變更、repo commit、推 main、release、排程狀態、**寫出 migration 檔**），或稽核過去的這類動作。（由 2026-09-15 分類重判追溯稽核歸納：67 家條件未履行、2 家執行超出授權）
+（由 2026-09-15 分類重判追溯稽核歸納：67 家條件未履行、2 家執行超出授權。觸發清單另含 exposure 變更與 release。）
 
-| 軸 | 寫入前 MUST 回答 | 違反時的狀態 |
+| 軸 | 核心沒寫的判斷點 | 違反時的狀態 |
 |---|---|---|
-| Scope | 這次實際要做的 mutation，每一筆都落在授權的文字範圍內嗎？ | `EXECUTION_EXCEEDS_AUTHORIZATION` |
-| Authority | 有明確裁定、對具體提案的同意，或已授權 mutation 的必然連帶嗎？使用者同意的是「對象集合」，還是連 mutation 的「內容」也看過？ | 沒有授權＝provenance gap；只授權集合、內容沒給看＝`AUTHORIZATION_SCOPE_INSUFFICIENT` |
-| Condition | 授權附帶的前提／覆核／驗收／順序條件，都在寫入前履行並取得確認了嗎？「暫定裁定」轉成最終了嗎？ | `AUTHORIZATION_CONDITION_UNFULFILLED` |
-| Execution | 實際產出的內容和裁定文字一致嗎？執行者、時間、程序和授權模型一致嗎？ | 內容與裁定不同＝`EXECUTION_DIFFERS_FROM_RULING`；執行者／程序不符記入 execution 例外 |
+| 範圍（scope） | — | `EXECUTION_EXCEEDS_AUTHORIZATION` |
+| 授權（authority） | 要有明確裁定、對具體提案的同意，或已授權 mutation 的必然連帶 | 沒有授權＝provenance gap；只授權集合、內容沒給看＝`AUTHORIZATION_SCOPE_INSUFFICIENT` |
+| 條件（condition） | 「暫定裁定」要先轉成最終 | `AUTHORIZATION_CONDITION_UNFULFILLED` |
+| 執行（execution） | 執行者、時間、程序也要和授權模型一致 | 內容與裁定不同＝`EXECUTION_DIFFERS_FROM_RULING`；執行者／程序不符記入 execution 例外 |
 
 治理結果固定五種（2026-09-15 使用者裁定，不再增生）：`AUTHORIZED`（explicit／batch／rule／consequential）、`AUTHORIZATION_CONDITION_UNFULFILLED`（required_review／acceptance／sequencing／provisional_gate）、`EXECUTION_EXCEEDS_AUTHORIZATION`、`EXECUTION_DIFFERS_FROM_RULING`、`AUTHORIZATION_SCOPE_INSUFFICIENT`。「待裁」是工作狀態，不是治理結果。
 
-- **「繼續／好」不自動等於批次授權**。前一則訊息只列出要處理哪些東西（「剩下 [definition] 14 個」），沒列出要寫成什麼，這個同意只及於對象集合。要寫的是定義文字、分類、權重這類內容時，MUST 先把內容給使用者看。
+- **「繼續／好」的效力看前一則訊息列了什麼**：只列出要處理哪些東西、沒列出要寫成什麼，這個同意就只及於對象集合。要寫的是定義文字、分類、權重這類內容時，MUST 先把內容給使用者看。
   - 反例：09-04 對「剩下的 [definition] 14 個」說「繼續」，19 個節點的定義文字事前沒給看就 commit（`1cfa2801`、`739e77be`）。
-  - 反例：09-03 V1 裁定名稱「半導體／電子零組件通路」，寫入的是「半導體通路（含設備與材料）」；事後揭露不會消掉這個差異。
-
-- **條件是授權本體的一部分**。選項說明裡寫「列給你覆核」「修完再送 read-back」「先出草案給你看」，就要先交付那個產物、得到回應才寫入。事後沉默不算履行；事後補審是另一個補救動作，不得改寫當時的授權紀錄。條件類型記為 precondition／required_review／acceptance／sequencing。
+- **執行與裁定不同，事後揭露不會消掉差異**。
+  - 反例：09-03 V1 裁定名稱「半導體／電子零組件通路」，寫入的是「半導體通路（含設備與材料）」。
+- **條件**：寫在選項說明裡的也算授權條件（例：「修完再送 read-back」）。事後補審是另一個補救動作，不得改寫當時的授權紀錄。條件類型記為 precondition／required_review／acceptance／sequencing。
   - 正例：09-06 16:40「先出草案給你看，不直接改 DB」→ 又問了三題、使用者逐題選完才 commit `d1a80ce0`。
   - 反例：09-10 選「完整遷移，39 列逐列讀證據裁定」（附「把名單列給你覆核」），實際 129 列機械判、名單沒交付，就寫進 DB 了。
 - **後來被覆蓋、修正或重讀，只改變資料現況，不回溯消除當時 execution 的治理判定**。稽核時先判當下那一筆寫入，再另外記它現在的狀態。
   - 例：09-08 15:35 在「先修程式，再重跑」授權下，對不在 84 家內的 6166 用正式 DB 跑 scraper → `EXECUTION_EXCEEDS_AUTHORIZATION`，不因之後重讀而撤銷。
-- **範圍比條件更嚴**。授權說「轉 Core pending 並記成缺口」，就不能執行成「整筆移除 exposure」。範圍外的 mutation 要先停下來另外取得授權，不能用「反正結果合理」補正。
-  - 反例：`d1a80ce0` 把友威科、天正國際整筆移除。
+- **範圍比條件更嚴**：授權寫的是 A，就不能執行成 B。
+  - 反例：授權說「轉 Core pending 並記成缺口」，`d1a80ce0` 卻把友威科、天正國際的 exposure 整筆移除。
 - **連帶的結構性維護**（key 對齊、正規化、外鍵修補）如果**沒有語義影響**，可以沿用 parent 授權，但 MUST 在當下記錄 parent mutation；有語義影響的連帶變更（改分類、權重值、節點）要另外取得授權。
   - 例：1341 富林-KY 的 weight_item 隨 NFKC 正規化改成「PU/TPU」，parent 是 09-10「成因 1＋2 寫入資料庫」。
-- **寫出 migration 檔就是排定正式 DB 寫入**：`db/connection.py init_db()` 會在任何 cron／daemon 啟動時自動套用 `schema_migrations` 裡沒有紀錄的 SQL。所以建立 migration 檔前就要取得「最終 DB mutation」的授權，不是只取得「寫一個檔」的授權；稽核時「寫檔者」和「套用者」要分開追。
-  - ★**繞過 `init_db` 手動執行 migration（`cur.execute(open(sql).read())`）又不登記，會被執行兩次**：108–112 都是寫檔當下在 session 裡直接跑，沒寫 `schema_migrations`，之後 snapshot daemon、intraday_publish、ftse_txf_update 的 `init_db` 把它們當成待套用又跑一次才登記。DDL 冪等無害，但 DML（108 的 DELETE 與狀態 UPDATE）是真的第二次寫入。觸發＝要在 session 內套用 migration → 動作＝呼叫 `init_db()`（它會登記），不得直接 execute 檔案內容；稽核時 `applied_at` 只證明「何時被登記」，實際生效時間要用資料本身的時間戳交叉比對。
+- **migration**：`init_db()` 在任何 cron／daemon 啟動時都會套用 `schema_migrations` 裡沒有紀錄的 SQL，所以建立檔案前要取得的是「最終 DB mutation」的授權，不是「寫一個檔」的授權；稽核時「寫檔者」和「套用者」要分開追。
+  - ★**繞過 `init_db` 手動執行又不登記，會被執行兩次**：108–112 都是寫檔當下在 session 裡直接跑，沒寫 `schema_migrations`，之後 snapshot daemon、intraday_publish、ftse_txf_update 的 `init_db` 把它們當成待套用又跑一次才登記。DDL 冪等無害，但 DML（108 的 DELETE 與狀態 UPDATE）是真的第二次寫入。稽核時 `applied_at` 只證明「何時被登記」，實際生效時間要用資料本身的時間戳交叉比對。
 - 稽核工具 MUST 把選項題回答當成使用者決定，並讀選中選項的**完整說明**，因為條件寫在說明裡，不在標籤裡。回答有**兩種格式**：`Your questions have been answered` 與 `The user answered`（後者常是使用者自己打的長篇裁定，條件就在那段文字裡）；只認前者會漏掉 V1、A2-12、B2 這類分支裁定（2026-09-15 查證）。最穩的做法是以 `tool_use_id` 對回 AskUserQuestion 呼叫，不靠前綴字串。
-- **對外連線前先查界線**：診斷外部來源而要發連線前 → 先用主機名與錯誤關鍵字查 memory 並讀命中檔。
+- **對外連線前查界線**：用主機名與錯誤關鍵字當搜尋詞，並讀命中檔；診斷外部來源的探測連線也算。
   - 例：2026-12-02 mopsov SSL 錯誤，先發了 70 次探測連線，之後才讀到前一天「不應擅自連線測試」的裁定。
-- **DB 現況不等於裁定現況**：寫入要另外取得授權，所以「已裁定但還沒寫入」的對象在 DB 上和「從未裁過」看起來一樣。建立新裁定、重新分流或新建紀錄前，先查既有的裁定紀錄（裁定檔、ledger），命中就照既有裁定處理，不重複建案；除非使用者明示重開該裁定。
+- **先查既有裁定**：重新分流或新建紀錄前也要查。命中就照既有裁定處理，不重複建案；除非使用者明示重開該裁定。
   - 例：2026-09-22 把 3178 分流成 CANDIDATE，實際 pilot 已有 2026-09-16 的裁定（細節見 memory `project_industry_rejudge`）。
 
 ## Rubric 11：跑任何可能寫入共用狀態的指令前
