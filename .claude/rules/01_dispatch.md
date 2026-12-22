@@ -100,7 +100,7 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 
 | 被驗物 | 驗法 |
 |---|---|
-| 檔案／文件 | read-back：只給路徑、驗收條件清單與讀法（完整讀完；本 session 改過的檔從磁碟 Read），讓 agent 逐條回答是否達標 |
+| 檔案／文件 | read-back：只給路徑、驗收條件清單與讀法（完整讀完；本 session 改過的檔從磁碟 Read），讓 agent 逐條回答是否達標；例外見 Rubric 2 |
 | 程式碼 | 跑測試或實跑（派 agent 跑屬「先問」，見 §1），回報必須貼輸出原文。「看程式碼邏輯是對的」不算通過。回測另須過 [02_judgment.md](02_judgment.md) Rubric 5。可另用 skill `/code-review`、`/security-review` 補一輪 |
 | 長驗證 | 用 `Monitor` 盯產出檔，不 sleep、不等 agent 自己回報 |
 | 高風險判斷（採不採用、刪東西、對外發送、動 production） | 走 [02_judgment.md](02_judgment.md) 誠實條款的三步階梯 |

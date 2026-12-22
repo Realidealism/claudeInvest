@@ -48,7 +48,7 @@ paths:
 3. **衝突**：新規則與既有規則衝突時，不能只加新的。要嘛改舊的（先問），要嘛在新規則寫明誰優先。
 4. **編號固定**：Rubric 1–12、01_dispatch 的 §0–§6 被 memory 與 skill 用編號引用，不可重排、不可重用。新 Rubric 用下一個號碼（13）。
 5. **核心與細節同步**：改了 `rules/02_judgment.md` 的 Rubric N → 讀 `ref/02_cases.md` 同節，確認沒有變成互相矛盾。任何時候發現核心與細節互相矛盾（不論是誰造成的）→ 暫停與該 Rubric 相關的操作，把兩邊原文並列回報使用者；不自行挑一份當權威，也不自行改掉其中一邊。改授權表（`CLAUDE.md` 或 `01_dispatch.md` §1）任一列 → 同批改另一張表的對應列。
-6. **改完驗收**：(a) `python c:/Claude/Invest/.claude/ref/check_budget.py` 全 PASS；(b) `git status --short` 確認只動到打算動的檔（`.claude/` 被 gitignore，新增的 ref 檔要 `git add -f` 才會進版控）；(c) 派 fresh agent read-back（`01_dispatch.md` §6）。
+6. **改完驗收**：(a) `python c:/Claude/Invest/.claude/ref/check_budget.py` 全 PASS；(b) `git status --short` 確認只動到打算動的檔（`.claude/` 被 gitignore，新增的 ref 檔要 `git add -f` 才會進版控）；(c) 派 fresh agent read-back（`01_dispatch.md` §6），例外見 Rubric 2。
 7. `rules_bak/` 內超過 30 天的備份可提議清理（提議，不自行刪；不含 `.shadow/`）。
 
 ## 教訓寫回哪裡
