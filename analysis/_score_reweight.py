@@ -201,7 +201,7 @@ def main() -> None:
     # ── Per-year Δ table ────────────────────────────────────────────────────
     all_years = sorted({d.year for d in full_d})
     print("\n" + "=" * 70)
-    print("Per-year Δ (reweight − baseline, %, ~dead universe)")
+    print(f"Per-year Δ (reweight − baseline, %) [{universe.split(' ')[0]}]")
     print("=" * 70)
     print(f"  {'year':>4s}  {'n_days':>6s}" + "".join(f"  H{h:>3d}Δ%" for h in HORIZONS))
     print("  " + "-" * 50)

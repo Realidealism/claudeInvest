@@ -34,7 +34,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
 工具 [analysis/_score_reweight.py](analysis/_score_reweight.py) 直接輸出 baseline vs reweighted 的 H×regime decile spread 與 verdict（verdict 只看 mean spread，印出「CLEAN WIN」也不能直接採用，見工作流第 5 步），**預設 ~dead universe**（自動 merge `tmp/dead_fish_panel.parquet`；`--full-universe` 僅供參考不作採用依據）。精度：非 knot-rescue 列（實測 production panel 99.96%）與 rebuild bit-一致；0.04% knot-rescue 列為近似，與現行 `_score_ablation.py` 同級。**不改 score.py、不動 production panel**。多 cell 同時 reweight 直接列多個 `col=scale`（線性可加，不需 combo rebuild）。
 
-⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別對權重皆線性，任意 scale 可用；連續型的 `波動_long`（clip(z×K, ±2.5K)）也是，scale ＝ 新 K ÷ 舊 K，只動 K 或只動上限則不是線性，這支工具算不出來。
+⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別對權重皆線性，任意非負 scale 可用；連續型的 `波動_long`（clip(z×K, ±2.5K)）也是，scale ＝ 新 K ÷ 舊 K，只動 K 或只動上限則不是線性，這支工具算不出來。
 
 ⚠️ **只有三種改動可用算術**：非距離的既有 cell 整格乘上同一個倍數、任何既有 cell 歸零、距離 cap 調降。**其他改動一律 rebuild**，走下面完整流程，例如：新 cell、訊號形式轉換（trend↔event）、改窗口或觸發條件、只改 cell 內的部分點數、距離 cap 調升、`波動_long` 只動 K 或只動上限。**工具看不出你想改什麼**：它會擋下不存在或全零的欄、重複的欄、負的倍數和距離 cap 調升；其他不適用的改動照樣印出數字。先核對輸出的 `computed:` 是不是你要做的改動，不是就 rebuild。
 
@@ -90,7 +90,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 - **以上得不出單一結果** → 附九格數字交使用者裁決，不自行採用。例：full 有一兩格為負或為 0；兩個負格的比值一個 2.67、一個 1.67。
 - `_score_reweight` 只要這九格有一格為負就印「有負格」，這不是結論，照上面的採用 tier 判。
 
-**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
+**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。正負號不同：`_score_reweight` 與 `_score_compare_panels` 是改後減改前；`_score_all_ablation_dead` 是原本減拔除後，正值代表該 cell 有貢獻，套否決條件前要先反號。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
 
 ## ★ 偏態閘門：decile spread 是平均數，會獎勵「加載變異數」（2026-07-11 新增，必跑）
 
