@@ -51,7 +51,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 5. **決策**（三項都看完才下結論）：
    - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
-   - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight` 與 `_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 換成改動後的 total_long 另寫一次性腳本。
+   - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight` 與 `_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 換成改動後的 total_long 另寫一次性腳本。新增 cell 或升權時，還要另跑 `_score_skew_audit.py` 看該 cell 自己的多方中位數（見該節判準）。
    - 三項結論衝突時，先看偏態閘門：mean 下降（不論幅度）、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
 6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
@@ -107,6 +107,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 - **mean 上升、但 median 反向（下降）或勝率 < 50%** → **偏態假象，不採用**（不管 mean spread 多漂亮）
 - mean 上升、上一條沒有命中，但 **D10 最慘 5% 變差** → 附數字交使用者裁決，不自行採用（regime 格或逐年表已否決的，仍不採用）。假設例：mean 與 median 都上升、D10 勝率 53%，但 D10 最慘 5% 由 -27% 變 -29% → 交裁決。
 - mean 下降（不論幅度）、但 median / 勝率 / 尾部三者同時改善 → **可採用**，但必須在 memory 明記「這是一筆用 mean spread 換勝率與 maxL 的交易」並附 tradeoff 表交使用者裁決（不得自行拍板）
+- **新增 cell 或升權時，另看該 cell 自己的多方 cohort 中位數**（跑 `analysis/_score_skew_audit.py`，看 C 段該 cell `bull` 列的 `median`，H=60）：為負，或樣本不足 500 列而沒印出該列 → 即使以上各條都過，仍附數字交使用者裁決，不自行採用（有任一項否決時，照工作流第 5 步的衝突處理）。例：大盤_medium 多方中位數 -0.10，要升權就屬這種。本條只管新增與升權，不是拔除或重審現行 cell 的依據。
 - 三個新指標的計算範本：`analysis/_score_skew_audit.py`（逐 cell 的 mean/median/勝率對照）與 `analysis/_score_vol_neutral_sim.py`（board 層級 tradeoff 曲線），皆為凍結 panel 欄位算術、零 rebuild
 
 **cell 性格體檢（已跑，2026-07-11）**：載波動率最重的正是史上兩大改良——扣抵_long（rho +0.362）與 距離 cells（p233 +0.342 / p377 +0.331 / p144 +0.310）；它們的多方 cohort 平均數是中位數的 4~6 倍、勝率僅 50.6~50.9%。**最誠實的 cell 是洪量家族**（洪量_long 平均 +2.37 / 中位數 +1.34 / 勝率 53.5%，且唯一負向載波動率 rho -0.128）。紅旗：**大盤_medium 多方 cohort 中位數 -0.10、勝率 49.6%**（純右尾）；OBV 三 scope 的空方 cohort 平均數全為正（符號反向）。註：cohort 性格 ≠ 邊際貢獻，此表**不構成拔除依據**，只說明「那個 Δ 是用什麼買來的」。
