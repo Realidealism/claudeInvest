@@ -15,12 +15,14 @@ REMINDER = """[signal-factory protocol reminder]
 用戶訊息含「回測/試看看/跑一下/看效果」之一。若下一步要跑 signal_backtest 全套回測：
   MUST: --signals pick,touch,buy,sell,buy_flee,sell_flee,unified_long,unified_short (8 訊號)
   MUST: --workers 16 (或更高)
-  Ad-hoc 測試例外: 在指令中加 --ad-hoc token 才能繞過 PreToolUse 檢查
+  Ad-hoc 測試例外: 在指令最後加註解 # --ad-hoc 才能繞過 PreToolUse 檢查（不要當成參數傳給程式）
   決策依據: unified_long/unified_short PF（單訊號 PF 不可單獨採用）
 參考: feedback_signal_version_workflow.md / .claude/skills/signal-factory/SKILL.md"""
 
 
 def main():
+    sys.stdin.reconfigure(encoding="utf-8")   # default here is cp950
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         data = json.load(sys.stdin)
     except Exception:

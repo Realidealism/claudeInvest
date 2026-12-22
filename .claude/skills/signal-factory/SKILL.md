@@ -126,8 +126,10 @@ signal  code  name  entry_date  days  net  exit_reason
 ```bash
 # MUST 至少跑 3 個：目標訊號 + unified_long + unified_short
 python -m signal_backtest --signals {target},unified_long,unified_short \
-    --output tmp/sb_adhoc --cache --workers 16
+    --output tmp/sb_adhoc --cache --workers 16  # --ad-hoc
 ```
+
+結尾的註解 `# --ad-hoc` 用來通過回測檢查 hook（訊號不足 8 個時沒加會被擋）；不要當成參數傳，程式不認得這個旗標。
 
 理由：force-exit 連動架構（§5）讓單訊號改動會影響 unified 退場時點，**MUST** 看 unified 結果才能判斷淨效應。沒附 unified 的單訊號表只是局部診斷，**MUST NOT** 拿來做採用決策。
 
