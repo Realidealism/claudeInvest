@@ -17,24 +17,24 @@ description: ScoreBoard cell ablation / weight tuning / 訊號形式選擇方法
 3. **為何是這個步長與點數** — 要能分辨 plateau vs 孤峰。權重升級尤其：不確定就測最小步（±10→±12，見 Weight-upgrade 陷阱）。
 4. **預期方向與可證偽點** — 「若假設成立，應看到 X」（哪個 H、哪個 regime、逐年該長怎樣）。跑完 MUST 對照這句話；方向反了要明說「假設證偽」。
 
-範例（波動率 cell 權重）：
-- ✗「把 低波動_long 從 ±5 升到 ±15 看看」
-- ✓「(1) 假設：v358 加低波動 cell 後三 gate 全面下調，代表該 cell 確實在壓 total_long 的波動偏態；若它 under-weighted，升權應繼續改善偏態閘門三指標。(2) 值域 ±5 → ±7 / ±10：上限取同類別 cells 的權重階梯（多數在 ±10），不直接跳 ±15——扣抵_long ±5→±15 成功是特例，排列/距離同樣跳法都失敗（見 Weight-upgrade 陷阱）。(3) 先測最小步 ±7，確認符號再往上。(4) 若假設成立，median decile spread 與 D10 勝率**同向改善**、mean spread 至多微降；若 mean 升而 median 反向 → 反而是加載波動，假設證偽，棄。」
+範例（波動率 cell 權重；只示範寫法，現行 K=15 是 2026-07-11 使用者裁決的取捨）：
+- ✗「把 `波動_long` 的 K 從 15 升到 30 看看」
+- ✓「(1) 假設：v358 加低波動 cell 後三 gate 全面下調，代表該 cell 確實在壓 total_long 的波動偏態；若它 under-weighted，升權應繼續改善偏態閘門三指標。(2) 值域 K=15 → 18 / 20（上限 2.5K 同步變，±37.5 → ±45 / ±50）：下端是現行值；上端只加三分之一，因為現行上限已遠高於同為連續型的距離 cells（±10），不直接倍增——扣抵_long ±5→±15 成功是特例，排列/距離同樣跳法都失敗（見 Weight-upgrade 陷阱）。(3) 先測最小步 K=18，確認符號再往上。(4) 若假設成立，median decile spread 與 D10 勝率**同向改善**、mean spread 至多微降；若 mean 升而 median 反向 → 反而是加載波動，假設證偽，棄。」
 
 引用任何 cohort / regime / 逐年格做決策前，**MUST 先看該格的 n**；n 小的極端值不得寫進提案，表格產出一律連 n 一起印。
 
 ## 快速路徑：純 weight 改動免 rebuild（改既有 cell 權重 / ablation）
 
-若這次只改**既有 cell 的權重**（或做 ablation＝權重歸零），**不要** rebuild panel。cell 貢獻對權重線性，直接用既有 panel 做欄位算術，27 min → 秒級：
+若這次只改**既有 cell 的權重**（或做 ablation＝權重歸零），**不要** rebuild panel。cell 貢獻對權重線性，直接用既有 panel 做欄位算術，省下一次 rebuild（33~65 min）→ 秒級：
 
 ```bash
 # scale = 新權重 / 舊權重（±5→±15 為 3.0；multiplier 1.341→2.0 為 ~1.49；ablation 為 0）
 python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 ```
 
-工具 [analysis/_score_reweight.py](analysis/_score_reweight.py) 直接輸出 baseline vs reweighted 的 H×regime decile spread 與採用判準，**預設 ~dead universe**（自動 merge `tmp/dead_fish_panel.parquet`；`--full-universe` 僅供參考不作採用依據）。精度：非 knot-rescue 列（實測 production panel 99.96%）與 rebuild bit-一致；0.04% knot-rescue 列為近似，與現行 `_score_ablation.py` 同級。**不改 score.py、不動 production panel**。多 cell 同時 reweight 直接列多個 `col=scale`（線性可加，不需 combo rebuild）。
+工具 [analysis/_score_reweight.py](analysis/_score_reweight.py) 直接輸出 baseline vs reweighted 的 H×regime decile spread 與 verdict（verdict 只看 mean spread，印出「CLEAN WIN」也不能直接採用，見工作流第 5 步），**預設 ~dead universe**（自動 merge `tmp/dead_fish_panel.parquet`；`--full-universe` 僅供參考不作採用依據）。精度：非 knot-rescue 列（實測 production panel 99.96%）與 rebuild bit-一致；0.04% knot-rescue 列為近似，與現行 `_score_ablation.py` 同級。**不改 score.py、不動 production panel**。多 cell 同時 reweight 直接列多個 `col=scale`（線性可加，不需 combo rebuild）。
 
-⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別皆 boolean 線性，任意 scale 可用。
+⚠️ **距離_\* cells 是 continuous cap 型**（欄值 = clip(z×3, ±cap)，權重即 cap，非線性）：scale=0（ablation）與 **cap 調降**（scale<1，工具內部走 clip）精確可算；**cap 調升（scale>1）不可能從 panel 推得**（被截斷列已失去原始 z），工具會報錯——改 score.py 的 cap 後 rebuild。其餘類別對權重皆線性，任意 scale 可用；連續型的 `波動_long`（clip(z×K, ±2.5K)）也是，scale ＝ 新 K ÷ 舊 K，只動 K 或只動上限則不是線性，這支工具算不出來。
 
 ⚠️ **僅限既有 cell 權重**。**新增從未算過的 cell** 或 **訊號形式轉換（trend↔event）** panel 沒有對應欄，`_score_reweight` 會報錯要你 rebuild——這類仍走下面完整流程。
 
@@ -42,13 +42,17 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
 1. **備份 production panel**：`cp tmp/score_panel.parquet tmp/score_panel.bak_<label>`
 2. **一次只改一件事** in [analysis/score.py](analysis/score.py)（cell weight / 新加 cell / 訊號形式轉換）。**永遠不要**同時改兩個獨立變數。
-3. **重建 panel**：`python -m analysis._score_panel`（實測 33~65 min，full universe 1943 stocks × ~8.7 年；進度輸出走 stderr。**背景跑必須 detached（Start-Process）不帶 tool timeout**——60 分鐘 timeout 曾在 98% 處砍掉一次 rebuild）
+3. **重建 panel**：`python -m analysis._score_panel`（實測 33~65 min，full universe 1943 stocks × ~8.7 年；進度輸出走 stderr。**用 `run_in_background` 直接跑這行本體，不套 `Start-Process`／`&`，也不設 tool timeout**——60 分鐘 timeout 曾在 98% 處砍掉一次 rebuild。完成與否看 `tmp/score_panel.parquet` 的 mtime 與大小，見 02_judgment Rubric 6）
 4. **對照** vs backup：
    ```
    python -m analysis._score_compare_panels <baseline_path> "<label>" "<cell1,cell2,...>"
    ```
    工具：[analysis/_score_compare_panels.py](analysis/_score_compare_panels.py)
-5. **決策**：全 H × regime ≥ 0 → 採用；任何 regime 明顯拖累 → 拒絕；mixed → tradeoff 評估。
+5. **決策**（三項都看完才下結論）：
+   - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
+   - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
+   - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight` 與 `_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 換成改動後的 total_long 另寫一次性腳本。
+   - 三項結論衝突時，先看偏態閘門：mean 微降、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
 6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
 
@@ -62,7 +66,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 - Dead-fish panel：`tmp/dead_fish_panel.parquet`（建構工具 [analysis/_build_dead_fish_panel.py](analysis/_build_dead_fish_panel.py)，~1 min；重建只在加新股或週期性更新時做）
 - 在 ablation 端過濾（實作為 left-merge + `fillna(False)` 後濾 `~is_dead_fish`——dead panel 缺的日期視為活股，**不是** inner join，inner 會整批丟掉 dead panel 未涵蓋的日期），**不要**在 score_panel build 階段過濾（保留 universe 選擇彈性）
 - dead panel 落後 score panel 的期間會整段被當活股 → 兩者其中一個 rebuild 後，檢查另一個的 max date 是否跟上
-- 範本：[analysis/_score_obv_ablation_dead.py](analysis/_score_obv_ablation_dead.py)、[analysis/_score_all_ablation_dead.py](analysis/_score_all_ablation_dead.py)（全 cell 一次跑）
+- 範本：[analysis/_score_all_ablation_dead.py](analysis/_score_all_ablation_dead.py)（全 cell 一次跑，已用現行 regime）、[analysis/_score_obv_ablation_dead.py](analysis/_score_obv_ablation_dead.py)（仍用已廢的年份切，重用前先換 regime，見「工具索引」表下的說明）
 - 死魚雜訊會偽造 bear regime hedge — bear edge 在 ~dead 下消失的 cell，原本只是死魚下漂 + signal 同向的偽相關
 
 ## Holdout：只用 2026-11-02 以前的日期（2026-10-19 使用者裁定）
@@ -72,16 +76,19 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 - **觸發**：任何 cell／權重／窗口的採用評估、ablation、forward-return proxy、逐年 Δspread 拆解。
 - **動作**：讀 score panel 後先濾 `date < HOLDOUT_START`（從 `signal_backtest.engine` import，不要寫死日期）再算；報告註明已截斷。forward-return 的視窗可以跨過起始日，但樣本日（訊號日）必須在之前。
 - 例：`df = df[df["date"] < pd.Timestamp(HOLDOUT_START)]`，放在 dead-fish merge 之前。
+- **現有工具都沒有這個過濾**（2026-12-22 核對 `_score_reweight`、`_score_ablation`、`_score_all_ablation_dead`、`_score_compare_panels`）。目前的 panel 只到 2026-07-09，不受影響；之後 rebuild 出來的 panel 若含起始日以後的日期，MUST 先截斷再跑工具：完整版另存一份，把濾過 `date < HOLDOUT_START` 的版本放在 `tmp/score_panel.parquet`（除了 `_score_reweight` 可用 `--panel` 指定，其餘三支都固定讀這個路徑）。`_score_compare_panels` 的 baseline 檔也要同樣截斷。
 - 起始日要移動或重設，只能由使用者裁定。
 
 ## Regime split — 預設拆解（2026-07-07 改制：breadth 日級分桶）
 
 forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M, bear_M, neutral_M}。regime 來自 `tw.market_breadth` 日級 trend 標籤（`_score_ablation.regime_from_breadth()`：bull={+1,+2,+3}、bear={-1,-2,-3}、neutral={0}，L=long_trend、M=medium_trend）。**採用判準只看 full + bull_L + bear_L**；M 桶與 neutral 標 [ref] 供參考。舊制年份切（BEAR_YEARS={2021,2022}）已廢——2021 實為多頭年（bull_L 136/244 日），年份切曾製造「bear 巨賺」假象差點誤採用排列拔除。
 
-採用 tier：
+採用 tier（由上往下判，先命中的算數）：
 - **Clean win**：全 H × (full/bull_L/bear_L) ≥ 0。例：2026-05-13 扣抵_long ±5→±15（舊制數字 H=60 full +0.253）。
-- **Tradeoff**：full 正、某 regime 微負。算 gain/loss 比；> 2 偏採用；< 1.5 拒絕或找中間 weight。
-- **Drag**：任何 horizon × regime 持續負。拒絕。
+- **Drag**：full／bull_L／bear_L 任一個的 H=5、20、60 三格 Δ 全為負 → 拒絕，不再算 gain/loss（唯一例外：工作流第 5 步寫的「mean 微降、但偏態三指標同時改善」，交使用者裁決）。例：波浪 Round 1（五個事件全塞 medium）全 regime 全 horizon 皆負（舊制數字 H=60 full -0.070pp）。
+- **Tradeoff**：full 三格皆正、bull_L 或 bear_L 有一兩格為負。每個負格各算 gain/loss 比（同一 horizon 的 full Δ ÷ 該 regime 負 Δ 的絕對值；算法例：洪量 ±15→±10 的 H=60 是 +0.140 與 -0.060，比值 2.33，舊制數字）：> 2 偏採用；1.5～2（含兩端）附數字交使用者裁決；< 1.5 拒絕或找中間 weight。
+- **以上得不出單一結果** → 附九格數字交使用者裁決，不自行採用。例：full 有一兩格為負或為 0；兩個負格的比值一個 2.67、一個 1.67。
+- `_score_reweight` 只要這九格有一格為負就印「DRAG」，不等於上面的 Drag，照本節重判。
 
 **逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）。
 
@@ -153,7 +160,9 @@ Event form 標準設計：±5 fresh (0-1d 窗口) / ±3 carry (2-5d 窗口) / 6d
 - **組合實測**：+0.319（naive 的 81%）
 - H=60 bear naive sum +0.029、實測 +0.041（141%，positive interaction）
 
-## 已採用 production state（cell/weight 最後改動 2026-05-13；2026-07-07 複查仍為當前——期間 score.py 的 v195/v205/v208/v303 皆為 signal-factory DefenseRule，非 ScoreBoard cell/weight）
+## 已採用 production state（cell/weight 最後改動 2026-07-11；2026-12-22 對 score.py 核對）
+
+現行 22 個 cell：扣抵 medium/long、排列 medium/long、大盤 medium、洪量 short/medium/long、波浪 short/long、MACD short/long、OBV short/medium/long、Donchian long、距離 p55/89/144/233/377（皆 long）、低波動 long（panel 欄名 `波動_long`）。動手前以 [analysis/score.py](analysis/score.py) 的 `build_scoreboard` 為準。
 
 | 變更 | 採用日 | H=60 full Δ |
 |---|---|---:|
@@ -162,9 +171,11 @@ Event form 標準設計：±5 fresh (0-1d 窗口) / ±3 carry (2-5d 窗口) / 6d
 | C dampened weights + Donchian Fib 233 | 2026-05-04 | +0.057 |
 | 4 距離 cells (p55/89/144/233) | 2026-05-04 | +0.346 |
 | **扣抵_long ±15 + 洪量 ±10**（~dead 評估）| 2026-05-13 | **+0.319** |
+| 加距離_p377、拔波浪_medium（~dead 評估）| 2026-05-13 | +0.034 |
 | 拔 MACD_medium + 大盤_long（breadth regime 複審，凍結算術 combo）| 2026-07-07 | +0.035（H5 +0.012 / H20 +0.018，九格全正）|
+| 加低波動_long（使用者裁決：用 mean spread 換勝率與最大虧損）| 2026-07-11 | −0.59（median 0.863→1.764、D10 勝率 51.7→53.8%、D10 最慘 5% −29.34→−26.98%）|
 
-累計 H=60 full +1.14pp / +37% 相對原始 baseline。
+累計 H=60 full +1.14pp / +37% 相對原始 baseline（只加總前五列）。加上距離_p377 那列約 +1.17pp / +38%（~dead 估計）；最後兩列是之後在凍結 panel 上另外量的，不併入。
 
 ## 永久封存路線（不要再試）
 
@@ -183,12 +194,14 @@ Event form 標準設計：±5 fresh (0-1d 窗口) / ±3 carry (2-5d 窗口) / 6d
 | 用途 | 腳本 |
 |---|---|
 | 純 weight 改動免 rebuild（欄位算術，秒級，預設 ~dead）| [analysis/_score_reweight.py](analysis/_score_reweight.py) — `"col=scale,..."`（scale=新/舊權重，ablation=0；距離 cap 只可降不可升）|
-| 建 score panel（新 cell / 換形式才需）| [analysis/_score_panel.py](analysis/_score_panel.py)（~27 min）|
+| 建 score panel（新 cell / 換形式才需）| [analysis/_score_panel.py](analysis/_score_panel.py)（33~65 min）|
 | 建 dead_fish 過濾 panel | [analysis/_build_dead_fish_panel.py](analysis/_build_dead_fish_panel.py)（~1 min）|
 | 兩 panel 對照 | [analysis/_score_compare_panels.py](analysis/_score_compare_panels.py) |
 | 全 cell 雙宇宙 ablation（含排列/大盤等無專屬模組的類別）| [analysis/_score_all_ablation_dead.py](analysis/_score_all_ablation_dead.py)（~dead）/ [analysis/_score_ablation.py](analysis/_score_ablation.py)（全宇宙）|
 | OBV cell ablation | [analysis/_score_obv_ablation_dead.py](analysis/_score_obv_ablation_dead.py) / [analysis/_score_obv_ablation.py](analysis/_score_obv_ablation.py) |
 | 類別專用 ablation（僅這幾類有專屬模組）| `analysis/_score_<category>_ablation.py`（macd / wave / donchian_lucas / knot）；排列(sort)、大盤(breadth) 無專屬模組，走上面兩支通用 ablation |
+
+**專用 ablation 重用前先換成現行 regime**：OBV 兩支與 macd／wave／donchian_lucas／knot 四支仍用已廢的 `BULL_YEARS`／`BEAR_YEARS` 年份切（2026-12-22 核對），印出的 bull／bear 格不能拿來套採用 tier。改用 `_score_ablation.regime_from_breadth(valid_dates)`，寫法照 `_score_all_ablation_dead.py` 的 `compute_cell_deltas`。只要看單一 cell 的邊際貢獻，直接跑 `_score_all_ablation_dead.py` 即可。
 
 ## Anti-patterns
 

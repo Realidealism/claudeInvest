@@ -26,7 +26,7 @@ python -m signal_backtest --signals pick,touch,buy,sell,buy_flee,sell_flee,unifi
 # MUST 加 --cache 跟 --workers 16（細節見 §1b）
 
 # Step 4: 歸檔
-cp -r tmp/sb_compare/* tmp/sb_versions/v{N}_{slug}/
+mkdir -p tmp/sb_versions/v{N}_{slug} && cp -r tmp/sb_compare/* tmp/sb_versions/v{N}_{slug}/
 
 # Step 5: 寫入 SQLite
 python -m signal_backtest._versions add v{N} "用戶描述" --scan-dir tmp/sb_versions/v{N}_{slug}/
@@ -62,30 +62,9 @@ python -m signal_backtest._versions tdiff v{N-1} v{N} --all-signals
 
 任何訊號條件改動 MUST 列出「**受害股**」— 讓用戶看見改動付出的代價，不只看平均指標升降。
 
-**2026-07-06 起首選工具**：`python -m signal_backtest._versions tdiff v{N-1} v{N} --signal X`（[signal_backtest/_trade_diff.py](signal_backtest/_trade_diff.py)）已內建 A/B 兩面向 + 年度歸因 + 集中時段，直接跑指令即可，不必再手寫下方 inline script。下方樣板保留作 fallback（tdiff 壞掉或需客製欄位時用）。
+**2026-07-06 起首選工具**：`python -m signal_backtest._versions tdiff v{N-1} v{N} --signal X`（[signal_backtest/_trade_diff.py](signal_backtest/_trade_diff.py)）已內建 A/B 兩面向 + 年度歸因 + 集中時段，直接跑指令即可。
 
-兩個面向：
-
-**A. 既有 trade 變差**（同 stock+entry_date 兩版都進，新版淨報酬退步）：
-```python
-for s in changed_signals:
-    v_old = pd.read_parquet(f'.../{prev_v}/{s}/trades.parquet')
-    v_new = pd.read_parquet(f'.../{this_v}/{s}/trades.parquet')
-    # ... canonical column rename ...
-    m = v_old.merge(v_new, on=['code','entry_date'], suffixes=('_old','_new'))
-    m['diff'] = m['net_new'] - m['net_old']
-    worse = m[m['diff'] < -5].nsmallest(10, 'diff')   # 砍 5% 以上
-    # 列出 code/name/entry_date/net_old/net_new/diff/exit_reason
-```
-
-**B. 新進場大虧**（新版獨有的 trade，淨報酬 < -10%）：
-```python
-v_old_keys = set(v_old[['code','entry_date']].apply(tuple, axis=1))
-v_new_keys = v_new[['code','entry_date']].apply(tuple, axis=1)
-new_trades = v_new[~v_new_keys.isin(v_old_keys)]
-big_losses = new_trades[new_trades.net < -10].nsmallest(10, 'net')
-# 列出 code/name/entry_date/net/exit_reason
-```
+兩個面向：A＝同 stock+entry_date 兩版都進、新版淨報酬退步超過 5pp；B＝新版獨有、淨報酬 < -10%。各列最差 10 筆。
 
 **為什麼必列**：
 - 平均指標（PF / 勝率 / 賺賠比）看不到「單一極端 case」對 maxL 的影響
@@ -93,17 +72,7 @@ big_losses = new_trades[new_trades.net < -10].nsmallest(10, 'net')
 - 觀察受害股可發現「需要加什麼防守」的線索（例如 2530 華建提示了 metric mismatch bug）
 - 用戶可以從受害股清單質疑改動是否真的「淨利」（即使整體 PF 升，也許犧牲了不該犧牲的部位）
 
-**樣板格式**：
-```
-=== A. 同 trade 變差 Top 10 ===
-signal  code  name  entry_date  net_old  net_new  diff  exit_reason_new
-
-=== B. 新進場大虧 Top 10 ===
-signal  code  name  entry_date  days  net  exit_reason
-
-=== 集中時段觀察 ===
-(若 5+ 筆同月份集中，明確指出，如「2021/4-5 集中：航海王崩跌段」)
-```
+**集中時段**：受害交易同一個月有 5 筆以上 → 報告 MUST 點名該時段（tdiff 只印月份分布，不會自己點名），例：「2021/4-5 集中：航海王崩跌段」。
 
 詳見 [feedback_signal_version_workflow.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_signal_version_workflow.md)。
 
@@ -115,7 +84,7 @@ signal  code  name  entry_date  days  net  exit_reason
 | ScoreBoard 自動 invalidate | 配置改變（cells/weights/knot）via `board_fingerprint()` 自動 |
 | cell 邏輯改但 name/points 不變 | 要手動 bump `SCORE_CACHE_VERSION` |
 | 舊 fingerprint 殘留 cache | 每 process 首次 `load_stock_data` 時自動清理 |
-| **dataclass schema 改變** | `VolumeResult / BSResult / CloseResult` 加減欄位 → **MUST `rm -rf data/stock_cache/`**，否則 AttributeError |
+| **dataclass schema 改變** | `VolumeResult / BSResult / CloseResult` 等進快取的 dataclass 加減欄位 → **MUST `rm -rf data/stock_cache/`**，否則 AttributeError |
 | `--workers 16` | physical cores 上限（避開 hyperthreading 遞減）|
 | 速度實測（Win 16C/24T） | w=1 27:46 / w=16 ScoreBoard 不 cache 3:02 / w=16 + SB cold 3:55 / **w=16 + SB warm 27s（61.7x）** |
 
@@ -131,7 +100,7 @@ python -m signal_backtest --signals {target},unified_long,unified_short \
 
 結尾的註解 `# --ad-hoc` 用來通過回測檢查 hook（訊號不足 8 個時沒加會被擋）；不要當成參數傳，程式不認得這個旗標。
 
-理由：force-exit 連動架構（§5）讓單訊號改動會影響 unified 退場時點，**MUST** 看 unified 結果才能判斷淨效應。沒附 unified 的單訊號表只是局部診斷，**MUST NOT** 拿來做採用決策。
+理由：線上持倉來自 unified，而各訊號的進場與防守規則會帶進 unified（§4、§5a），**MUST** 看 unified 結果才能判斷淨效應。沒附 unified 的單訊號表只是局部診斷，**MUST NOT** 拿來做採用決策。
 
 單訊號 ad-hoc 測試 **MUST NOT** 寫入 `signal_versions.db`（避免污染版本軸）— 等決定後再走完整 1-7 步。
 
@@ -154,9 +123,9 @@ python -m signal_backtest --signals {target},unified_long,unified_short \
 | **MUST** 用 `.pct` (-100~+100) 而非 raw `.score`；helper 是 `_long_pct_array` / `_short_pct_array` | [feedback_score_use_pct.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_score_use_pct.md) |
 | **MUST** 做多用 `_long_pct_array`、做空用 `_short_pct_array`（雖 99.98% 鏡像對偶仍分開） | [feedback_score_pct_side_split.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_score_pct_side_split.md) |
 | **MUST** 方向側用中文「多」/「空」（或「做多」/「做空」），避開英文 long / short（會跟時框 short/medium/long ScoreCard 詞彙混淆）；表格欄位偏好短形「多」「空」 | [feedback_long_short_chinese.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_long_short_chinese.md) |
-| **MUST** 任何單訊號回測（含 `--signal X` ad-hoc 測試）報告必須同時跑/顯示 unified_long + unified_short 結果，因 force-exit 連動讓單訊號改動會影響合 entry mode（見 §5） | feedback_signal_version_workflow.md + §5 |
+| **MUST** 任何單訊號回測（含 `--signal X` ad-hoc 測試）報告必須同時跑/顯示 unified_long + unified_short 結果，因各訊號的進場與防守規則會帶進 unified（見 §4、§5a） | feedback_signal_version_workflow.md + §4 |
 | **MUST** trailing stop 用 `freeze=True`，不隨新訊號移動 | [feedback_trailing_stop_freeze.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_trailing_stop_freeze.md) |
-| **MUST NOT** 主動 commit；用戶看完 diff 確認再 commit | feedback_signal_version_workflow.md |
+| **MUST NOT** 主動 commit／push；用戶看完 diff 確認再 commit | feedback_signal_version_workflow.md |
 
 ## 3. 評估標準（MUST 全部達標才視為改良）
 
@@ -178,10 +147,10 @@ python -m signal_backtest --signals {target},unified_long,unified_short \
 
 恆等式：`PF = 賺賠比 × (勝率 / (1-勝率))`
 
-**同 PF 不同賺賠比**：賺賠比高的更 robust（trend-following 形態），低的脆弱（scalpy，cost 一漲就崩）。
+**同 PF 不同賺賠比**：賺賠比高的更 robust（trend-following 形態），低的脆弱（< 1.7，scalpy，cost 一漲就崩）。
 **同訊號 tune 方向**：賺賠比 < 1.7 而 PF < 1 → 改 stop loss / trailing stop 結構，不是調 score gate 閾值。
 
-## 4. 合池 PF 才是真實評估（pick/touch/buy/sell）
+## 4. 合池 PF 才是真實評估（6 訊號串接）
 
 [feedback_signal_portfolio_eval.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_signal_portfolio_eval.md)：
 
@@ -199,62 +168,46 @@ python -m signal_backtest --signals {target},unified_long,unified_short \
 - 報告 **MUST** 列 unified_long／unified_short 的 Δ
 - 改動碰到上列任一項時（**看改了什麼，不看 unified 輸出有沒有變**：同時改了防守規則時 unified 也會變，缺的那項會被掩蓋），**MUST** 點名「線上未同步：<哪一項>」，並問使用者是否同步到 unified
 
-## 5. Flee 訊號 force-exit 設計與評估
+## 5. Flee 訊號：價值在自身進場，force-exit 只剩接線
 
-`buy_flee` / `sell_flee` 是整個 signal-factory 最特殊的訊號類別 — 4 個子段集中討論。〔2026-11-18：本節以 flee 的 force-exit 角色為前提；`project_flee_force_exit_revival_failed.md`（2026-07-02 以 v351 實測）與本節多處不一致，依主題索引 §6-E 以該檔為準（索引第 8 條）。〕
+`buy_flee` / `sell_flee` 原本的設計意圖是兼任其他訊號的提早離場 trigger。實測這個角色已經不起作用；用「放寬 flee 進場／gate」復活它，已永久封存（主題索引第 8 條，來源 `project_flee_force_exit_revival_failed.md`）。現在把它們當成**自身的反轉進場訊號**來評估。
 
-### 5a. 雙重角色架構
+### 5a. 接線（程式現況，2026-12-22 核對）
 
-[project_signal_force_exit_architecture.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_signal_force_exit_architecture.md)：
+| flee 訊號 | 自身進場 | 接到誰的出場 |
+|---|---|---|
+| `buy_flee_signal` | buy_flee 做空、unified_short 的一個 tier | pick、buy、sell_flee、unified_long |
+| `sell_flee_signal` | sell_flee 做多、unified_long 的一個 tier | touch、sell、buy_flee、unified_short |
 
-`buy_flee` / `sell_flee` 同時是：
-- **自身的 entry signal**（觸發後做空 / 做多）
-- **pick / buy / touch / sell 的強制出場 trigger**
-
-**MUST** 意識到動 buy_flee/sell_flee 條件會連動其他 4 訊號的退場時點 → 隔離測試一個訊號改動是不可能的，永遠看合池影響。
-
-（用戶 insight：「flee 本來就是要做為提早離場做準備，不然只是另一個做多做空」）
+出場接線幾乎不觸發（數字見 5d），但仍在程式裡，而且 flee 的進場會佔用 unified 的部位。所以改 flee 條件 **MUST** 跑完整 8 訊號、看合池與 unified，不可只看 flee 自己。
 
 ### 5b. Flee 改良的評估規則
 
-**MUST** 額外滿足：
+1. 採用標準與其他訊號相同（§3、§4）。
+2. 報告 MUST 另列 flee 的交易數 Δ，與 unified_long／unified_short 的 Δ。
+3. 「訊號出場」比例不是採用判準：pick/touch/buy/sell 接近 0% 是常態，不是這次改動造成的退化。
 
-1. **觸發頻率必須維持足夠密度服務 force-exit 角色** — flee trades 大幅下降意味著「離場警報變稀」，即便自身 PF 升、合池 PF 升，也**MUST** 視為功能退化警訊
-2. **MUST NOT** 把 flee 當成第 7 個 entry-only 訊號優化 — 違反 §2 invariant（6 訊號固定，flee 不可變成普通做空/做多）
-3. flee 報告 MUST 額外包含：
-   - flee trade count Δ（不只 PF）
-   - 對 pick/touch/buy/sell 的「訊號出場」比例 Δ（trades.parquet 的 `出場原因` 欄位算）
-   - 若「訊號出場」比例 < 1%，警示用戶 flee 已實質失去 force-exit 角色
+### 5c. PF 升、交易數大減時先查集中度
 
-### 5c. 合池 PF 對 flee 是表面指標
+flee 的 PF 上升可能只是交易變少、剩下的集中在少數事件。交易數大減時 MUST 先看 n、逐年分布與前後半（02_judgment Rubric 5 第 2、6 點），過了才算改善。反過來，交易數下降本身不構成否決理由。
 
-「flee 自身 PF 升 + 合池 PF 升」可能來自「flee 變稀導致自身 trade set 集中在高 PF 事件」，**而非真實 edge 改善**。
+### 5d. 想讓 pick/touch/buy/sell 提早出場
 
-範例：v152 → v167 flee 觸發從 buy_flee 844 / sell_flee 2724 → 210 / 823，合池 PF 看似升，但 flee 已退化成「低頻純 entry 訊號」。
+**MUST NOT** 用「放寬 flee 進場／gate、讓 flee 觸發更密」來達成。v351 基線實測（2026-07-02）：gate 降 10／20 點，合池 PF −0.0232／−0.0943；buy_flee 由 239 筆增到 4,362 筆，pick 的訊號出場也只到 0.28%。原因是逐日收緊的防守價幾乎永遠早於反轉訊號觸發。有量過的版本（v167、v351、v356、v358、v371）這個比例都低於 1%，例：
 
-→ 真正 flee 改良 MUST 同時看：合池 PF + flee trade count + 其他訊號「訊號出場」比例（§5b 第 3 點）
+| 訊號出場 % | pick | touch | buy | sell |
+|---|---:|---:|---:|---:|
+| v351 | 0% | 0% | 0% | 0.05% |
+| v371 | 0.08% | 0% | 0% | 0.04% |
 
-### 5d. Force-exit 角色弱化警訊量化
+（重算：各訊號 `trades.parquet` 的 `出場原因` 欄 `value_counts(normalize=True)`。）
 
-v167 當時實測 exit_reason 分布（snapshot，可能已過時，audit 跑 `trades['出場原因'].value_counts(normalize=True)`）：
+能走的是非 flee 路徑：
+- `long_floor_period` / `short_floor_period`（trailing stop 視窗）
+- 新的事件型 `DefenseRule`
+- pick/touch/buy/sell 的 `long_exit` / `short_exit` 來源（多訊號 OR）
 
-| 訊號 | 訊號出場 % | 防守價 % |
-|---|---:|---:|
-| pick | 0.0% | 99.2% |
-| touch | 0.2% | 98.5% |
-| buy | 0.0% | 96.2% |
-| sell | 0.1% | 98.7% |
-
-訊號出場 < 1% 表示 flee 已實質失去 force-exit 角色（v167 退化來源：v152→v167 一連串 flee 進場條件收嚴 — rise3 拿掉、階梯 gate、rise3 d80 等）。
-
-**改良方向修正**：
-
-1. 想要 flee 服務 force-exit → MUST 讓 flee 觸發更密（放寬進場條件、加新觸發 path），即使稀釋 flee 自身 PF
-2. 想要其他訊號提早停損停利，除了讓 flee 變密，可改：
-   - `long_floor_period` / `short_floor_period`（trailing stop 視窗）
-   - 加新 `DefenseRule`（事件型防守，不限 flee 訊號）
-   - 改 pick/touch/buy/sell 的 `long_exit` / `short_exit` 來源（多訊號 OR）
-3. **MUST NOT** 把 v167「flee 觸發極低 → 自身 PF 升」當成功優化 — 那是把 flee 推向 entry-only，背離設計意圖
+列在這裡不等於核准：這三類各有一部分做法已封存或測過不採用，做多側尤其多。提案前先對主題索引全文，命中就停。改動這些項目時，另照 §4「unified 同步」處理。
 
 ## 6. ScoreBoard pct 整合
 
@@ -273,7 +226,7 @@ v167 當時實測 exit_reason 分布（snapshot，可能已過時，audit 跑 `t
 | # | 消費點 | 位置 | 來源 date set |
 |---|---|---|---|
 | 1 | buy 進場 `rule_not_defensive`（v359） | `_conditions.py` | `_stance_block_dates()` |
-| 2 | buy 防守 `STANCE_HELD_DEFENSE=8`（v361） | `buy_sell.py` | `_stance_long_held_dates(8)` |
+| 2 | buy 防守 `STANCE_HELD_DEFENSE=7`（v361 加入；v364 由 8 改為 7） | `buy_sell.py` | `_stance_long_held_dates(7)`（參數以程式常數為準） |
 | 3 | sell 進場 `SELL_STANCE_GATE=(3,25)`（v362） | `_conditions.py` | `_stance_long_held_dates(3)` |
 
 → **會變的是 buy 與 sell**；pick / touch / buy_flee / sell_flee 不消費 stance，應 bit-identical。（v363 另改了溫度計內部的 A 票投票形式，不新增消費點但同時動到 `top_vote` 與 swing 層兩個下游。）
@@ -368,6 +321,8 @@ Known Go 欄位類別（命名規律）：
 
 **MUST**：port 新 Go 規則時 grep 該變數真實 calculation，**MUST NOT** 信 struct 註解。
 
+**MUST NOT** 直接複製 Go 規則：Go state machine ≠ 我們的 SMA 條件，先 dry-run。
+
 ## 10. Bug-fix 後 re-sweep 義務
 
 修了會影響 entry/defense 條件行為的 bug 後（特別是 metric mismatch、helper 誤用等），原本在 buggy 環境 sweep 出來的閾值可能不再最佳。**MUST**：
@@ -386,7 +341,7 @@ Known Go 欄位類別（命名規律）：
 **動作**：提案訊息 MUST 含以下四問的答案，缺一不得開跑。答不出來的那一問，就是還沒想清楚的地方。
 
 1. **為何是這個參數** — 機制假設，或觀察到的具體失效模式（哪些交易壞在這裡）。「試試看」「順便一起掃」不是理由。
-2. **為何是這個值域** — 每個端點的來源：現行 baseline ±N / 本序列上已知的分布 / 市場慣例。**沿用他處參數 MUST 標「借用自 X，本序列未驗」，且不得當中心點**——借來的參數不算參數，挑選理由會隨舊用途一起失效（RS window 123 案例，02_judgment Rubric 5 第 6 點）。
+2. **為何是這個值域** — 每個端點的來源：現行 baseline ±N / 本序列上已知的分布 / 市場慣例。**沿用他處參數 MUST 標「借用自 X，本序列未驗」，不得當中心點，且 MUST 在本序列重掃**——借來的參數不算參數，挑選理由會隨舊用途一起失效（RS window 123 案例，02_judgment Rubric 5 第 6 點）。
 3. **為何是這個步長與點數** — 要能分辨 plateau vs 孤峰。步長太粗看不出 plateau，太細只是噪音。
 4. **預期方向與可證偽點** — 「若假設成立，應看到 X」。跑完 MUST 對照這句話；方向反了要明說「假設證偽」，不得事後改口成「本來就只是想看看」。
 
@@ -398,7 +353,7 @@ Known Go 欄位類別（命名規律）：
 
 ### 11a. 多變數 sweep grid 模板
 
-要同時測 2 個閾值改動時，**MUST** 用 4-plan grid 隔離效應：
+同時改 2 個以上閾值時，**MUST** 能分開各自的效應，不可一起改完再猜哪個有效。2 個時用 4-plan grid：
 
 | Plan | X | Y | 目的 |
 |---|---|---|---|
@@ -423,7 +378,7 @@ Known Go 欄位類別（命名規律）：
 **觸發**：任何 offline / forward-return proxy 顯示候選 edge。**動作**：採用或付 rebuild 前，**三關全過才算數**（少一關即不採用）。理由：2026-07 券資比/量能探索反覆發生「proxy 亮燈、下一關就死」——券資比/dtc/climax-量都過了 raw proxy，各死在其中一關；股東會軋空三關全過才是真的。
 
 1. **vs 同日同分數桶同儕**：算超額時扣掉「同一天、同 total_long decile」的同儕均值。超額 ≈0 → 訊號只是換句話說「低分/高分」，**冗餘於 ScoreBoard**，丟掉。（券資比、dtc、融資背離都死在這：對全市場有超額、對同分數桶歸零。）
-2. **真 trades 轉移測試**（§11b real backtest 驗證的強化版）：proxy 在**它自己的 cohort**上量的，不代表轉移到工廠實際進場——**MUST** 拿 v358 真成交 post-hoc 把該條件套到 pick/buy/sell_flee/sell 的實際 entry 上看效應是否還在。（climax-量在 Donchian proxy 兩關全過，一到真工廠進場就消失、逐年還反向。）
+2. **真 trades 轉移測試**（§11b real backtest 驗證的強化版）：proxy 在**它自己的 cohort**上量的，不代表轉移到工廠實際進場——**MUST** 拿當前 baseline（MEMORY.md 標「(當前)」的那一版）的真成交 post-hoc 把該條件套到 pick/buy/sell_flee/sell 的實際 entry 上看效應是否還在。（climax-量在 Donchian proxy 兩關全過，一到真工廠進場就消失、逐年還反向。）
 3. **時間均勻**（§Rubric 5 的 proxy 版）：逐年、且增益非集中單一年/單一事件（2020 崩盤、2025 關稅崩是慣犯）。用「同年高−低」抵市場 beta 再看。
 
 **負向結論也要交待**：判定「無 edge」時 MUST 附真實失敗案例（具名交易/受害股 + 失敗機制），不能只給 aggregate——通用規則見 rules/02_judgment.md Rubric 2。
@@ -460,7 +415,7 @@ python -m signal_backtest._versions sweeps conclude {id} "結論一句話"
 
 `C:\Users\Real\.claude\projects\c--Claude-Invest\memory\INDEX_signal_factory.md`
 
-提出或實作任何訊號、防守、出場、進場過濾、評分、溫度計攻防的改動前，先 Read 該索引全文；讀不到就停下回報。各條強度不同，照條目寫的範圍執行。
+提出或實作任何訊號、防守、出場、進場過濾、評分、溫度計攻防的改動前，先 Read 該索引全文；讀不到就停下回報。各條強度不同，照條目寫的範圍執行。**MUST NOT** 對既有失敗路線換 cosmetic 變體重試。
 
 ## 13. Tool 索引
 
@@ -475,32 +430,6 @@ python -m signal_backtest._versions sweeps conclude {id} "結論一句話"
 | 6 訊號聚合表 | [signal_backtest/_compare.py](signal_backtest/_compare.py) |
 | 版本歷史 DB | `data/signal_versions.db`（SQLite）|
 | 改良 / 拒絕完整記憶 | `~/.claude/projects/c--Claude-Invest/memory/project_signal_*.md` |
-| 受害股分析 + per-trade diff (§1a) | `python -m signal_backtest._versions tdiff vA vB --signal X`（或 `--all-signals`）— [signal_backtest/_trade_diff.py](signal_backtest/_trade_diff.py)，§1a inline 樣板僅作 fallback |
+| 受害股分析 + per-trade diff (§1a) | `python -m signal_backtest._versions tdiff vA vB --signal X`（或 `--all-signals`）— [signal_backtest/_trade_diff.py](signal_backtest/_trade_diff.py) |
 | 統一 sweep runner (§11c) | `python -m signal_backtest.sweep <spec.py> --workers 16 --cache` — [signal_backtest/sweep.py](signal_backtest/sweep.py)，spec 合約 NAME/SIGNAL/GRID/build，GRID[0]=baseline，前半/後半 PF 內建 |
 | sweep 結果封存 (§11c) | `python -m signal_backtest._versions sweeps list/show/conclude/delete` — runner 跑完自動寫入，結論用 conclude 回填 |
-
-## Anti-patterns（MUST NOT）
-
-### 評估 / 決策
-- **MUST NOT** 用 raw `.score` — **MUST** 用 `.pct`（§2）
-- **MUST NOT** 看單一訊號 PF 升就採用 — **MUST** 看合池 PF（§4）
-- **MUST NOT** 只看 PF 不看賺賠比 — 同 PF 結構差異大；賺賠比 < 1.7 的訊號 cost 一漲就崩（§3a）
-- **MUST NOT** 只看平均指標決策 — 必列受害股，揭露「改動付出的代價」與「集中時段失效模式」（§1a）
-- **MUST NOT** 跳過任何 §1 第 7 步報告項目（per-signal、unified、diff、合池、三大目標、**受害股**、關聯記憶、結論）
-
-### 改動 / 設計
-- **MUST NOT** 對既有失敗路線換 cosmetic 變體重試；哪些路線算封存、範圍多大，以訊號工廠主題索引為準（§12）
-- **MUST NOT** 直接複製 Go 規則：Go state machine ≠ 我們 SMA 條件；先 dry-run（§9）
-- **MUST NOT** 信 Go struct 註解（如 CD2B 寫「高價2」實際用 Close）— port 時 grep calculation site（§9）
-- **MUST NOT** 把 `data.low / data.high`（日內）跟 `bs.close_s / bs.close_b`（收盤）混比 — metric mismatch 是 entry 條件鬆/緊偏差的常見 bug（§7）
-- **MUST NOT** 自己手刻 `(high - close) / hl` 當「長上影線」— 對大陰線會錯把整根 candle 當影線；用 `_hammer_upper_shadow` 或 `data.candle_result.shadow.upper`（§8）
-- **MUST NOT** 提出參數改動或開 sweep 而未附提案卡四問（為何這個參數 / 為何這個值域 / 為何這個步長 / 預期方向與可證偽點）（§11-0）
-- **MUST NOT** 直接沿用他處（別的序列、別的子系統）的最佳參數當本序列的中心點 — 借來的參數不算參數，MUST 在本序列重掃（§11-0）
-- **MUST NOT** 改溫度計攻防（stance）而不算差異日、不跑工廠受控對照 — stance 是 buy 與 sell 的 live 相依，改了工廠就變（§6b）
-- **MUST NOT** 同時改 2+ 閾值然後猜哪個有效 — 用 4-plan A/B/C/D grid 隔離（§11a）
-- **MUST NOT** 只看 proxy（offline forward-return）就採用閾值改動 — proxy 與 real 的偏誤方向不固定（§11b），**MUST** real backtest 驗證
-
-### 流程 / 維運
-- **MUST NOT** 改 dataclass schema 後忘記 `rm -rf data/stock_cache/` — 舊 pickle 反序列化 AttributeError（§1b）
-- **MUST NOT** 把 flee 訊號當成普通做多/做空訊號優化（§5）— flee 本質是 force-exit trigger，自身 PF 升但觸發崩 = 設計失敗，不是優化成功
-- **MUST NOT** 自動 commit / push / 跳下個改動（§1）
