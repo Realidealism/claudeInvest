@@ -52,7 +52,33 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 - **每次重建後**，先照「Universe」節確認 dead panel 有跟上、照「Holdout」節截斷，再取數字或複製。
 - **A 採用後重建**只是把結果寫進 panel，重建後的數字不拿來推翻或補強這個決定。
 - **B 的前提**：新 cell 有自己的欄。新類別要先加進 `_score_panel.py` 的 `CATEGORIES`（漏加不會報錯，只是看不到那一欄），拔除過的 cell 要先移出 `DROPPED_CELLS`。和現有 cell 共用一欄的，照 C 做。
-- **C 的核對**：兩次重建之間不能有盤後更新或資料回補。沒改到的 cell 欄要逐列相同，不同就是資料變了，要重做；改到的欄要不同，相同就是改動沒生效或 baseline 建錯。
+- **C 的核對**：兩次重建之間不能有盤後更新或資料回補。把下面這段的 `<label>` 換掉，存成 `tmp/` 下的 .py 執行（約 6 秒）：
+
+  ```python
+  import pandas as pd, pyarrow.parquet as pq
+  A, B = "tmp/score_panel.base_<label>.parquet", "tmp/score_panel.parquet"
+  read = lambda p, c: pq.read_table(p, columns=c).to_pandas(ignore_metadata=True)
+  a, b = (read(p, ["date", "stock_id"]) for p in (A, B))
+  print("起訖日", a.date.min(), a.date.max(), "|", b.date.min(), b.date.max())
+  if not a.equals(b):
+      print(a.merge(b, how="outer", indicator=True)._merge.value_counts())
+  else:
+      for c in [c for c in pq.read_schema(B).names if not c.startswith("__")]:
+          y = read(B, [c])[c]
+          if c in pq.read_schema(A).names:
+              x = read(A, [c])[c]
+              print(c, "不同", int((x.ne(y) & ~(x.isna() & y.isna())).sum()), "列")
+          else:
+              print(c, "新欄，非 0", int(y.ne(0).sum()), "列")
+  ```
+
+  全部符合才算通過，才做第 4 步：
+
+  - 兩邊起訖日相同，而且有逐欄列出結果（沒列出或報錯，代表兩份的個股、日期或日期型別不同）。
+  - `close`、`fwd_*` 和這次沒打算改的 cell 欄，都是「不同 0 列」。
+  - 這次打算改的每一欄都不是「不同 0 列」；新 cell 有用到的欄不是「非 0 0 列」；只影響總分的改動（例如 knot 救濟）看 `total_long`。
+
+  有一項不符合就停下，查出原因再決定修哪裡，不要直接重建：檔案拿錯、漏截斷、程式改錯，都不會因為重建而變好。
 
 1. **備份 production panel**：`cp tmp/score_panel.parquet tmp/score_panel.bak_<label>`
 2. **一次只改一件事** in [analysis/score.py](analysis/score.py)（cell weight / 新加 cell / 訊號形式轉換）。**永遠不要**同時改兩個獨立變數。
@@ -61,7 +87,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
    ```
    python -m analysis._score_compare_panels <baseline_path> "<label>" "<cell1,cell2,...>"
    ```
-   工具：[analysis/_score_compare_panels.py](analysis/_score_compare_panels.py)。這支工具的 regime 格沒有對齊日期：分數完全相同，只因 baseline 早 5 個月建，H=60 的 full 就差 +1.01、bear_L 差 +0.95（2026-12-23 用現有 panel 模擬）。兩份 panel 的起訖日必須相同。
+   工具：[analysis/_score_compare_panels.py](analysis/_score_compare_panels.py)。這支工具只用兩份都算得出來的日子取平均，兩邊各排除幾天印在開頭的 `[DAYS USED]`。C 類通過核對後，排除天數都應該是 0；不是 0 就是傳給工具的檔不是剛核對過的那兩份，改路徑重跑，不必重建。是 0 也只代表日子相同，路徑仍要對。欄名不是評分 cell，或兩份都全是 0（`score.py` 沒有這個 cell）會停下；只有一邊有的 cell，另一邊和 ΔΔ 印 `n/a`。它只對齊日子、不對齊個股，個股是否一致靠「C 的核對」。
 5. **決策**（三項都看完才下結論）：
    - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。

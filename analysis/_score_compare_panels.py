@@ -3,10 +3,11 @@
 Reads current tmp/score_panel.parquet vs a baseline copy, computes
 overall H=60/20/5 full+bull+bear spreads + per-cell Δ for the cell of
 interest, plus group ablation. Used after experimental weight changes.
+Every mean uses only the days both panels can score at that horizon.
 
 Usage:
-    python -m analysis._score_compare_panels <baseline_path> <label>
-    e.g. python -m analysis._score_compare_panels tmp/score_panel.bak_baseline "扣抵_long ±5 vs ±15"
+    python -m analysis._score_compare_panels <baseline_path> <label> [<cells_csv>]
+    e.g. python -m analysis._score_compare_panels tmp/score_panel.base_turn15.parquet "扣抵_long ±5 vs ±15"
 """
 
 from __future__ import annotations
@@ -15,8 +16,9 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
-from analysis._score_ablation import regime_from_breadth
+from analysis._score_ablation import EXCLUDE_COLS, regime_from_breadth
 
 CURRENT = Path("tmp/score_panel.parquet")
 DEAD = Path("tmp/dead_fish_panel.parquet")
@@ -37,47 +39,21 @@ def regime_mean(s: pd.Series, dates: set) -> float:
     return s[s.index.isin(dates)].mean()
 
 
-def compute_summary(df: pd.DataFrame, cells_of_interest: list[str]) -> dict:
+def compute_daily(df: pd.DataFrame, cells_of_interest: list[str]) -> dict:
+    """Daily D10-D1 spreads: whole board, and with each cell removed."""
     date_n = df.groupby("date").size()
-    valid = date_n[date_n >= MIN_DAILY_N].index
-    full = set(valid)
+    df = df[df["date"].isin(date_n[date_n >= MIN_DAILY_N].index)].copy()
 
-    rb = regime_from_breadth(valid)
-    bull_L = rb["bull_L"] & full
-    bear_L = rb["bear_L"] & full
-    neutral_L = rb["neutral_L"] & full
-    bull_M = rb["bull_M"] & full
-    bear_M = rb["bear_M"] & full
-    neutral_M = rb["neutral_M"] & full
-
-    regimes = [
-        ("full", full),
-        ("bull_L", bull_L), ("bear_L", bear_L), ("neutral_L", neutral_L),
-        ("bull_M", bull_M), ("bear_M", bear_M), ("neutral_M", neutral_M),
-    ]
-
-    df = df.copy()
-    df["score_base"] = df["total_long"]
-
-    out = {"base": {}, "cells": {}, "base_daily": {}}
+    out = {"base": {}, "cells": {}}
     for h in HORIZONS:
-        s_base = daily_spread_series(df, "score_base", f"fwd_{h}")
-        out["base_daily"][h] = s_base
-        for r_name, r_dates in regimes:
-            out["base"][(h, r_name)] = regime_mean(s_base, r_dates) * 100
-
+        out["base"][h] = daily_spread_series(df, "total_long", f"fwd_{h}")
     for cell in cells_of_interest:
-        if cell not in df.columns:
+        # The builder writes an all-zero column for a cell score.py does not have.
+        if cell not in df.columns or not df[cell].any():
             continue
-        df[f"no_{cell}"] = df["total_long"] - df[cell]
+        df["no_cell"] = df["total_long"] - df[cell]
         for h in HORIZONS:
-            s_ab = daily_spread_series(df, f"no_{cell}", f"fwd_{h}")
-            for r_name, r_dates in regimes:
-                m_base = out["base"][(h, r_name)]
-                m_ab = regime_mean(s_ab, r_dates) * 100
-                out["cells"][(cell, h, r_name)] = m_base - m_ab
-        df.drop(columns=[f"no_{cell}"], inplace=True)
-
+            out["cells"][(cell, h)] = daily_spread_series(df, "no_cell", f"fwd_{h}")
     return out
 
 
@@ -95,35 +71,65 @@ def main() -> None:
         "洪量_short", "洪量_medium", "洪量_long",
     ]
 
+    panels = [("baseline", base_path), ("current", CURRENT)]
+    columns = {name: pq.read_schema(path).names for name, path in panels}
+    known = {c for names in columns.values() for c in names if not c.startswith("fwd_")}
+    unknown = [c for c in cells if c not in known - EXCLUDE_COLS]
+    if unknown:
+        sys.exit(f"not a score cell in either panel: {unknown}")
+
     dead = pd.read_parquet(DEAD)
     dead["date"] = pd.to_datetime(dead["date"])
 
-    panels = [("baseline", base_path), ("current", CURRENT)]
-    summaries = {}
+    # Load only what is used: two full panels need more memory than this machine has free.
+    needed = {"date", "stock_id", "total_long", *(f"fwd_{h}" for h in HORIZONS), *cells}
+    daily = {}
     for name, path in panels:
-        panel = pd.read_parquet(path)
+        panel = pd.read_parquet(path, columns=[c for c in columns[name] if c in needed])
         panel["date"] = pd.to_datetime(panel["date"])
         merged = panel.merge(dead, on=["date", "stock_id"], how="left")
         merged["is_dead_fish"] = merged["is_dead_fish"].fillna(False)
         alive = merged[~merged["is_dead_fish"]]
         print(f"[{name}] {len(alive):,} alive rows", file=sys.stderr)
-        summaries[name] = compute_summary(alive, cells)
+        daily[name] = compute_daily(alive, cells)
+
+    computed = {cell for d in daily.values() for cell, _ in d["cells"]}
+    empty = [c for c in cells if c not in computed]
+    if empty:
+        sys.exit(f"all zero in both panels, score.py has no such cell: {empty}")
 
     print(f"\n===  {label}  (~dead universe)  ===")
 
+    print("\n[DAYS USED]  only days both panels can score")
+    common = {}
+    for h in HORIZONS:
+        b_days = set(daily["baseline"]["base"][h].index)
+        c_days = set(daily["current"]["base"][h].index)
+        common[h] = b_days & c_days
+        if not common[h]:
+            sys.exit(f"H{h}: the two panels share no usable day")
+        print(f"  H{h:<2d}  {min(common[h]):%Y-%m-%d} ~ {max(common[h]):%Y-%m-%d}  {len(common[h])} days"
+              f"  (dropped: baseline only {len(b_days - c_days)}, current only {len(c_days - b_days)})")
+
+    regimes = {"full": set().union(*common.values())}
+    regimes.update(regime_from_breadth(sorted(regimes["full"])))
     regime_order = ("full", "bull_L", "bear_L", "neutral_L", "bull_M", "bear_M", "neutral_M")
+
+    base = {
+        (name, h, r): regime_mean(daily[name]["base"][h], regimes[r] & common[h]) * 100
+        for name, _ in panels for h in HORIZONS for r in regime_order
+    }
+
     print("\n[OVERALL spread H × regime]  baseline → current  Δ pp")
     print(f"{'H':>3s}  {'regime':>9s}  {'baseline':>10s}  {'current':>10s}  {'Δ pp':>10s}")
     for h in HORIZONS:
         for r in regime_order:
-            b = summaries["baseline"]["base"][(h, r)]
-            c = summaries["current"]["base"][(h, r)]
+            b, c = base["baseline", h, r], base["current", h, r]
             print(f"{h:>3d}  {r:>9s}  {b:>+9.4f}%  {c:>+9.4f}%  {c-b:>+9.4f}pp")
 
     print("\n[PER-YEAR OVERALL Δ]  current − baseline (pp; dates aligned by intersection)")
     diff_by_h = {
-        h: (summaries["current"]["base_daily"][h]
-            - summaries["baseline"]["base_daily"][h]).dropna() * 100
+        h: (daily["current"]["base"][h] - daily["baseline"]["base"][h]).dropna() * 100
         for h in HORIZONS
     }
     all_years = sorted({d.year for s in diff_by_h.values() for d in s.index})
@@ -138,13 +144,19 @@ def main() -> None:
 
     print("\n[PER-CELL Δ]  baseline → current  ΔΔ pp")
     for cell in cells:
-        print(f"\n  {cell}")
+        present = [name for name, _ in panels if (cell, HORIZONS[0]) in daily[name]["cells"]]
+        print(f"\n  {cell}" + ("" if len(present) == 2 else f"  (only in {present[0]})"))
         print(f"  {'H':>3s}  {'regime':>9s}  {'baseline':>10s}  {'current':>10s}  {'ΔΔ pp':>10s}")
         for h in HORIZONS:
             for r in regime_order:
-                b = summaries["baseline"]["cells"].get((cell, h, r), 0.0)
-                c = summaries["current"]["cells"].get((cell, h, r), 0.0)
-                print(f"  {h:>3d}  {r:>9s}  {b:>+9.4f}pp  {c:>+9.4f}pp  {c-b:>+9.4f}pp")
+                d = {
+                    name: base[name, h, r]
+                    - regime_mean(daily[name]["cells"][cell, h], regimes[r] & common[h]) * 100
+                    for name in present
+                }
+                b, c = (f"{d[n]:>+9.4f}pp" if n in d else f"{'n/a':>11s}" for n, _ in panels)
+                dd = f"{d['current'] - d['baseline']:>+9.4f}pp" if len(d) == 2 else f"{'n/a':>11s}"
+                print(f"  {h:>3d}  {r:>9s}  {b}  {c}  {dd}")
 
 
 if __name__ == "__main__":
