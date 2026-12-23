@@ -74,7 +74,7 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 ## §4 回報合約（寫進每個派工 prompt）
 
 - subagent 只回：**結論、關鍵證據（檔案:行號）、明確標注的不確定處**
-- 長產物（完整報告、大 diff、數據表）寫進檔案（`c:\Claude\Invest\tmp\` 下），回報只傳路徑。例外：`review-readonly` 不能寫檔，報告全文放最後一則回覆，prompt 寫明長度上限
+- 長產物（完整報告、大 diff、數據表）寫進檔案（`c:\Claude\Invest\tmp\` 下），回報只傳路徑。例外：`review-readonly`、`Explore` 報告全文放最後一則回覆，prompt 寫明長度上限
 - 禁止在回報中貼整個檔案內容
 - 找不到就說找不到，做不到就說做不到＋卡在哪，禁止腦補
 
