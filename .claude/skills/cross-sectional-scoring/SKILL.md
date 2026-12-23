@@ -51,7 +51,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 - **第 1 步每個改動只跑一次**，再跑會蓋掉原本的備份。要重做：先還原程式，B 從第 2 步、C 從重建 baseline 開始；若已查出 baseline 沒問題，而且 baseline 重建後沒有盤後更新或資料回補，C 也從第 2 步開始。還原程式＝還原這次改過的每一個程式檔，不只 `score.py` 和 `_score_panel.py`（例如 OBV 的窗口在 `analysis/obv.py`、Donchian 的在 `backtest/data.py`），第 6 步也一樣。
 - **每次重建後**，先照「Universe」節確認 dead panel 有跟上、照「Holdout」節截斷，再取數字或複製。
 - **A 採用後重建**只是把結果寫進 panel，重建後的數字不拿來推翻或補強這個決定。
-- **B 的前提**：新 cell 有自己的欄。新類別要先加進 `_score_panel.py` 的 `CATEGORIES`（漏加不會報錯，只是看不到那一欄），拔除過的 cell 要先移出 `DROPPED_CELLS`。和現有 cell 共用一欄的，照 C 做。
+- **B 的前提**：新 cell 有自己的欄；和現有 cell 共用一欄的，照 C 做。**B、C 只要有新 cell**，重建前都要確認它的欄印得出來：新類別先加進 `_score_panel.py` 的 `CATEGORIES`（漏加不會報錯，只是看不到那一欄），拔除過的 cell 先移出 `DROPPED_CELLS`。
 - **C 的核對**：兩次重建之間不能有盤後更新或資料回補。把下面這段的 `<label>` 換掉，存成 `tmp/` 下的 .py 執行（約 6 秒）：
 
   ```python
