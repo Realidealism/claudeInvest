@@ -48,7 +48,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 | B. 只新增一個 cell，沒有別的改動 | 新 panel 的 `total_long` 減新 cell 欄 | 新 panel 的 `total_long` | `python -m analysis._score_all_ablation_dead` 的 `~dead` 欄與該 cell 的逐年表，不用反號 | 第 1、2、3 步 → 取數字 → 第 5 步 → 採用走第 7 步，不採用走第 6 步 |
 | C. 其他全部，包括新 cell 加上別的改動 | 當天重建的 baseline | 新 panel | 第 4 步的 `_score_compare_panels` | 第 1 步 → 用還沒改的程式重建，複製成 `tmp/score_panel.base_<label>.parquet` → 第 2、3 步 → 核對兩份 → 第 4、5 步 → 採用走第 7 步，不採用走第 6 步 |
 
-- **第 1 步每個改動只跑一次**，再跑會蓋掉原本的備份。要重做：先還原程式，B 從第 2 步、C 從重建 baseline 開始。還原程式＝`score.py` 和有改到的 `_score_panel.py`，第 6 步也一樣。
+- **第 1 步每個改動只跑一次**，再跑會蓋掉原本的備份。要重做：先還原程式，B 從第 2 步、C 從重建 baseline 開始；若已查出 baseline 沒問題，而且 baseline 重建後沒有盤後更新或資料回補，C 也從第 2 步開始。還原程式＝還原這次改過的每一個程式檔，不只 `score.py` 和 `_score_panel.py`（例如 OBV 的窗口在 `analysis/obv.py`、Donchian 的在 `backtest/data.py`），第 6 步也一樣。
 - **每次重建後**，先照「Universe」節確認 dead panel 有跟上、照「Holdout」節截斷，再取數字或複製。
 - **A 採用後重建**只是把結果寫進 panel，重建後的數字不拿來推翻或補強這個決定。
 - **B 的前提**：新 cell 有自己的欄。新類別要先加進 `_score_panel.py` 的 `CATEGORIES`（漏加不會報錯，只是看不到那一欄），拔除過的 cell 要先移出 `DROPPED_CELLS`。和現有 cell 共用一欄的，照 C 做。
@@ -81,7 +81,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
   有一項不符合就停下，查出原因再決定修哪裡，不要直接重建：檔案拿錯、漏截斷、程式改錯，都不會因為重建而變好。
 
 1. **備份 production panel**：`cp tmp/score_panel.parquet tmp/score_panel.bak_<label>`
-2. **一次只改一件事** in [analysis/score.py](analysis/score.py)（cell weight / 新加 cell / 訊號形式轉換）。**永遠不要**同時改兩個獨立變數。
+2. **一次只改一件事** in [analysis/score.py](analysis/score.py)（cell weight / 新加 cell / 訊號形式轉換）。唯一例外是測組合：每一項都已單獨測過，才可以一次改多項，見第 7 步下方「多 cell 組合採用」。
 3. **重建 panel**：`python -m analysis._score_panel`（實測 33~65 min，full universe 1943 stocks × ~8.7 年；進度輸出走 stderr。**用 `run_in_background` 直接跑這行本體，不套 `Start-Process`／`&`，也不設 tool timeout**——60 分鐘 timeout 曾在 98% 處砍掉一次 rebuild。完成與否看 `tmp/score_panel.parquet` 的 mtime 與大小，見 02_judgment Rubric 6）
 4. **對照兩份 panel**（只有 C 類要做）：
    ```
@@ -91,12 +91,12 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 5. **決策**（三項都看完才下結論）：
    - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
-   - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight` 與 `_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 換成改動後的 total_long 另寫一次性腳本。新增 cell 或升權時，還要另跑 `_score_skew_audit.py` 看該 cell 自己的多方中位數（見該節判準）。
+   - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight`、`_score_all_ablation_dead`、`_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動，所以 A、B、C 三類都要另寫一次性腳本：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 分別換成分類表的「前」和「後」，各算一次。新增 cell 或升權時，還要另跑 `_score_skew_audit.py` 看該 cell 自己的多方中位數（見該節判準）。
    - 三項結論衝突時，先看偏態閘門：mean 下降（不論幅度）、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
 6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
 
-多 cell 組合採用（例如 cell A 升權 + cell B 降權）：先單獨測各自，最後實測組合，做法見下方「Combo verification」。
+多 cell 組合採用（例如 cell A 升權 + cell B 降權）：先單獨測各自，最後實測組合，做法見下方「Combo verification」。組合測完並決定之前，單項都不採用：A 類不改 `score.py`、不重建；B、C 類每測完一項（含最後一項），不論結果好壞，都先照第 6 步還原。先前建的 `base_<label>` 之後若沒有盤後更新或資料回補，下一項和組合可以直接沿用，不必再建。
 
 ## Universe：永遠用 ~dead 過濾
 
