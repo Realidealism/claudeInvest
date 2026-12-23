@@ -220,8 +220,9 @@ _LOGS_DIR = os.path.join(
     "logs",
 )
 
-# Sentinel files remembering "already alerted today" so the every-10-min
-# intraday probe fires at most one alert per trading day per component.
+# One sentinel file per component, so the every-10-min intraday probe reports an
+# outage once. A bare date: that day's alert was delivered. Lines of date and
+# time, one per day: the run that found an outage nobody has been told about yet.
 _SENTINEL = os.path.join(_LOGS_DIR, ".health_intraday_alerted")
 _SENTINEL_SNAPSHOT = os.path.join(_LOGS_DIR, ".health_intraday_snapshot_alerted")
 
@@ -1068,6 +1069,13 @@ def run_intraday() -> int:
         # Nothing is swept or snapshotted on a closed weekday; the sweeper
         # already alerted when it judged the closure.
         return 0
+    # "No quotes" on a day that turned out closed was no outage. Asked on the
+    # next open day, which leaves until then to record the closure (a typhoon
+    # day added by hand) or withdraw it.
+    found = _undelivered(_SENTINEL)
+    outages = [t for t in found if not is_market_closed(t.date())]
+    if outages != found:
+        _note_undelivered(_SENTINEL, outages)
     rc = _check_sweeper(now, today)
     if in_snapshot_session(now):
         # The snapshot daemon stops mid-session passes at 13:30 and idles
@@ -1084,13 +1092,11 @@ def _check_sweeper(now, today: date) -> int:
         # sweep failing or empty.
         if now.time() < _FIRST_QUOTES_DUE:
             return 0
-        # Marked only once delivered: a network outage takes the quotes and
-        # Telegram down together, so the next run has to try again.
-        if not _already_alerted(today) and send_sync(
+        _alert_outage(
+            now, _SENTINEL,
             f"[{_TAG}] 盤中 sweeper 停擺：開盤至今 intraday_quotes 沒有今天的資料"
             f"（若今天臨時休市可忽略）"
-        ):
-            _mark_alerted(today)
+        )
         return 1
 
     last_upd = _scalar("SELECT MAX(updated_at) AS t FROM tw.intraday_quotes")
@@ -1099,15 +1105,13 @@ def _check_sweeper(now, today: date) -> int:
 
     age_min = (now - last_upd).total_seconds() / 60.0
     if age_min > _INTRADAY_STALE_MINUTES:
-        if not _already_alerted(today):
-            send_sync(
-                f"[{_TAG}] 盤中 sweeper 停擺：intraday_quotes 已 {int(age_min)} 分鐘未更新"
-            )
-            _mark_alerted(today)
+        _alert_outage(
+            now, _SENTINEL,
+            f"[{_TAG}] 盤中 sweeper 停擺：intraday_quotes 已 {int(age_min)} 分鐘未更新"
+        )
         return 1
 
-    # Healthy again -> re-arm the once-per-day alert.
-    _clear_alerted()
+    _outage_over(now, _SENTINEL, "盤中 sweeper")
     return 0
 
 
@@ -1129,15 +1133,14 @@ def _check_snapshot(now, today: date) -> int:
 
     age_min = (now - last_pass).total_seconds() / 60.0
     if age_min > _SNAPSHOT_STALE_MINUTES:
-        if not _already_alerted(today, _SENTINEL_SNAPSHOT):
-            send_sync(
-                f"[{_TAG}] 盤中 snapshot daemon 停擺：score_snapshot_intraday "
-                f"已 {int(age_min)} 分鐘未更新"
-            )
-            _mark_alerted(today, _SENTINEL_SNAPSHOT)
+        _alert_outage(
+            now, _SENTINEL_SNAPSHOT,
+            f"[{_TAG}] 盤中 snapshot daemon 停擺：score_snapshot_intraday "
+            f"已 {int(age_min)} 分鐘未更新"
+        )
         return 1
 
-    _clear_alerted(_SENTINEL_SNAPSHOT)
+    _outage_over(now, _SENTINEL_SNAPSHOT, "盤中 snapshot daemon")
     return 0
 
 
@@ -1146,24 +1149,69 @@ def run_self_test() -> int:
     return 0 if ok else 1
 
 
-def _already_alerted(today: date, sentinel: str = _SENTINEL) -> bool:
+def _alert_outage(now, sentinel: str, text: str) -> None:
+    """Report an outage once, counting it only when delivered: a network
+    failure takes the feed and Telegram down together, so an undelivered alert
+    is tried again on the next run and noted for _outage_over."""
+    today = now.date()
+    if _already_alerted(today, sentinel):
+        return
+    if send_sync(text):
+        _write_sentinel(sentinel, today.isoformat())
+        return
+    found = _undelivered(sentinel)
+    if today not in [t.date() for t in found]:
+        _note_undelivered(sentinel, [*found, now])
+
+
+def _outage_over(now, sentinel: str, what: str) -> None:
+    """Healthy: re-arm the alert, first reporting the outages that ended before
+    their alert could be delivered (possibly on earlier days)."""
+    found = _undelivered(sentinel)
+    if found:
+        times = "、".join(f"{t:%m-%d %H:%M}" for t in found)
+        day = "" if found[0].date() == now.date() else f"{now:%m-%d} "
+        if not send_sync(
+            f"[{_TAG}] 補報：{what} 在 {times} 檢查時停擺，"
+            f"告警當時可能沒送達；{day}{now:%H:%M} 檢查時已恢復"
+        ):
+            return
+    _clear_alerted(sentinel)
+
+
+def _undelivered(sentinel: str) -> list[datetime]:
+    """When the outages were found whose alerts are still undelivered: the
+    first run of each day, oldest first."""
+    try:
+        with open(sentinel, encoding="ascii") as f:
+            return [datetime.strptime(line, "%Y-%m-%d %H:%M")
+                    for line in f.read().splitlines()]
+    except (OSError, ValueError):
+        return []
+
+
+def _note_undelivered(sentinel: str, times: list[datetime]) -> None:
+    _write_sentinel(sentinel, "\n".join(f"{t:%Y-%m-%d %H:%M}" for t in times))
+
+
+def _already_alerted(today: date, sentinel: str) -> bool:
     try:
         with open(sentinel, encoding="ascii") as f:
             return f.read().strip() == today.isoformat()
-    except OSError:
+    except (OSError, ValueError):       # ValueError: not even ASCII
         return False
 
 
-def _mark_alerted(today: date, sentinel: str = _SENTINEL) -> None:
+def _write_sentinel(sentinel: str, content: str) -> None:
     try:
         os.makedirs(os.path.dirname(sentinel), exist_ok=True)
         with open(sentinel, "w", encoding="ascii") as f:
-            f.write(today.isoformat())
+            f.write(content)
     except OSError:
         pass
 
 
-def _clear_alerted(sentinel: str = _SENTINEL) -> None:
+def _clear_alerted(sentinel: str) -> None:
     try:
         os.remove(sentinel)
     except OSError:
