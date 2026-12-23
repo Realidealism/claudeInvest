@@ -40,14 +40,28 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
 ## 標準 cell 改動工作流（新 cell / 換形式 / 需持久化採用結果時）
 
+**先分類，決定採用時看哪個數字**。第 5 步的三項判斷，都拿表裡的「前」和「後」比：
+
+| 類別 | 前 | 後 | 從哪裡讀 | 順序 |
+|---|---|---|---|---|
+| A. 全部都能用算術（見「快速路徑」節），一個或多個都算 | 現有 panel 的 `total_long` | 套上新權重後的 `total_long` | `_score_reweight` | 取數字 → 第 5 步 → 採用才做第 1、2、3、7 步；不採用就結束，沒有東西要還原 |
+| B. 只新增一個 cell，沒有別的改動 | 新 panel 的 `total_long` 減新 cell 欄 | 新 panel 的 `total_long` | `python -m analysis._score_all_ablation_dead` 的 `~dead` 欄與該 cell 的逐年表，不用反號 | 第 1、2、3 步 → 取數字 → 第 5 步 → 採用走第 7 步，不採用走第 6 步 |
+| C. 其他全部，包括新 cell 加上別的改動 | 當天重建的 baseline | 新 panel | 第 4 步的 `_score_compare_panels` | 第 1 步 → 用還沒改的程式重建，複製成 `tmp/score_panel.base_<label>.parquet` → 第 2、3 步 → 核對兩份 → 第 4、5 步 → 採用走第 7 步，不採用走第 6 步 |
+
+- **第 1 步每個改動只跑一次**，再跑會蓋掉原本的備份。要重做：先還原程式，B 從第 2 步、C 從重建 baseline 開始。還原程式＝`score.py` 和有改到的 `_score_panel.py`，第 6 步也一樣。
+- **每次重建後**，先照「Universe」節確認 dead panel 有跟上、照「Holdout」節截斷，再取數字或複製。
+- **A 採用後重建**只是把結果寫進 panel，重建後的數字不拿來推翻或補強這個決定。
+- **B 的前提**：新 cell 有自己的欄。新類別要先加進 `_score_panel.py` 的 `CATEGORIES`（漏加不會報錯，只是看不到那一欄），拔除過的 cell 要先移出 `DROPPED_CELLS`。和現有 cell 共用一欄的，照 C 做。
+- **C 的核對**：兩次重建之間不能有盤後更新或資料回補。沒改到的 cell 欄要逐列相同，不同就是資料變了，要重做；改到的欄要不同，相同就是改動沒生效或 baseline 建錯。
+
 1. **備份 production panel**：`cp tmp/score_panel.parquet tmp/score_panel.bak_<label>`
 2. **一次只改一件事** in [analysis/score.py](analysis/score.py)（cell weight / 新加 cell / 訊號形式轉換）。**永遠不要**同時改兩個獨立變數。
 3. **重建 panel**：`python -m analysis._score_panel`（實測 33~65 min，full universe 1943 stocks × ~8.7 年；進度輸出走 stderr。**用 `run_in_background` 直接跑這行本體，不套 `Start-Process`／`&`，也不設 tool timeout**——60 分鐘 timeout 曾在 98% 處砍掉一次 rebuild。完成與否看 `tmp/score_panel.parquet` 的 mtime 與大小，見 02_judgment Rubric 6）
-4. **對照** vs backup：
+4. **對照兩份 panel**（只有 C 類要做）：
    ```
    python -m analysis._score_compare_panels <baseline_path> "<label>" "<cell1,cell2,...>"
    ```
-   工具：[analysis/_score_compare_panels.py](analysis/_score_compare_panels.py)
+   工具：[analysis/_score_compare_panels.py](analysis/_score_compare_panels.py)。這支工具的 regime 格沒有對齊日期：分數完全相同，只因 baseline 早 5 個月建，H=60 的 full 就差 +1.01、bear_L 差 +0.95（2026-12-23 用現有 panel 模擬）。兩份 panel 的起訖日必須相同。
 5. **決策**（三項都看完才下結論）：
    - regime 格（full / bull_L / bear_L）：照下方「Regime split」的採用 tier。
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
@@ -91,7 +105,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 - `_score_reweight` 只要這九格有一格為負就印「有負格」，這不是結論，照上面的採用 tier 判。
 - `_score_all_ablation_dead` 的格子是原本減拔除後：評估拔除時讀 `~dead` 欄，反號後再套上面的採用 tier。旁邊的 `Δ` 欄是兩個宇宙相減，不可拿來套。
 
-**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。正負號不同：`_score_reweight` 與 `_score_compare_panels` 是改後減改前；`_score_all_ablation_dead` 是原本減拔除後，正值代表該 cell 有貢獻，套否決條件前要先反號。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
+**逐年 Δ 表必看（與 regime 格同等地位）**：三個現役工具已標配輸出。正負號不同：`_score_reweight` 與 `_score_compare_panels` 是改後減改前；`_score_all_ablation_dead` 是原本減拔除後，正值代表該 cell 有貢獻，評估拔除時要先反號再套否決條件，評估新增時直接套。增益集中單一年份、或最近兩個完整年轉負 → 不採用，不管 regime 格多漂亮（排列拔除案例：九格近全綠，逐年拆解揭穿增益全在 2021+薄樣本 2026、2024/2025 皆負）；唯一例外是工作流第 5 步寫的「mean 下降、但偏態三指標同時改善」，交使用者裁決。
 
 ## ★ 偏態閘門：decile spread 是平均數，會獎勵「加載變異數」（2026-07-11 新增，必跑）
 
@@ -117,7 +131,7 @@ forward horizons {5, 20, 60} × regimes {full, bull_L, bear_L, neutral_L, bull_M
 
 程式碼零改動、只隔兩個月資料的 null rebuild，row-aligned 對照出的「純漂移」：**64.8% rows 的 total 變了**；Δspread 底線 H5/H20/H60 full = -0.013/-0.027/-0.020，bear_L 到 -0.077，**逐年格可達 ±0.27**（2020 H60 -0.269）。含義：
 - **可用算術的權重／拔除決策一律用 `_score_reweight`（凍結 panel 欄位算術，精確、零漂移）**，這也是專案歷來 ablation 的正統方法
-- rebuild 對照（兩個不同時間建的 panel 相比）混入漂移，|Δ| 低於上述底線的格子不可信；「reweight 值 vs rebuild 對照值」可差 3~5 倍（排列_long 實測 +0.086 vs +0.017），差異是漂移不是工具錯
+- 和舊備份對照（兩份 panel 隔一段時間建）混入漂移，不拿來做採用決定；當天用同一份資料重建的 baseline 除外，做法見工作流開頭的 C 類。上述底線只量過隔兩個月、逐列對齊的情況，高於底線也不代表可信；「reweight 值 vs rebuild 對照值」可差 3~5 倍（排列_long 實測 +0.086 vs +0.017），差異是漂移不是工具錯
 - rebuild 的正當用途：不能用算術的改動、以及定期重錨 baseline。重錨後所有舊 baseline 數字失效，需重跑 reweight 取新基準
 
 ## Weight-upgrade 陷阱（三度驗證）
