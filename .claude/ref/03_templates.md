@@ -52,11 +52,11 @@
 ```
 
 **範例**：
-> 背景與動機：用 tools/patch_file.py 改檔時，常想先看差異再決定要不要寫入，目前只能寫入後才看得到。
-> 目標：`patch_files` 加 keyword 參數 `dry_run=False`；設為 True 時照常檢查並印出差異，但不寫任何檔。
-> 作法：檢查都在寫入之前做完，在開始寫暫存檔之前判斷 `dry_run` 即可；參數寫法參考同函式的 `check`（c:\Claude\Invest\tools\patch_file.py:142）。
+> 背景與動機：用 tools/patch_file.py 改檔時，常想先看差異再決定要不要寫入；目前寫入後才看得到，不對就得再還原。
+> 目標：`patch_files` 加 keyword 參數 `dry_run=False`；設為 True 時照常檢查並印出差異，但不寫任何檔，每個檔的標題行印 `would patch` 而不是 `patched`。
+> 作法：檢查都在寫入之前做完，在開始寫暫存檔之前判斷 `dry_run` 即可；參數寫法參考同函式的 `check`（c:\Claude\Invest\tools\patch_file.py:142）；檔頭說明寫「寫入後才印差異」的那句（第 31–32 行）要跟著改。
 > 範圍：只改 c:\Claude\Invest\tools\patch_file.py 與 c:\Claude\Invest\tests\test_patch_file.py；不要動既有的檢查與錯誤訊息、不要順手重構或改格式；不要 commit。
-> 驗收：新增一條測試，證明 `dry_run=True` 時檔案內容不變，而且印出的內容和實際寫入時相同；在 c:\Claude\Invest 執行 `python -m pytest tests/test_patch_file.py -q`，全部通過、沒有 skip。
+> 驗收：新增兩條測試。(1) `dry_run=True` 時檔案內容不變，而且標題行以外的輸出和實際寫入時相同。(2) `dry_run=True` 時，刪掉一個函式卻沒列在 `removed` 的編輯仍丟出 `PatchRefused`。在 c:\Claude\Invest 執行 `python -m pytest tests/test_patch_file.py -q`，全部通過、沒有 skip。
 > 回報：改了哪些檔（檔案:行號 + 一句話）、pytest 的輸出原文；不確定處明確標注；總長 ≤30 行，放不下的 diff 或輸出寫到 `c:\Claude\Invest\tmp\patch_dry_run\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
 
 ## T3 重構 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者；設計拿不準先派 `Plan`）
@@ -71,12 +71,12 @@
 ```
 
 **範例**：
-> 背景與動機：四支 scraper 各自複製了一模一樣的民國日期函式 `_roc_to_date`，改一處要同步四處。
+> 背景與動機：四支 scraper 各自複製了同一個民國日期函式 `_roc_to_date`（邏輯相同，只有 docstring 與參數標注不同），改一處要同步四處。
 > 目標：抽到新檔 c:\Claude\Invest\scrapers\_roc_date.py，四檔改成 import，函式名稱不變；四檔因此用不到的 import 一併刪掉。
-> 不變量：函式主體照搬、一字不改，四檔的解析結果完全不變。
+> 不變量：函式邏輯照搬，四檔的解析結果完全不變；docstring 合併成一份，列出四檔各自的輸入格式。證明：四檔共用同一個函式物件，再由既有測試驗這個函式。
 > 範圍：c:\Claude\Invest\scrapers\ 下的 dividend_calendar.py、market_holidays.py、shareholder_meetings.py、short_cover_calendar.py 與新檔；其他 scraper 的同名函式邏輯不同，不要動；不要順手改格式、命名、無關 dead code；不要 commit。
-> 驗收：在 c:\Claude\Invest 依序執行。(1) `python -c "from scrapers import dividend_calendar as a, market_holidays as b, shareholder_meetings as c, short_cover_calendar as d; print(a._roc_to_date is b._roc_to_date is c._roc_to_date is d._roc_to_date)"` 印出 True。(2) `python -m pytest tests/test_market_holidays.py -q` 全部通過。(3) `git status --short -- scrapers` 只列出那四檔與新檔。
-> 回報：重構前後的結構對照（簡述）、新檔的函式全文、三條指令的輸出原文、被迫做的取捨；不確定處明確標注；總長 ≤40 行，放不下的內容寫到 `c:\Claude\Invest\tmp\roc_date\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
+> 驗收：在 c:\Claude\Invest 依序執行。(1) `python -c "from scrapers import dividend_calendar as a, market_holidays as b, shareholder_meetings as c, short_cover_calendar as d; print(a._roc_to_date is b._roc_to_date is c._roc_to_date is d._roc_to_date)"` 印出 True。(2) `python -m pytest tests/test_market_holidays.py -q` 全部通過。(3) `ruff check --select F scrapers/_roc_date.py scrapers/dividend_calendar.py scrapers/market_holidays.py scrapers/shareholder_meetings.py scrapers/short_cover_calendar.py` 只剩改之前就有的一項：shareholder_meetings.py 的 `requests` 沒用到。(4) `git status --short -- scrapers` 只列出那四檔與新檔。
+> 回報：重構前後的結構對照（簡述，含新檔路徑）、四條指令的輸出原文、被迫做的取捨；不確定處明確標注；總長 ≤40 行，放不下的內容寫到 `c:\Claude\Invest\tmp\roc_date\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
 
 ## T4 研究 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者；結論要拿來做高風險決策時改 `model: opus`）
 
