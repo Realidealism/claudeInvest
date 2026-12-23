@@ -85,9 +85,7 @@ _KNOWN_PAUSES = [
                   "being repaired",
         "started": date(2026, 9, 14),
         "expires": date(2027, 1, 31),
-        "resume_condition": "re-enabling the task is ruled on separately, after "
-                            "the write boundary of the 447-company re-judgement "
-                            "is complete",
+        "resume_condition": "re-enabling the task is ruled on separately by the user",
     },
 ]
 
