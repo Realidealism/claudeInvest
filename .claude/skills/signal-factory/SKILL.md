@@ -7,9 +7,11 @@ description: 6 訊號工廠（pick/touch/buy/sell/buy_flee/sell_flee）改良、
 
 針對 `signal_backtest/factories/` 6 訊號工廠的改良方法論。包含固定回測流程、不可違反的 invariants、評估標準，以及失敗封存與研究結論的指標（清單在 memory 的 INDEX_signal_factory.md）。
 
+> 對話壓縮後，本 skill 只留前 20,000 字元，§11b-2 起可能被截掉。要用 §11b-2 以後的內容（回測資料陷阱、事後分析陷阱、sweep 執行方式、封存指標、工具索引）之前，先用 Read 從磁碟讀本檔的那幾節。
+
 ## 1. 標準回測流程（用戶說「回測」立即執行 1-7 步）
 
-觸發詞：「回測」「跑一下」「看效果」「測一下」明確要求 → 啟動。**MUST NOT** 自動觸發於每次 code edit。
+觸發詞：「回測」「跑一下」「看效果」「測一下」明確要求 → 啟動。**MUST NOT** 自動觸發於每次 code edit。使用者明確要求回測，就等於授權第 1–7 步裡的刪除舊交易檔、歸檔與 SQLite 寫入，不另走 plan mode；Step 0 命中就停、§6b 優先照舊，commit 不在內。
 
 ```bash
 # Step 0: 本 session 還沒讀過訊號工廠主題索引（§12）→ 先 Read 全文；這次的改動命中禁止條目就停，不跑
@@ -78,8 +80,6 @@ python -m signal_backtest._versions tdiff v{N-1} v{N} --all-signals
 
 **集中時段**：受害交易同一個月有 5 筆以上 → 報告 MUST 點名該時段（tdiff 只印月份分布，不會自己點名），例：「2021/4-5 集中：航海王崩跌段」。
 
-詳見 [feedback_signal_version_workflow.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_signal_version_workflow.md)。
-
 ### 1b. Cache 與 workers 規則
 
 | 項目 | 規則 |
@@ -127,7 +127,7 @@ python -m signal_backtest --signals {target},unified_long,unified_short \
 | **MUST** 用 `.pct` (-100~+100) 而非 raw `.score`；helper 是 `_long_pct_array` / `_short_pct_array` | [feedback_score_use_pct.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_score_use_pct.md) |
 | **MUST** 做多用 `_long_pct_array`、做空用 `_short_pct_array`（雖 99.98% 鏡像對偶仍分開） | [feedback_score_pct_side_split.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_score_pct_side_split.md) |
 | **MUST** 方向側用中文「多」/「空」（或「做多」/「做空」），避開英文 long / short（會跟時框 short/medium/long ScoreCard 詞彙混淆）；表格欄位偏好短形「多」「空」 | [feedback_long_short_chinese.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_long_short_chinese.md) |
-| **MUST** 任何單訊號回測（含 `--signal X` ad-hoc 測試）報告必須同時跑/顯示 unified_long + unified_short 結果，因各訊號的進場與防守規則會帶進 unified（見 §4、§5a） | feedback_signal_version_workflow.md + §4 |
+| **MUST** 任何單訊號回測（含 `--signal X` ad-hoc 測試）報告必須同時跑/顯示 unified_long + unified_short 結果，因各訊號的進場與防守規則會帶進 unified（見 §4、§5a） | §4、§5a |
 | **MUST** trailing stop 用 `freeze=True`，不隨新訊號移動 | [feedback_trailing_stop_freeze.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\feedback_trailing_stop_freeze.md) |
 | **MUST NOT** 主動 commit／push；用戶看完 diff 確認再 commit | feedback_signal_version_workflow.md |
 
@@ -441,7 +441,7 @@ python -m signal_backtest._versions sweeps conclude {id} "結論一句話"
 | 版本管理 CLI | [signal_backtest/_versions.py](signal_backtest/_versions.py) |
 | 6 訊號聚合表 | [signal_backtest/_compare.py](signal_backtest/_compare.py) |
 | 版本歷史 DB | `data/signal_versions.db`（SQLite）|
-| 改良 / 拒絕完整記憶 | `~/.claude/projects/c--Claude-Invest/memory/project_signal_*.md` |
+| 失敗封存與研究結論 | `C:/Users/Real/.claude/projects/c--Claude-Invest/memory/INDEX_signal_factory.md`（各條附來源檔） |
 | 受害股分析 + per-trade diff (§1a) | `python -m signal_backtest._versions tdiff vA vB --signal X`（或 `--all-signals`）— [signal_backtest/_trade_diff.py](signal_backtest/_trade_diff.py) |
 | 統一 sweep runner (§11c) | `python -m signal_backtest.sweep <spec.py> --workers 16 --cache` — [signal_backtest/sweep.py](signal_backtest/sweep.py)，spec 合約 NAME/SIGNAL/GRID/build，GRID[0]=baseline，前半/後半 PF 內建 |
 | sweep 結果封存 (§11c) | `python -m signal_backtest._versions sweeps list/show/conclude/delete` — runner 跑完自動寫入，結論用 conclude 回填 |
