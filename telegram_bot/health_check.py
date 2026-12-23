@@ -12,7 +12,8 @@ Catches the *silent* failures the existing per-scraper Telegram alerts miss:
   intraday — liveness probe for the intraday daemons. NSSM restarts them
              on a crash but not on a hang; this alerts when
              tw.intraday_quotes (sweeper) or tw.score_snapshot_intraday
-             (snapshot daemon) stops advancing mid-session. Run every
+             (snapshot daemon) stops advancing mid-session, or when the
+             sweeper has written nothing at all since the open. Run every
              ~10 min during the session (self-gates on in_session()).
 
 Messages are composed in Python (no CMD CP950 mangling) and sent via
@@ -203,6 +204,12 @@ _FINANCIAL_TABLES = [
 
 # Intraday: alert when tw.intraday_quotes has not advanced for this long.
 _INTRADAY_STALE_MINUTES = 5
+
+# When today's first quotes must be in. The sweeper writes within a minute of
+# the open (129 of the 133 sessions logged to 2026-12-22; the other four were
+# two outages and two mid-session starts), and it records a closure it detects
+# at 09:05, so the 09:10 run is the first that can tell the two apart.
+_FIRST_QUOTES_DUE = dtime(9, 10)
 
 # Snapshot daemon runs back-to-back passes (roughly one per minute); allow a
 # generous margin for slow passes before calling it hung.
@@ -1072,10 +1079,19 @@ def run_intraday() -> int:
 def _check_sweeper(now, today: date) -> int:
     traded = _scalar("SELECT MAX(trade_date) AS d FROM tw.intraday_quotes")
     if traded != today:
-        # No rows for today yet: either a holiday or the sweeper has not
-        # produced its first tick. The first-tick case is a startup problem,
-        # not a mid-session hang, so stay silent here.
-        return 0
+        # run_intraday has ruled out a recorded closure, so past the due time
+        # the feed never started: service down, stuck at login, or every
+        # sweep failing or empty.
+        if now.time() < _FIRST_QUOTES_DUE:
+            return 0
+        # Marked only once delivered: a network outage takes the quotes and
+        # Telegram down together, so the next run has to try again.
+        if not _already_alerted(today) and send_sync(
+            f"[{_TAG}] 盤中 sweeper 停擺：開盤至今 intraday_quotes 沒有今天的資料"
+            f"（若今天臨時休市可忽略）"
+        ):
+            _mark_alerted(today)
+        return 1
 
     last_upd = _scalar("SELECT MAX(updated_at) AS t FROM tw.intraday_quotes")
     if last_upd is None:
