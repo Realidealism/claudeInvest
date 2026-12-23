@@ -70,7 +70,10 @@ def send_sync(
             return False
         return True
     except requests.RequestException as exc:
-        logger.warning("telegram sendMessage failed: %s", exc)
+        # The exception text contains the request URL, which carries the token.
+        logger.warning(
+            "telegram sendMessage failed: %s", str(exc).replace(token, "<token>")
+        )
         return False
 
 
