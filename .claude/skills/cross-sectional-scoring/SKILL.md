@@ -74,9 +74,9 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
 
   全部符合才算通過，才做第 4 步：
 
-  - 兩邊起訖日相同，而且有逐欄列出結果（沒列出或報錯，代表兩份的個股、日期或日期型別不同）。
+  - 兩邊起訖日相同，而且有逐欄列出結果（沒列出或報錯，代表兩份的個股、日期或日期型別不同）。baseline 檔的修改時間，要是這次建的；沿用時，是當初建的那一次。
   - `close`、`fwd_*` 和這次沒打算改的 cell 欄，都是「不同 0 列」。
-  - 這次打算改的每一欄都不是「不同 0 列」；新 cell 有用到的欄不是「非 0 0 列」；只影響總分的改動（例如 knot 救濟）看 `total_long`。
+  - 這次打算改的每一欄都不是「不同 0 列」；新 cell 有用到的欄不是「非 0 0 列」；只影響總分的改動（例如 knot 救濟）看 `total_long`。打算改的欄沒印出來，先確認是刻意移除，否則算不符合。
 
   有一項不符合就停下，查出原因再決定修哪裡，不要直接重建：檔案拿錯、漏截斷、程式改錯，都不會因為重建而變好。
 
@@ -93,7 +93,7 @@ python -m analysis._score_reweight "排列_long=1.5,洪量_medium=0"
    - 逐年 Δ 表：照同節「逐年 Δ 表必看」的否決條件。
    - 偏態閘門：median decile spread、D10 勝率、D10 最慘 5%，照下方「偏態閘門」的判準。`_score_reweight`、`_score_all_ablation_dead`、`_score_compare_panels` 都不輸出這三項，該節列的兩支範本也不能直接算任意 cell 改動，所以 A、B、C 三類都要另寫一次性腳本：照 `_score_vol_neutral_sim.py` 的算法，把其中的 score 分別換成分類表的「前」和「後」，各算一次。新增 cell 或升權時，還要另跑 `_score_skew_audit.py` 看該 cell 自己的多方中位數（見該節判準）。
    - 三項結論衝突時，先看偏態閘門：mean 下降（不論幅度）、但偏態三指標同時改善 → 不論 regime 格或逐年表是否否決，都不自行採用、也不自行拒絕，附 tradeoff 表交使用者裁決，表中列出被否決的格與年份（低波動 cell 就是這樣採用的，當時 2026 YTD 為負也一併列出）。其他情況，任一項否決就不採用。
-6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並 revert score.py。
+6. **拒絕則從 backup 還原**：`cp tmp/score_panel.bak_<label> tmp/score_panel.parquet` 並照上面「還原程式」的範圍還原所有改過的程式檔。
 7. **採用後**：清掉 TEMP 註解、更新 [project_score_ablation_findings.md](C:\Users\Real\.claude\projects\c--Claude-Invest\memory\project_score_ablation_findings.md)。
 
 多 cell 組合採用（例如 cell A 升權 + cell B 降權）：先單獨測各自，最後實測組合，做法見下方「Combo verification」。組合測完並決定之前，單項都不採用：A 類不改 `score.py`、不重建；B、C 類每測完一項（含最後一項），不論結果好壞，都先照第 6 步還原。先前建的 `base_<label>` 之後若沒有盤後更新或資料回補，下一項和組合可以直接沿用，不必再建。
