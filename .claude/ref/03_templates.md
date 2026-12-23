@@ -52,12 +52,12 @@
 ```
 
 **範例**：
-> 背景與動機：sell_flee 的 give-back 出場要加停滯天數參數，目前寫死 5 日，要 sweep 用。
-> 目標：把 `_transient_giveback_exit` 的停滯窗口抽成參數 `stall_win`，預設 5，行為不變。
-> 作法：參考 c:\Claude\Invest\signal_backtest\factories\_conditions.py 內該 helper 現有簽名，加 keyword 參數即可。
-> 範圍：只改 _conditions.py 與其兩個呼叫點（pick、sell_flee）；不要動其他訊號、不要改任何門檻值；不要 commit。
-> 驗收：照 skill signal-factory 的跑法跑 sell_flee，結果與改前 bit-identical。
-> 回報：改動點 檔案:行號、驗收輸出中的 PF／交易數原文、任何不確定處。
+> 背景與動機：用 tools/patch_file.py 改檔時，常想先看差異再決定要不要寫入，目前只能寫入後才看得到。
+> 目標：`patch_files` 加 keyword 參數 `dry_run=False`；設為 True 時照常檢查並印出差異，但不寫任何檔。
+> 作法：檢查都在寫入之前做完，在開始寫暫存檔之前判斷 `dry_run` 即可；參數寫法參考同函式的 `check`（c:\Claude\Invest\tools\patch_file.py:142）。
+> 範圍：只改 c:\Claude\Invest\tools\patch_file.py 與 c:\Claude\Invest\tests\test_patch_file.py；不要動既有的檢查與錯誤訊息、不要順手重構或改格式；不要 commit。
+> 驗收：新增一條測試，證明 `dry_run=True` 時檔案內容不變，而且印出的內容和實際寫入時相同；在 c:\Claude\Invest 執行 `python -m pytest tests/test_patch_file.py -q`，全部通過、沒有 skip。
+> 回報：改了哪些檔（檔案:行號 + 一句話）、pytest 的輸出原文；不確定處明確標注；總長 ≤30 行，放不下的 diff 或輸出寫到 `c:\Claude\Invest\tmp\patch_dry_run\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
 
 ## T3 重構 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者；設計拿不準先派 `Plan`）
 
@@ -71,12 +71,12 @@
 ```
 
 **範例**：
-> 背景與動機：六個 factory 檔各自複製了 K 棒 helper，改一處要同步六處，已經漏改過。
-> 目標：抽到 _conditions.py 共用，六檔改 import。
-> 不變量：六訊號回測結果 bit-identical（這是硬證明，不是「邏輯相同」）。
-> 範圍：factories/ 六檔 + _conditions.py；不要動門檻值、不要改既有命名風格。
-> 驗收：重構前先跑一次存檔，重構後再跑，diff 為空。
-> 回報：搬了哪些 helper（清單）、diff 結果原文、若有無法統一的差異逐條列出。
+> 背景與動機：四支 scraper 各自複製了一模一樣的民國日期函式 `_roc_to_date`，改一處要同步四處。
+> 目標：抽到新檔 c:\Claude\Invest\scrapers\_roc_date.py，四檔改成 import，函式名稱不變；四檔因此用不到的 import 一併刪掉。
+> 不變量：函式主體照搬、一字不改，四檔的解析結果完全不變。
+> 範圍：c:\Claude\Invest\scrapers\ 下的 dividend_calendar.py、market_holidays.py、shareholder_meetings.py、short_cover_calendar.py 與新檔；其他 scraper 的同名函式邏輯不同，不要動；不要順手改格式、命名、無關 dead code；不要 commit。
+> 驗收：在 c:\Claude\Invest 依序執行。(1) `python -c "from scrapers import dividend_calendar as a, market_holidays as b, shareholder_meetings as c, short_cover_calendar as d; print(a._roc_to_date is b._roc_to_date is c._roc_to_date is d._roc_to_date)"` 印出 True。(2) `python -m pytest tests/test_market_holidays.py -q` 全部通過。(3) `git status --short -- scrapers` 只列出那四檔與新檔。
+> 回報：重構前後的結構對照（簡述）、新檔的函式全文、三條指令的輸出原文、被迫做的取捨；不確定處明確標注；總長 ≤40 行，放不下的內容寫到 `c:\Claude\Invest\tmp\roc_date\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
 
 ## T4 研究 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者；結論要拿來做高風險決策時改 `model: opus`）
 
