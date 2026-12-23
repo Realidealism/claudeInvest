@@ -16,6 +16,9 @@ Catches the *silent* failures the existing per-scraper Telegram alerts miss:
              sweeper has written nothing at all since the open. Run every
              ~10 min during the session (self-gates on in_session()).
 
+A check that cannot finish (database unreachable or not answering, a bug)
+is itself reported, and the process never outlives _PROCESS_LIMIT_S.
+
 Messages are composed in Python (no CMD CP950 mangling) and sent via
 notify.send_sync, which is fire-and-forget and does not need the bot daemon.
 
@@ -29,14 +32,20 @@ from __future__ import annotations
 
 import ast
 import base64
+import contextlib
+import faulthandler
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
+import traceback
 from collections import deque
 from datetime import date, datetime, time as dtime, timedelta, timezone
 from pathlib import Path
+
+import psycopg2
 
 from db.connection import get_cursor
 from intraday.session import TPE_TZ, in_session, in_snapshot_session, now_tpe
@@ -225,6 +234,20 @@ _LOGS_DIR = os.path.join(
 # time, one per day: the run that found an outage nobody has been told about yet.
 _SENTINEL = os.path.join(_LOGS_DIR, ".health_intraday_alerted")
 _SENTINEL_SNAPSHOT = os.path.join(_LOGS_DIR, ".health_intraday_snapshot_alerted")
+# The same for a check that did not finish.
+_SENTINEL_INTRADAY_RUN = os.path.join(_LOGS_DIR, ".health_intraday_unfinished")
+_SENTINEL_DAILY_RUN = os.path.join(_LOGS_DIR, ".health_daily_unfinished")
+
+# A check still running after this long is stuck. To 2026-12-23 the slowest of
+# 3,671 intraday runs took 252 s (p99 3.4 s), the slowest of 130 daily ones 18 s.
+# Timed here because the database cannot be trusted to: it runs in Docker, and
+# when the port still accepts but nothing behind it answers, a server-side
+# statement_timeout never fires.
+_CHECK_LIMIT_S = 5 * 60
+
+# The process is gone after this long, even when the alert hangs too: Task
+# Scheduler skips every later run while an earlier one is alive.
+_PROCESS_LIMIT_S = 8 * 60
 
 
 def _scalar(sql: str, params: tuple = ()):
@@ -1149,6 +1172,40 @@ def run_self_test() -> int:
     return 0 if ok else 1
 
 
+def _guarded(check, sentinel: str, what: str, consequence: str) -> int:
+    """Run a check and return its exit code; report one that cannot finish,
+    which would otherwise leave no more than a line in the log."""
+    now = now_tpe()
+    outcome = []
+
+    def work():
+        try:
+            outcome.append(check())
+        except Exception as exc:
+            traceback.print_exc()
+            outcome.append(exc)
+
+    # A thread stuck in a database call cannot be stopped; as a daemon it at
+    # least does not keep the process alive.
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(_CHECK_LIMIT_S)
+    result = outcome[0] if outcome else None
+    if result is None:
+        with contextlib.suppress(Exception):
+            faulthandler.dump_traceback(all_threads=True)
+        cause = f"超過 {_CHECK_LIMIT_S // 60} 分鐘沒有做完，多半是資料庫沒有回應"
+    elif isinstance(result, (psycopg2.OperationalError, psycopg2.InterfaceError)):
+        cause = f"資料庫連不上或出錯（{type(result).__name__}）"
+    elif isinstance(result, Exception):
+        cause = f"程式出錯（{type(result).__name__}）"
+    else:
+        _outage_over(now, sentinel, what, "沒有做完")
+        return result
+    _alert_outage(now, sentinel, f"[{_TAG}] {what}沒有做完：{cause}。{consequence}")
+    return 1
+
+
 def _alert_outage(now, sentinel: str, text: str) -> None:
     """Report an outage once, counting it only when delivered: a network
     failure takes the feed and Telegram down together, so an undelivered alert
@@ -1164,7 +1221,7 @@ def _alert_outage(now, sentinel: str, text: str) -> None:
         _note_undelivered(sentinel, [*found, now])
 
 
-def _outage_over(now, sentinel: str, what: str) -> None:
+def _outage_over(now, sentinel: str, what: str, state: str = "停擺") -> None:
     """Healthy: re-arm the alert, first reporting the outages that ended before
     their alert could be delivered (possibly on earlier days)."""
     found = _undelivered(sentinel)
@@ -1172,7 +1229,7 @@ def _outage_over(now, sentinel: str, what: str) -> None:
         times = "、".join(f"{t:%m-%d %H:%M}" for t in found)
         day = "" if found[0].date() == now.date() else f"{now:%m-%d} "
         if not send_sync(
-            f"[{_TAG}] 補報：{what} 在 {times} 檢查時停擺，"
+            f"[{_TAG}] 補報：{what} 在 {times} 檢查時{state}，"
             f"告警當時可能沒送達；{day}{now:%H:%M} 檢查時已恢復"
         ):
             return
@@ -1222,9 +1279,20 @@ def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     mode = args[0] if args else ""
     if mode == "daily":
-        return run_daily()
+        return _guarded(
+            run_daily, _SENTINEL_DAILY_RUN, "每日健檢",
+            "今天的檢查都還沒有結果，恢復後請手動執行 "
+            r"C:\Claude\Invest\health_check.bat daily"
+        )
     if mode == "intraday":
-        return run_intraday()
+        # Outside the session the probe queries nothing, so its finishing would
+        # wrongly count as a recovery.
+        if not in_session(now_tpe()):
+            return 0
+        return _guarded(
+            run_intraday, _SENTINEL_INTRADAY_RUN, "盤中健檢",
+            "目前無法確認盤中報價和評分有沒有在更新"
+        )
     if mode == "--self-test":
         return run_self_test()
     print(
@@ -1235,4 +1303,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    faulthandler.dump_traceback_later(_PROCESS_LIMIT_S, exit=True)
     sys.exit(main())
