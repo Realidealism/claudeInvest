@@ -40,7 +40,7 @@
 > 驗收：每個定義都列出，並註明函式主體（不含 docstring）和哪幾個定義相同；我預期 scrapers\ 內有多個定義、scrapers\ 以外至少有一處 import，若沒有請明說。
 > 回報：兩節「定義」「從其他檔 import」，各條列「檔案:行號 — 一句話說明」，每條 ≤2 行；找不到就回報「未找到」＋已搜過的 pattern 清單；不確定處明確標注；報告全文放在最後一則回覆，總長 ≤40 行；放不下時寫明省略了幾條、在哪些目錄。
 
-## T2 實作 — `subagent_type: general-purpose`、`model: sonnet`、`effort: medium`（改共用函式或 schema、要找齊呼叫處的用 `high`；先問使用者）
+## T2 實作 — `subagent_type: general-purpose`、`model: sonnet`、`effort: medium`（改跨檔共用的函式或 schema、要找齊呼叫處、原因不明的 bug 或時好時壞的測試用 `high`；先問使用者）
 
 ```
 背景與動機：【要解什麼問題、為什麼現在做】
