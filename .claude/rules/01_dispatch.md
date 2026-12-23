@@ -61,14 +61,13 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 | 任務類型 | `model` | `effort` |
 |---|---|---|
 | 精確 pattern 批次套用、格式轉換、機械清單整理 | `haiku` | `low` |
-| 搜索、探勘、read-back 驗收 | `sonnet` | `medium` |
-| 一般實作、重構、研究（不確定就選這列） | `sonnet` | `high` |
+| 搜索、探勘、read-back 驗收、查文件、讀網頁；範圍清楚的實作與研究（不確定就選這列） | `sonnet` | `medium` |
+| 重構；改共用函式或 schema；要找齊呼叫處的實作 | `sonnet` | `high` |
 | 架構設計、難 debug、對抗審查、第二意見、多答案評審 | `opus` | `high` |
 | 高風險決策的對抗審查（採用新 baseline、動 production、刪東西） | `opus` | `xhigh` |
-| 查文件、讀網頁（`claude-code-guide`、`web-fetch`） | `sonnet` | `medium` |
 
 - `max` 只在使用者明示時用。
-- 不要為了省 token 把 `opus` 列的任務塞給 `haiku`——返工更貴。機械任務派 `opus` 也是浪費。
+- 不要為了省 token 把 `opus` 列的任務塞給 `haiku`——返工更貴。
 - **表中指定的模型與主模型同級或更低時**（例如你自己就是 opus）：「派 opus 審查」的價值在於對方是 fresh context、沒有沉沒成本，不在模型層級。這些步驟**不因「反正同級」而省略**。
 
 ## §4 回報合約（寫進每個派工 prompt）
@@ -87,7 +86,7 @@ agent 看不到你的對話歷史：它需要的背景全部寫進 prompt，路�
 ## §5 升降級路徑
 
 - `haiku` 錯 1 次 → 同任務直接升 `sonnet` 重派。不給第二次機會。
-- `sonnet` 在**同一個子任務**連錯 2 次 → 升 `opus`，prompt **必附完整失敗軌跡**：做了什麼、錯誤訊息原文、已排除的假設。
+- `sonnet` 用 `medium` 錯 1 次 → 改 `high`；在**同一個子任務**連錯 2 次 → 升 `opus`，prompt **必附完整失敗軌跡**：做了什麼、錯誤訊息原文、已排除的假設。
 - `opus` 也連錯 2 次 → 停，帶軌跡回報使用者。你自己就是 opus 時，這一階仍要**實際派出** fresh-context `opus` subagent，它連錯 2 次才算此階不通。
 - 解出模式後的批次套用 → **降回** `haiku`／`sonnet`。
 - **同一種做法最多重試 2 輪**。第 3 次動手前必須三選一：換方法、升級模型、問使用者。

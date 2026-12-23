@@ -40,7 +40,7 @@
 > 驗收：每個定義都列出，並註明函式主體（不含 docstring）和哪幾個定義相同；我預期 scrapers\ 內有多個定義、scrapers\ 以外至少有一處 import，若沒有請明說。
 > 回報：兩節「定義」「從其他檔 import」，各條列「檔案:行號 — 一句話說明」，每條 ≤2 行；找不到就回報「未找到」＋已搜過的 pattern 清單；不確定處明確標注；報告全文放在最後一則回覆，總長 ≤40 行；放不下時寫明省略了幾條、在哪些目錄。
 
-## T2 實作 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者）
+## T2 實作 — `subagent_type: general-purpose`、`model: sonnet`、`effort: medium`（改共用函式或 schema、要找齊呼叫處的用 `high`；先問使用者）
 
 ```
 背景與動機：【要解什麼問題、為什麼現在做】
@@ -78,7 +78,7 @@
 > 驗收：在 c:\Claude\Invest 依序執行。(1) `python -c "from scrapers import dividend_calendar as a, market_holidays as b, shareholder_meetings as c, short_cover_calendar as d; print(a._roc_to_date is b._roc_to_date is c._roc_to_date is d._roc_to_date)"` 印出 True。(2) `python -m pytest tests/test_market_holidays.py -q` 全部通過。(3) `ruff check --select F scrapers/_roc_date.py scrapers/dividend_calendar.py scrapers/market_holidays.py scrapers/shareholder_meetings.py scrapers/short_cover_calendar.py` 只剩改之前就有的一項：shareholder_meetings.py 的 `requests` 沒用到。(4) `git status --short -- scrapers` 只列出那四檔與新檔。
 > 回報：重構前後的結構對照（簡述，含新檔路徑）、四條指令的輸出原文、被迫做的取捨；不確定處明確標注；總長 ≤40 行，放不下的內容寫到 `c:\Claude\Invest\tmp\roc_date\`，回報傳路徑；判定通過與否的那幾行（含所有 fail／skip／error 行）一定要貼在回報裡，為此可超過上限。
 
-## T4 研究 — `subagent_type: general-purpose`、`model: sonnet`、`effort: high`（先問使用者；結論要拿來做高風險決策時改 `model: opus`）
+## T4 研究 — `subagent_type: general-purpose`、`model: sonnet`、`effort: medium`（先問使用者；結論要拿來做高風險決策時改 `model: opus`、`effort: high`）
 
 ```
 背景：【要回答什麼決策；答案會怎麼被使用】
