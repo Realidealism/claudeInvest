@@ -7,7 +7,9 @@ Three modes, one per entry in .claude/settings.json:
                to save, then to stop and report.
     pre-agent  PreToolUse, Agent. Denies a dispatch above the tier for the
                current usage. Agents of every session on this machine count,
-               because they share one limit.
+               because they share one limit. Where the tier is 0, a prompt that
+               starts with ASKED may still start the only running agent; such an
+               agent is told to save and wrap up, never to stop.
     watch      PostToolUse, Agent and SendMessage, asyncRewake. Polls while its session has
                running agents and exits 2 at stop_at, which wakes an idle main
                conversation. Exits 0 when no agent is left. The newest watcher
@@ -29,6 +31,7 @@ and does not end in a report, a finished turn, an API error or an interrupt.
 Known limits:
 - PostToolUse does not run after a failed call; the next successful one checks.
 - A SendMessage that resumes an agent is not limited.
+- ASKED is written by the model; nothing here can check that the user did ask.
 - A foreground agent gives the watcher nothing to do: the main conversation is
   inside that call, and the agent gets its own notices.
 - One tool call of more than agent_idle_sec makes its agent look stopped.
@@ -51,6 +54,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 STATE = os.path.join(REPO, "tmp", "usage_guard", "state")
 HOME = os.path.expanduser("~")
 HANDOFF = "C:/Users/Real/.claude/projects/c--Claude-Invest/memory/feedback_usage_handoff.md"
+TIERS_DOC = "C:/Users/Real/.claude/projects/c--Claude-Invest/memory/feedback_max_three_agents.md"
+ASKED = "[使用者要求]"  # first text of a dispatch prompt; when it may be used is in TIERS_DOC
 TAIL_BYTES = 400_000
 
 
@@ -245,6 +250,19 @@ def running(cfg, session="*"):
     return out
 
 
+def asked(path):
+    """Was this agent dispatched with the user-request mark? None when its prompt cannot be read."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            # Attachment rows can come first; the first user row is the dispatch prompt.
+            body = next(r for r in map(json.loads, fh) if r["type"] == "user")["message"]["content"]
+    except (OSError, ValueError, KeyError, TypeError, StopIteration):
+        return None
+    if isinstance(body, list):
+        body = next((b.get("text") for b in body if isinstance(b, dict) and b.get("type") == "text"), "")
+    return str(body).lstrip().startswith(ASKED)
+
+
 def born(path):
     st = os.stat(path)
     return getattr(st, "st_birthtime", st.st_ctime)
@@ -276,18 +294,22 @@ def text_for(level, use, cfg, session, is_agent):
     until = f"這項限制到 {clock(use)} 重置或換帳號為止，之後能不能派 agent 以派工當下的檢查結果為準。"
     if level == "save":
         return head + (
-            f"使用者的規則：已用到 {cfg['save_at']}% 時不開新工作、不派 agent，手上這一步做到可以安全停下的地方，"
+            f"使用者的規則：已用到 {cfg['save_at']}% 時不開新工作、不派 agent（使用者直接要求的除外，做法在 {TIERS_DOC}），手上這一步做到可以安全停下的地方，"
             f"進度寫進檔案。{whole}執行中的 agent 會各自收到存檔通知。已用到 {cfg['stop_at']}% 就準備交接，"
             f"步驟在 {HANDOFF}。{until}")
-    own = [os.path.basename(p)[6:-6] for p in running(cfg, session)]
+    own, keep = [], []
+    for path in running(cfg, session):
+        (keep if asked(path) else own).append(os.path.basename(path)[6:-6])
     agents = (f"本 session 還在跑的 agent：{'、'.join(own)}。它們要到下一次工具呼叫後才會收到存檔並回報的通知，"
               "所以先看產出檔、等它們回報；約 3 分鐘內沒有回報的（包括收到通知仍繼續做的），等它手上的寫入結束就用 TaskStop 停掉，並記下最後位置。"
-              if own else "本 session 沒有執行中的 agent。")
+              if own else "本 session 沒有需要停掉的 agent。")
+    if keep:
+        agents += f"使用者直接要求派的 agent 不要停，讓它做完：{'、'.join(keep)}。"
     return head + (
         f"使用者的規則：已用到 {cfg['stop_at']}% 時先停下準備交接，要不要繼續由使用者選。{whole}"
         f"先寫交接紀錄初稿，寫法在 {HANDOFF}（至少寫明已完成、未完成、下一步、待使用者裁決的事）。{agents}"
         "補完紀錄後，用 AskUserQuestion 讓使用者選：現在交接、做完手上這一步再交接、繼續做到用完。"
-        "選繼續的，只由主對話做，不派也不續跑 agent，每完成一步就更新交接紀錄；沒有明確選擇就當作現在交接。"
+        f"選繼續的，只由主對話做，不派也不續跑 agent（使用者直接要求的除外，做法在 {TIERS_DOC}），每完成一步就更新交接紀錄；沒有明確選擇就當作現在交接。"
         f"交接時，最後回覆附上交接檔路徑與可直接貼到新 session 的開場文字，然後停下。{until}")
 
 
@@ -321,6 +343,13 @@ def post(data, cfg):
     agent = data.get("agent_id")
     session = data.get("session_id")
     who = f"{session}_{agent or 'main'}"
+    if agent and level == "stop":
+        found = glob.glob(os.path.join(HOME, ".claude", "projects", "*", session or "*", "subagents", f"agent-{agent}.jsonl"))
+        known = [asked(p) for p in found]
+        if any(known):
+            level = "save"
+        elif (not known or None in known) and claim(marker(use, who, "unsure")):
+            return None  # transcript not written yet: look again at the next call, once
     mark = marker(use, who, level)
     if os.path.exists(mark):
         return None
@@ -341,6 +370,8 @@ def pre_agent(data, cfg):
     if use is None:
         return unknown()
     cap, now = cap_for(use["used"], cfg), time.time()
+    if str((data.get("tool_input") or {}).get("prompt", "")).lstrip().startswith(ASKED):
+        cap = max(cap, 1)
     book = os.path.join(STATE, "dispatch.json")
     with Lock("dispatch.lock"):
         try:
@@ -359,12 +390,15 @@ def pre_agent(data, cfg):
                 json.dump(booked + [now], fh)
             os.replace(book + ".tmp", book)
             return None
-    if cap:
+    if cap and use["used"] >= cfg["save_at"]:
+        advice = "使用者要求的這個，等執行中的結束後再派；不要停掉其他 session 的 agent，也不開新工作。"
+    elif cap:
         advice = "可以等其中一個回報後再派；獨立驗收以外的步驟也可以自己做。"
     elif use["used"] < cfg["save_at"]:
         advice = "這個用量不再派新的 agent：獨立驗收以外的步驟自己做；需要獨立驗收的先標為未驗收，等額度重置後再派。"
     else:
-        advice = "已經到存檔階段：不派 agent、不開新工作，照額度守門的通知收尾。"
+        advice = ("已經到存檔階段：不派 agent、不開新工作，照額度守門的通知收尾。"
+                  f"只有使用者直接要求派 agent 時可以派 1 個，做法在 {TIERS_DOC}。")
     return {"hookSpecificOutput": {
         "hookEventName": "PreToolUse", "permissionDecision": "deny",
         "permissionDecisionReason": (
