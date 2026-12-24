@@ -1702,7 +1702,11 @@ NODES = [
     # See X. X9's three members were all manufacturers; their disposition is
     # recorded in db/industry_data.py where the X9 member block used to be.
     ('Y', None, 1, '觀光 / 餐旅 / 娛樂', None),
-    ('Y1', 'Y', 2, '飯店', None),
+    ('Y1', 'Y', 2, '飯店',
+     '提供住宿服務之經營：觀光旅館、一般旅館、飯店與度假村之自營或受託經營管理；'
+     '飯店附設之餐飲、宴會及供住客使用之附屬服務併入本節點，單獨經營之餐廳屬 Y4。'
+     '度假村內另行收費之遊樂園或娛樂設施，不因位於度假村而併入。'
+     '僅出租不動產供他人經營旅館而收取租金者，不屬本節點。'),
     ('Y2', 'Y', 2, '旅行社', None),
     ('Y3', 'Y', 2, '遊樂園', None),
     ('Y4', 'Y', 2, '餐飲',
