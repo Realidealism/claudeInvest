@@ -1,36 +1,51 @@
 {
   "snapshot_date": "2026-12-24",
-  "snapshot_time": "2026-12-24T03:56:36.315310+00:00",
+  "snapshot_time": "2026-12-24T04:07:08.476030+00:00",
   "signals": {
     "pick": [],
-    "touch": [],
+    "touch": [
+      {
+        "ticker": "4968",
+        "name": "立積",
+        "market": "TWSE",
+        "turnover": 205873360.0,
+        "streak": 1
+      }
+    ],
     "buy": [
       {
         "ticker": "6416",
         "name": "瑞祺電通",
         "market": "TWSE",
-        "turnover": 3019596288.0,
+        "turnover": 3006365952.0,
         "streak": 1
       },
       {
         "ticker": "6199",
         "name": "天品",
         "market": "TPEx",
-        "turnover": 1941060480.0,
+        "turnover": 1990082432.0,
         "streak": 1
       },
       {
         "ticker": "6922",
         "name": "宸曜",
         "market": "TPEx",
-        "turnover": 602585984.0,
+        "turnover": 592756928.0,
         "streak": 1
       },
       {
         "ticker": "4198",
         "name": "欣大健康",
         "market": "TPEx",
-        "turnover": 43256544.0,
+        "turnover": 42182300.0,
+        "streak": 1
+      },
+      {
+        "ticker": "4155",
+        "name": "訊映",
+        "market": "TWSE",
+        "turnover": 32183988.0,
         "streak": 1
       }
     ],
