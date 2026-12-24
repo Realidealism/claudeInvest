@@ -1,7 +1,7 @@
 {
   "latest_date": "2026-12-24",
   "latest": {
-    "score": 48.69,
+    "score": 52.86,
     "rating": "neutral",
     "sub": {
       "momentum": {
@@ -17,8 +17,8 @@
         "rating": null
       },
       "put_call": {
-        "score": null,
-        "rating": null
+        "score": 0.6694,
+        "rating": "extreme fear"
       },
       "safe_haven": {
         "score": null,
@@ -29,8 +29,8 @@
         "rating": "extreme fear"
       },
       "volatility": {
-        "score": null,
-        "rating": null
+        "score": 15.56,
+        "rating": "extreme fear"
       }
     }
   },
@@ -1489,11 +1489,11 @@
     },
     {
       "date": "2026-12-23",
-      "score": 48.69
+      "score": 52.86
     },
     {
       "date": "2026-12-24",
-      "score": 48.69
+      "score": 52.86
     }
   ]
 }

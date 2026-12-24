@@ -1,21 +1,21 @@
 {
-  "as_of": "2026-12-23",
-  "score": 45.1,
+  "as_of": "2026-12-24",
+  "score": 46.8,
   "bucket": "無頂部訊號",
   "bucket_color": "#8a8a9a",
   "danger": false,
   "stance": "攻擊",
   "stance_color": "#22c55e",
-  "stance_reason": "攻擊中（排列：中性）",
+  "stance_reason": "攻擊中（排列：偏多）",
   "stance3": "攻擊",
   "stance3_color": "#22c55e",
-  "stance3_reason": "攻擊中（排列：中性）",
+  "stance3_reason": "攻擊中（排列：偏多）",
   "exposure": "持有",
   "exit_reason": "",
   "defense_hint": false,
   "swing": false,
   "near_high": false,
-  "pct_from_high": -25.2,
+  "pct_from_high": -23.6,
   "hi_window": 55,
   "alert": false,
   "alert_conditions": [
@@ -27,25 +27,25 @@
   "margin_alert": false,
   "margin_alert_conditions": [
     {
-      "name": "融資/成交金額 布林 z ≥ +1.5σ（現 -1.0σ）",
+      "name": "融資/成交金額 布林 z ≥ +1.5σ（現 -0.9σ）",
       "met": false
     }
   ],
   "limitup_alert": false,
   "limitup_alert_conditions": [
     {
-      "name": "漲停佔比 90 日乖離 z ≥ +1.0σ（現 -0.3σ、漲停 1.2%）",
+      "name": "漲停佔比 90 日乖離 z ≥ +1.0σ（現 -0.1σ、漲停 1.7%）",
       "met": false
     }
   ],
   "limitup_bear_alert": false,
   "limitup_bear_conditions": [
     {
-      "name": "漲停過熱（漲停佔比 90 日乖離 z ≥ +1.0σ，現 -0.3σ）",
+      "name": "漲停過熱（漲停佔比 90 日乖離 z ≥ +1.0σ，現 -0.1σ）",
       "met": false
     },
     {
-      "name": "排列翻空（short 排列：中性）",
+      "name": "排列翻空（short 排列：偏多）",
       "met": false
     }
   ],
@@ -62,7 +62,7 @@
       "met": false
     },
     {
-      "name": "漲停過熱（90 日乖離 z ≥ +1.5σ，投票用門檻比漲停燈的 +1.0σ 嚴；現 -0.3σ）",
+      "name": "漲停過熱（90 日乖離 z ≥ +1.5σ，投票用門檻比漲停燈的 +1.0σ 嚴；現 -0.1σ）",
       "met": false
     },
     {
@@ -77,12 +77,12 @@
       "met": false
     },
     {
-      "name": "排列尚未翻空（short 排列：中性）",
+      "name": "排列尚未翻空（short 排列：偏多）",
       "met": true
     },
     {
-      "name": "short 空頭排列 3 日急升 ≥ +6pp（現 -17.7pp）",
-      "met": false
+      "name": "short 空頭排列 3 日急升 ≥ +6pp（現 +15.8pp）",
+      "met": true
     }
   ],
   "panic": false,
@@ -104,39 +104,17 @@
     {
       "key": "futures",
       "name": "外資期貨定位",
-      "hot": 67.9,
-      "detail": "外資臺股期貨淨未平倉 -98,603 口（78日百分位越低越淨空＝越熱）"
+      "hot": 70.5,
+      "detail": "外資臺股期貨淨未平倉 -99,484 口（78日百分位越低越淨空＝越熱）"
     },
     {
       "key": "margin",
       "name": "融資水位",
-      "hot": 22.2,
-      "detail": "融資餘額金額 4,202億（距 55 日均 -1.11σ；+2σ=過熱）"
+      "hot": 23.2,
+      "detail": "融資餘額金額 4,204億（距 55 日均 -1.07σ；+2σ=過熱）"
     }
   ],
   "history": [
-    {
-      "date": "2025-12-11",
-      "score": 86.6,
-      "tx": 28025,
-      "label": "無頂部訊號",
-      "color": "#8a8a9a",
-      "stance": "攻擊",
-      "s3": "攻擊",
-      "x": true,
-      "panic": false,
-      "m_alert": false,
-      "l_alert": false,
-      "lb_alert": false,
-      "tv_alert": false,
-      "tv_n": 0,
-      "warn": false,
-      "swing": false,
-      "c": {
-        "futures": 83.3,
-        "margin": 89.9
-      }
-    },
     {
       "date": "2025-12-12",
       "score": 81.4,
@@ -5613,6 +5591,28 @@
       "c": {
         "futures": 67.9,
         "margin": 22.2
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "score": 46.8,
+      "tx": 38040,
+      "label": "無頂部訊號",
+      "color": "#8a8a9a",
+      "stance": "攻擊",
+      "s3": "攻擊",
+      "x": true,
+      "panic": false,
+      "m_alert": false,
+      "l_alert": false,
+      "lb_alert": false,
+      "tv_alert": false,
+      "tv_n": 0,
+      "warn": false,
+      "swing": false,
+      "c": {
+        "futures": 70.5,
+        "margin": 23.2
       }
     }
   ]
