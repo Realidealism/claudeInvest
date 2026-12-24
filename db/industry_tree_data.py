@@ -1366,7 +1366,7 @@ NODES = [
     ('J11', 'J', 2, '接著劑 (Adhesive)', '熱熔膠、白膠、工業接著劑、封裝膠'),
     ('J12', 'J', 2, '農用化學品 (Agrochemical)', '農藥、植物保護、肥料'),
     ('J13', 'J', 2, '煤化工 (Coal Chemical)', '煤焦油、焦炭、精碳材料'),
-    ('J14', 'J', 2, '家用化學品 (Household)', '清潔劑、洗衣劑、芳香除濕、家用消耗品'),
+    ('J14', 'J', 2, '家用化學品 (Household)', '清潔劑、個人清潔用品、洗衣劑、芳香除濕、家用消耗品'),
     ('J15', 'J', 2, '碳黑 (Carbon Black)', '橡膠補強碳黑、色料碳黑、導電碳黑'),
     # Toner is a dry imaging powder sold as a printer consumable: J6 is coatings
     # and liquid inks, and J15 carbon black is the raw material that goes into
