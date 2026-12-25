@@ -1194,7 +1194,7 @@ def check_double(cur):
     it, every node the evidence supports gets an exposure (exposure_type per R018/R022/R020③), every weight_pct is
     NULL and weight_status follows R020 ②-MX (7). Four current rows are that prescribed
     handling and not a defect -- 3030 (A2-13 / B5-02, 自動檢測設備), 3131 (A2-05 / A2-12, 機台設備產品, a regression
-    sample quoted inside R020 itself), 4968 (A4-10 / A4-13, Wi-Fi 產品) and 8054 (A4-11 / A4-19). Widening the scope
+    sample quoted inside R020 itself), 4968 (A4-10 / A4-13, Wi-Fi 產品) and 8054 (A4-08 / A4-11). Widening the scope
     would report all four as violating the rule they comply with.
 
     The separator is exactly " + ", the syntax R020(4) names. A bare "+" is not a separator and MUST NOT be split
