@@ -98,6 +98,7 @@ still has nowhere to go.
 | reason no node | R025: one company is not a boundary. The role is real — the panel maker in E1-01 also does 電視整機代工 inside its single 100% line — but its size cannot be measured while that line is undivided |
 | population status | recorded in E1-01's definition |
 | next audit | needs the coarse-filing bucket, not keyword search: 佳世達「電子產品 93%」and 中光電「影像產品 24.48%」are exactly the shape that would populate this and cannot be seen |
+| further observation | 2431 聯昌, 顯示器 27.75% (FY2025). Its 2025-11-21 investor deck lists 「顯示器生產」 among main products without saying what kind; the annual report has no product description, and the 2026-12-01 deck slides do not mention displays. Not counted as a clean sample; no row placed (2026-12-27) |
 
 ## G3 · 成像光學 — **CLOSED 2026-09-08**, into AA 成像與精密光學
 
