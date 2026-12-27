@@ -235,6 +235,89 @@ def test_the_known_date_the_seeder_fills_in_is_declared_and_expected():
     assert "1111 C1" in ap.render_text(pkg, "p.json", "abc", ap.backfills(start, pkg))
 
 
+RESTORE = {"fiscal_year": 2025, "revenue_rows": [
+    {"op": "restore", "stock_id": "1111", "item": "舊線", "revenue": 7, "pct": 12.5, "method": "manual",
+     "source_file": "a.pdf", "before": [3, None, "table"]}]}
+
+
+def retracted_tables():
+    tables = before()
+    tables["status"][0].update(persisted_rows=None, status="ok")
+    tables["revenue"] = [revenue("服務", 5, method="manual"), revenue("其他", 0, method="manual"),
+                         revenue("舊線", 3, retracted_at="t0", retracted_reason="misread")]
+    return tables
+
+
+def restored_tables():
+    tables = retracted_tables()
+    tables["revenue"][2] = revenue("舊線", 7, 12.5, "manual", updated_at="t1")
+    return tables
+
+
+@pytest.mark.parametrize("status", ["no_section", "parse_conflict"])
+def test_live_rows_under_a_read_status_are_reported(status):
+    start, end = retracted_tables(), restored_tables()
+    start["status"][0]["status"] = end["status"][0]["status"] = status
+    assert any(f"status {status} with live rows" in e for e in ap.check(start, end, RESTORE))
+
+
+def test_live_rows_from_two_producers_are_reported():
+    start, end = retracted_tables(), restored_tables()
+    for tables in (start, end):
+        tables["revenue"][0]["method"] = "table"
+    assert any("two producers" in e for e in ap.check(start, end, RESTORE))
+
+
+def test_reader_methods_match_the_parser():
+    from scrapers import annual_report_revenue
+    assert ap.READER_METHODS == annual_report_revenue.READER_METHODS
+
+
+def test_a_retracted_row_can_be_restored():
+    assert ap.validate(RESTORE) == []
+    assert ap.preconditions(retracted_tables(), RESTORE) == []
+    assert ap.check(retracted_tables(), restored_tables(), RESTORE) == []
+
+
+@pytest.mark.parametrize("break_it, message", [
+    (lambda t: t["revenue"][2].update(retracted_at="t0"), "retracted_at is 't0'"),
+    (lambda t: t["revenue"][2].update(retracted_reason="misread"), "retracted_reason is 'misread'"),
+    (lambda t: t["revenue"][2].update(revenue=3.0), "revenue is 3.0"),
+    (lambda t: t["revenue"][2].update(pct=None), "pct is None"),
+])
+def test_a_restore_that_is_not_as_written_is_reported(break_it, message):
+    tables = restored_tables()
+    break_it(tables)
+    errors = ap.check(retracted_tables(), tables, RESTORE)
+    assert any(message in e for e in errors), errors
+
+
+def test_restore_needs_a_retracted_row_with_the_stated_values():
+    live = retracted_tables()
+    live["revenue"][2].update(retracted_at=None, retracted_reason=None)
+    assert any("no retracted row" in e for e in ap.preconditions(live, RESTORE))
+    other = retracted_tables()
+    other["revenue"][2]["revenue"] = 4.0
+    assert any("before differs" in e for e in ap.preconditions(other, RESTORE))
+    absent = before()
+    assert any("no retracted row" in e for e in ap.preconditions(absent, RESTORE))
+
+
+def test_the_restore_statement_touches_only_a_retracted_row():
+    seen = []
+
+    class Cursor:
+        rowcount = 1
+
+        def execute(self, sql, args):
+            seen.append((sql, args))
+
+    ap.write(Cursor(), RESTORE, "unused")
+    (sql, args), = seen
+    assert "retracted_at = NULL" in sql and "retracted_reason = NULL" in sql and "retracted_at IS NOT NULL" in sql
+    assert args == (7, 12.5, "manual", "a.pdf", "1111", 2025, "舊線")
+
+
 def test_dated_kinds_match_the_seeder():
     from db import seed_industry
     assert ap.DATED_KINDS == seed_industry.DATED_EVIDENCE

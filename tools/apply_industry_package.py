@@ -12,9 +12,10 @@ straight after members, one package at a time: in between, a plain db.seed_indus
 Package keys (all lists optional, every value literal):
     fiscal_year      int
     dates            {stock_id, source_file, filing_date}
-    revenue_rows     {op: insert|update|retract, stock_id, item, ...}
+    revenue_rows     {op: insert|update|restore|retract, stock_id, item, ...}
                        insert: revenue, pct, method, source_file
                        update: the same plus before: [revenue, pct, method]
+                       restore: as update, on a retracted row, which it makes live again
                        retract: retracted_reason, before
     revenue_status   {stock_id, changes: {column: [old, new]}}
     rows             new exposure rows, every key of ROW_KEYS present
@@ -50,6 +51,10 @@ REQUIRED = ("stock_id", "name", "node_code", "role", "evidence", "evidence_kind"
 MEMBER_COLUMNS = ("role", "weight_item", "evidence_kind", "evidence", "exposure_type", "weight_status")
 REVENUE_KEYS = ("revenue", "pct", "method", "source_file")
 STATUS_COLUMNS = ("persisted_rows", "status", "detail")
+# The methods the annual-report parser owns; a test keeps them equal to the scraper's own tuple.
+READER_METHODS = ("table", "lines", "prose", "table-amounts")
+# Statuses that say the filing was read and holds no usable mix, so no row of the company is current.
+NO_ROWS_STATUSES = ("no_section", "parse_conflict")
 ITEM_KEYS = {"dates": ("stock_id", "source_file", "filing_date"), "revenue_status": ("stock_id", "changes"),
              "updates": ("stock_id", "name", "node_code", "old", "new")}
 # db.seed_industry dates these kinds from the annual report; a test keeps it equal to the seeder's own tuple.
@@ -81,7 +86,7 @@ def validate(pkg):
             errors.append(f"update {u['stock_id']} {u['node_code']}: bad old / new tuple")
     for o in pkg.get("revenue_rows", []):
         where = (o.get("stock_id"), o.get("item"))
-        need = {"insert": REVENUE_KEYS, "update": REVENUE_KEYS + ("before",),
+        need = {"insert": REVENUE_KEYS, "update": REVENUE_KEYS + ("before",), "restore": REVENUE_KEYS + ("before",),
                 "retract": ("retracted_reason", "before")}.get(o.get("op"))
         if need is None:
             errors.append(f"revenue {where}: unknown op {o.get('op')!r}")
@@ -264,8 +269,8 @@ def preconditions(tables, pkg, names=None):
         if o["op"] == "insert":
             if row is not None:
                 errors.append(f"revenue {key}: already exists")
-        elif row is None or row["retracted_at"] is not None:
-            errors.append(f"revenue {key}: no live row to {o['op']}")
+        elif row is None or (row["retracted_at"] is None) == (o["op"] == "restore"):
+            errors.append(f"revenue {key}: no {'retracted' if o['op'] == 'restore' else 'live'} row to {o['op']}")
         elif not all(same(row[c], v) for c, v in zip(("revenue", "pct", "method"), o["before"])):
             errors.append(f"revenue {key}: before differs")
     for s in pkg.get("revenue_status", []):
@@ -317,6 +322,8 @@ def check_revenue(before, after, pkg):
                          "retracted_reason": None, **{c: o[c] for c in REVENUE_KEYS}}
         elif o["op"] == "update":
             want[key] = dict(want[key], **{c: o[c] for c in REVENUE_KEYS})
+        elif o["op"] == "restore":
+            want[key] = dict(want[key], retracted_at=None, retracted_reason=None, **{c: o[c] for c in REVENUE_KEYS})
         else:
             want[key] = dict(want[key], retracted_reason=o["retracted_reason"])
             free[key] = ("retracted_at",)
@@ -367,11 +374,16 @@ def integrity(tables, pkg):
     """Companies of the revenue part whose status row disagrees with their live revenue rows."""
     fy = pkg["fiscal_year"]
     ids = {x["stock_id"] for x in pkg.get("revenue_rows", []) + pkg.get("revenue_status", [])}
-    live = Counter(r["stock_id"] for r in tables["revenue"]
-                   if int(r["fiscal_year"]) == fy and r["retracted_at"] is None)
+    current = [r for r in tables["revenue"] if int(r["fiscal_year"]) == fy and r["retracted_at"] is None]
+    live = Counter(r["stock_id"] for r in current)
+    producers = {(r["stock_id"], r["method"] in READER_METHODS) for r in current}
     found = set()
     for sid in ids:
         row = status_index(tables).get((sid, fy))
+        if {(sid, True), (sid, False)} <= producers:
+            found.add(f"{sid}: live rows from two producers (parser and other)")
+        if row is not None and row["status"] in NO_ROWS_STATUSES and live[sid]:
+            found.add(f"{sid}: status {row['status']} with live rows")
         if row is None:
             found.add(f"{sid}: no status row")
         elif row["persisted_rows"] is not None and int(row["persisted_rows"]) != live[sid]:
@@ -459,6 +471,11 @@ def write(cur, pkg, data, fill_dates=False):
             one("UPDATE tw.product_revenue SET revenue = %s, pct = %s, method = %s, source_file = %s, "
                 "updated_at = NOW() WHERE stock_id = %s AND fiscal_year = %s AND item = %s",
                 (o["revenue"], o["pct"], o["method"], o["source_file"], sid, fy, item), f"update {sid} {item}")
+        elif o["op"] == "restore":
+            one("UPDATE tw.product_revenue SET revenue = %s, pct = %s, method = %s, source_file = %s, "
+                "retracted_at = NULL, retracted_reason = NULL, updated_at = NOW() "
+                "WHERE stock_id = %s AND fiscal_year = %s AND item = %s AND retracted_at IS NOT NULL",
+                (o["revenue"], o["pct"], o["method"], o["source_file"], sid, fy, item), f"restore {sid} {item}")
         else:
             one("INSERT INTO tw.product_revenue (stock_id, fiscal_year, item, revenue, pct, source_file, method) "
                 "VALUES (%s, %s, %s, %s, %s, %s, %s)",
