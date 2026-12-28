@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-28",
-  "snapshot_time": "2026-12-28T01:16:35.500439+00:00",
+  "snapshot_time": "2026-12-28T01:27:49.889601+00:00",
   "signals": {
     "pick": [],
     "touch": [],
@@ -9,11 +9,40 @@
         "ticker": "6416",
         "name": "瑞祺電通",
         "market": "TWSE",
-        "turnover": 6775973376.0,
+        "turnover": 6401711104.0,
         "streak": 2
       }
     ],
-    "sell": [],
+    "sell": [
+      {
+        "ticker": "3211",
+        "name": "順達",
+        "market": "TPEx",
+        "turnover": 648136384.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3450",
+        "name": "聯鈞",
+        "market": "TWSE",
+        "turnover": 598628800.0,
+        "streak": 1
+      },
+      {
+        "ticker": "5340",
+        "name": "建榮",
+        "market": "TPEx",
+        "turnover": 69161560.0,
+        "streak": 1
+      },
+      {
+        "ticker": "8054",
+        "name": "安國",
+        "market": "TPEx",
+        "turnover": 46978816.0,
+        "streak": 1
+      }
+    ],
     "buy_flee": [],
     "sell_flee": []
   }
