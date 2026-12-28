@@ -502,7 +502,9 @@ NODES = [
     ('D2', 'D', 2, 'Wi-Fi', None),
     ('D2-01', 'D2', 3, '無線網路 (Wi-Fi)', 'Wi-Fi 6/7/8'),
     ('D3', 'D', 2, '5G', None),
-    ('D3-01', 'D3', 3, '行動通訊設備 (5G)', 'Base Station、Small Cell、RF、Antenna'),
+    ('D3-01', 'D3', 3, '行動通訊設備 (5G)',
+     'Base Station、Small Cell、RF、Antenna。★「Antenna」只指基地台、小型基地台等行動通訊網路設備端的天線；'
+     '裝入或外接於終端產品的天線元件與天線模組屬 F9。'),
     ('D4', 'D', 2, 'Broadband', None),
     ('D4-01', 'D4', 3, '寬頻 (Broadband)', 'GPON、EPON、PON、Cable modem'),
     ('D5', 'D', 2, '光通訊設備', None),
@@ -722,6 +724,15 @@ NODES = [
     ('F8', 'F', 2, '無線模組',
      '無線音訊傳輸模組、RF／私有協定收發模組、藍牙與 2.4G 模組；'
      '以模組為出貨形式而晶片為自有設計者，晶片端另計 A4（見 R024 一）'),
+    # Component antennas had no leaf: D3-01 takes network-equipment antennas only,
+    # F8 is modules and F1 is cut by the electrical function of R/L/C and crystals.
+    ('F9', 'F', 2, '天線 (Antenna)',
+     '晶片天線、陶瓷平板天線、PCB／FPC 天線、LDS 天線、外接式天線、車用天線、天線模組。'
+     '裝入或外接於終端產品的天線元件與天線模組之製造，不分通訊頻段與應用場景；衛星定位（GNSS）接收天線屬本節點。'
+     '★行動通訊網路設備端（基地台、小型基地台）的天線屬 D3-01。'
+     '★衛星通訊地面站與用戶終端的天線歸屬尚未裁定，裁定前不掛入本節點。'
+     '★RF 同軸線組屬 F3-01、RF 連接器屬 F2-01、無線收發模組屬 F8。'
+     '★天線的代理銷售照通路規則（R022）。'),
     ('F7-01', 'F7', 3, '記憶體模組 (Module)',
      '將記憶體與快閃記憶體顆粒組裝為可出貨模組之製造與銷售：'
      'DRAM 模組 (UDIMM／SODIMM／RDIMM)、固態硬碟 (SSD)、記憶卡、隨身碟、'
