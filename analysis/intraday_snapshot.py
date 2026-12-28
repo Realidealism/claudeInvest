@@ -181,6 +181,7 @@ def _eval_stock(stock_id: str,
         return None, errors
     if data.n < 60:
         return None, errors
+    data._board = _BOARD    # for _conditions._eval_pct_arrays
 
     idx = data.n - 1
     last_date = data.dates[-1]

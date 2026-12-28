@@ -251,6 +251,61 @@ class ScoreBoard:
             total=TimeframeScore(long=total_long, short=total_short),
         )
 
+    def pct_evaluator(self) -> Callable[[StockData, int], tuple[float, float]]:
+        """A function (data, i) -> evaluate()'s (total.long.pct, total.short.pct),
+        bit for bit, for callers that score every bar and need nothing else.
+
+        It builds no ScoreDetail and runs a condition both sides share once.
+        Each card is summed on its own and in item order, as evaluate() does:
+        another order rounds differently. The items are read when this is
+        called, so get a new function after changing the board.
+        """
+        cards = (self.short, self.medium, self.long)
+        sides = []
+        for items_of in (lambda c: c.long_items, lambda c: c.short_items):
+            plan = [[(it.continuous, abs(it.points), it.points, it.evaluate)
+                     for it in items_of(c)] for c in cards]
+            max_possible = min_possible = 0.0
+            for items in plan:
+                card_max = card_min = 0.0
+                for continuous, cap, points, _ in items:
+                    if continuous:
+                        card_max += cap
+                        card_min -= cap
+                    elif points > 0:
+                        card_max += points
+                    else:
+                        card_min += points
+                max_possible += card_max
+                min_possible += card_min
+            sides.append((plan, max_possible, min_possible))
+        knot_config = self.knot_config
+
+        def pcts(data: StockData, i: int) -> tuple[float, float]:
+            fired: dict[Callable, bool] = {}
+            out = []
+            for plan, max_possible, min_possible in sides:
+                score = 0.0
+                for items in plan:
+                    card_score = 0.0
+                    for continuous, cap, points, check in items:
+                        if continuous:
+                            card_score += max(-cap, min(cap, float(check(data, i))))
+                            continue
+                        hit = fired.get(check)
+                        if hit is None:
+                            hit = fired[check] = bool(check(data, i))
+                        if hit:
+                            card_score += points
+                    score += card_score
+                side = SideScore(score, max_possible, min_possible, [])
+                if knot_config is not None:
+                    _apply_knot_rescue(side, data, i, knot_config)
+                out.append(side.pct)
+            return out[0], out[1]
+
+        return pcts
+
 
 # ── Internal ───────────────────────────────────────────────────────────────
 

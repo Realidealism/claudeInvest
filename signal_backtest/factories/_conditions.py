@@ -427,24 +427,28 @@ def _eval_pct_arrays(
     callers don't have to know about the symmetry — future ScoreItem or
     rescue changes may break the mirror without rewriting signal code.
 
-    Score system is not vectorized — calls board.evaluate(i) per bar, so we
+    Score system is not vectorized — scores bar by bar, so we
     pay O(n) once per stock then reuse. Cache lives on `data` so it dies
     with the instance (no cross-process / cross-test leakage).
+
+    A snapshot worker leaves the ScoreBoard it holds on data._board; building
+    another for every stock reads the breadth and volatility tables again.
     """
     long_cache = getattr(data, "_long_pct_cache", None)
     short_cache = getattr(data, "_short_pct_cache", None)
     if long_cache is not None and short_cache is not None:
         return long_cache, short_cache
-    from analysis.score import build_scoreboard
-    board = build_scoreboard()
+    board = getattr(data, "_board", None)
+    if board is None:
+        from analysis.score import build_scoreboard
+        board = build_scoreboard()
+    pcts = board.pct_evaluator()
     n = data.n
     long_out = np.zeros(n, dtype=np.float32)
     short_out = np.zeros(n, dtype=np.float32)
     for i in range(60, n):
         try:
-            r = board.evaluate(data, i)
-            long_out[i] = r.total.long.pct
-            short_out[i] = r.total.short.pct
+            long_out[i], short_out[i] = pcts(data, i)
         except Exception:
             pass
     data._long_pct_cache = long_out
@@ -608,14 +612,12 @@ def _eval_pre_pct_arrays(
     pre_cr = _PreCloseResult(data.close_result, pre_ma, pre_turn)
     pre_data = _PreData(data, pre_cr)
 
-    board = build_scoreboard()
+    pcts = build_scoreboard().pct_evaluator()
     long_out = np.zeros(n, dtype=np.float32)
     short_out = np.zeros(n, dtype=np.float32)
     for i in range(60, n):
         try:
-            r = board.evaluate(pre_data, i)
-            long_out[i] = r.total.long.pct
-            short_out[i] = r.total.short.pct
+            long_out[i], short_out[i] = pcts(pre_data, i)
         except Exception:
             pass
     data._pre_long_pct_cache = long_out
