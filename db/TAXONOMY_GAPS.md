@@ -767,3 +767,15 @@ and is not allowed to decide it.
 | current candidate nodes | Z1 電力公用事業, whose whole definition is 「台電概念、發電/輸電/配電公用事業」 — it neither says it takes private renewable generators nor that it does not, yet 2481 and 3490 sit on it for electricity sales. I1-01 太陽能 lists equipment only (Silicon wafer、Cell、Module、Inverter); I3-01 儲能系統 takes storage systems. No cell takes plant development (EPC) or O&M services |
 | population status | 3027: UNDRAFTABLE in this batch (its line's components are not mapped to it). The sightings are unclassified; this row is not an authorisation to add exposure to any of them |
 | next audit | decide whether Z1 takes private renewable generation and sales, and write that into its definition; decide whether plant development and O&M need a cell, and where; then read the sightings above |
+
+## G30 · 照明光學（illumination optics: secondary lenses for LED luminaires）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **5230 雷笛克光學** — 透鏡 64% (「係照明產品零組件中唯一之光學控制元件」, p.62; 「本公司產品之應用以專業照明為主」, p.69). The car-lamp lenses in the same line are H6-01 |
+| evidence coverage | FY2025 annual report, read 2026-12-28. No sweep for other companies has been made |
+| current candidate nodes | none. AA1 takes imaging optical paths only; F4-01 takes mechanism parts, and a lens that shapes light is not a housing or a bracket; E2-02 takes display optics only |
+| reason no node | ruled 2026-12-28 (DECISION_20261204di, Q3): NO_NODE, recorded here |
+| population status | 5230: H6-01 row for the car-lamp lenses, Core empty (R019_3). See also G4 (LED emitters and lighting modules) |
+| next audit | sweep 透鏡／照明光學 on revenue items; decide together with the lighting modules of G4 |
