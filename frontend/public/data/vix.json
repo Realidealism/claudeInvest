@@ -1,5 +1,5 @@
 {
-  "latest_date": "2026-12-24",
+  "latest_date": "2026-12-28",
   "us": {
     "symbol": "^VIX",
     "label": "美股 VIX",
@@ -2053,14 +2053,14 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 37.85,
-      "rating": "elevated",
-      "intraday_time": "134000"
+      "close": 0.0,
+      "rating": "calm",
+      "intraday_time": "000000"
     },
     "thresholds": {
-      "p20": 28.62,
-      "p50": 36.25,
-      "p80": 39.51
+      "p20": 28.52,
+      "p50": 36.22,
+      "p80": 39.5
     },
     "series": [
       {
@@ -2877,7 +2877,11 @@
       },
       {
         "date": "2026-12-24",
-        "close": 37.85
+        "close": 37.88
+      },
+      {
+        "date": "2026-12-28",
+        "close": 0.0
       }
     ]
   }
