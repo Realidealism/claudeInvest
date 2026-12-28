@@ -779,3 +779,69 @@ and is not allowed to decide it.
 | reason no node | ruled 2026-12-28 (DECISION_20261204di, Q3): NO_NODE, recorded here |
 | population status | 5230: H6-01 row for the car-lamp lenses, Core empty (R019_3). See also G4 (LED emitters and lighting modules) |
 | next audit | sweep 透鏡／照明光學 on revenue items; decide together with the lighting modules of G4 |
+
+## G31 · 飼料（feed: compound feed and single feed materials）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **1219 福壽** — 配合飼料 33.9%, the largest line; 單味產品 22.2% (soybeans, soybean meal and cooked products used to make feed and organic fertiliser, p.67) |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. O1 食品製造 takes 食用油、麵粉、肉品、冷凍食品、乳品; O4 takes seeds, fertiliser and pesticides but no feed |
+| population status | 1219: rows on O1 and J12, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 飼料 on revenue items; decide whether feed and feed materials are one cell |
+
+## G32 · 化學品／石化品貿易通路（distribution of chemicals and petrochemicals）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **1447 力鵬** — 石油化學品 68.18%, resale by the trading division (p.61) |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. The distribution branch V takes electronic and power-equipment products; the J nodes are manufacturing and do not take resale |
+| population status | 1447: rows on J9, M1 and M3, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 化學品／石化 trading lines; decide together with the other non-electronic distribution gaps |
+
+## G33 · 一般成衣製造（general apparel: denim and casual wear）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **1451 年興** — 成衣 62%, denim garments made to order for foreign retailers and brands (p.84) |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. M5 成衣 lists 運動服、戶外服、機能服 only |
+| population status | 1451: rows on M2 and M3, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 成衣／服飾 on revenue items; decide whether M5 widens or a second apparel cell is needed |
+
+## G34 · 豆製品與冷藏甜點（tofu, other soybean foods and chilled desserts）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **4205 中華食** — 豆腐類 77% and 點心類 8% |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. O1 食品製造 takes 食用油、麵粉、肉品、冷凍食品、乳品; no other O node takes packaged tofu |
+| population status | 4205: a row on O1 for its OEM line only, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 豆腐／豆製品 and other food lines O1 does not list; decide whether O1's definition widens |
+
+## G35 · 家庭用紙（household paper: tissue, kitchen towels）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **6790 永豐實** — 家庭用紙 83% (p.51) |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. J14 takes formulated household chemicals; P3 造紙 names no household paper. See also G1 (finished consumer goods) |
+| population status | 6790: a row on J14 for its cleaning products, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 家庭用紙／衛生紙 on revenue items; decide whether P3 widens |
+
+## G36 · 金屬包裝容器（metal packaging: aluminium and steel cans, ends and lids）
+
+| | |
+|---|---|
+| **gap_type** | `population_pending` |
+| observed candidates | 1 read: **9905 大華** — 鋁罐 67%, 鋁(鐵)蓋(底) 17%, 三片式鐵罐 1% (p.61) |
+| evidence coverage | FY2025 annual report of the company named. No sweep for other companies has been made |
+| current candidate nodes | none. K2 takes plastic containers; L5 is aluminium as a material; L3 takes metal processing with no product identity |
+| population status | 9905: a row on K2 for its wrapping film, Core empty (R019_4). This row is not an authorisation to add a node or exposure |
+| next audit | sweep 鋁罐／鐵罐／瓶蓋 on revenue items |
