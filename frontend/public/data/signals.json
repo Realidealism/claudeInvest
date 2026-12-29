@@ -35,6 +35,7 @@
         "ticker_name": "華通",
         "market": "TWSE",
         "funds": [
+          "群益台灣科技創新主動",
           "凱基台灣主動式",
           "統一升級50",
           "復華台灣未來50"
@@ -43,26 +44,31 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
+              "etf": "00992A",
+              "amount": 361000000,
+              "total_shares": 1900000
+            },
+            {
               "etf": "00407A",
-              "amount": 78975000,
+              "amount": 85500000,
               "total_shares": 450000
             },
             {
               "etf": "00403A",
-              "amount": 210600000,
-              "total_shares": 1200000
+              "amount": 323000000,
+              "total_shares": 1700000
             },
             {
               "etf": "00991A",
-              "amount": 263250000,
+              "amount": 285000000,
               "total_shares": 1500000
             }
           ],
-          "etf_count": 3,
-          "total_shares": 3150000
+          "etf_count": 4,
+          "total_shares": 5550000
         }
       },
       {
@@ -72,38 +78,32 @@
         "funds": [
           "野村臺灣增強50",
           "凱基台灣主動式",
-          "統一升級50",
-          "復華台灣未來50"
+          "統一升級50"
         ],
         "trigger_date": "2026-12-28",
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00985A",
-              "amount": 186390000,
+              "amount": 194940000,
               "total_shares": 114000
             },
             {
               "etf": "00407A",
-              "amount": 83385000,
+              "amount": 87210000,
               "total_shares": 51000
             },
             {
               "etf": "00403A",
-              "amount": 196200000,
-              "total_shares": 120000
-            },
-            {
-              "etf": "00991A",
-              "amount": 81750000,
-              "total_shares": 50000
+              "amount": 188100000,
+              "total_shares": 110000
             }
           ],
-          "etf_count": 4,
-          "total_shares": 335000
+          "etf_count": 3,
+          "total_shares": 275000
         }
       },
       {
@@ -147,16 +147,16 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00981A",
-              "amount": 51700000,
+              "amount": 56800000,
               "total_shares": 200000
             },
             {
               "etf": "00992A",
-              "amount": 128733000,
+              "amount": 141432000,
               "total_shares": 498000
             }
           ],
@@ -176,16 +176,16 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00407A",
-              "amount": 133875000,
+              "amount": 139475000,
               "total_shares": 35000
             },
             {
               "etf": "00991A",
-              "amount": 420750000,
+              "amount": 438350000,
               "total_shares": 110000
             }
           ],
@@ -205,21 +205,21 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00985A",
-              "amount": 87630000,
+              "amount": 88665000,
               "total_shares": 23000
             },
             {
               "etf": "00403A",
-              "amount": 266700000,
-              "total_shares": 70000
+              "amount": 154200000,
+              "total_shares": 40000
             }
           ],
           "etf_count": 2,
-          "total_shares": 93000
+          "total_shares": 63000
         }
       },
       {
@@ -263,21 +263,50 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00403A",
-              "amount": 507200000,
-              "total_shares": 320000
+              "amount": 311600000,
+              "total_shares": 190000
             },
             {
               "etf": "00981A",
-              "amount": 797255000,
-              "total_shares": 503000
+              "amount": 295200000,
+              "total_shares": 180000
             }
           ],
           "etf_count": 2,
-          "total_shares": 823000
+          "total_shares": 370000
+        }
+      },
+      {
+        "ticker": "8299",
+        "ticker_name": "群聯",
+        "market": "TPEx",
+        "funds": [
+          "統一升級50",
+          "群益台灣科技創新主動"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "window": "2026-12-22 ~ 2026-12-29",
+          "details": [
+            {
+              "etf": "00403A",
+              "amount": 16065000,
+              "total_shares": 9000
+            },
+            {
+              "etf": "00992A",
+              "amount": 46410000,
+              "total_shares": 26000
+            }
+          ],
+          "etf_count": 2,
+          "total_shares": 35000
         }
       },
       {
@@ -41773,6 +41802,36 @@
         }
       },
       {
+        "ticker": "2313",
+        "ticker_name": "華通",
+        "market": "TWSE",
+        "funds": [
+          "統一升級50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00403A",
+              "weeks": [
+                {
+                  "week": "2026-W52",
+                  "net_shares": 1200000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": 500000
+                }
+              ],
+              "streak": 2
+            }
+          ],
+          "total_shares": 1700000
+        }
+      },
+      {
         "ticker": "2316",
         "ticker_name": "楠梓電",
         "market": "TWSE",
@@ -41800,6 +41859,40 @@
             }
           ],
           "total_shares": 7042000
+        }
+      },
+      {
+        "ticker": "2345",
+        "ticker_name": "智邦科技",
+        "market": "TWSE",
+        "funds": [
+          "統一升級50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00403A",
+              "weeks": [
+                {
+                  "week": "2026-W51",
+                  "net_shares": 240000
+                },
+                {
+                  "week": "2026-W52",
+                  "net_shares": 120000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": 110000
+                }
+              ],
+              "streak": 3
+            }
+          ],
+          "total_shares": 470000
         }
       },
       {
@@ -41871,6 +41964,36 @@
         }
       },
       {
+        "ticker": "2891",
+        "ticker_name": "中國信託",
+        "market": "TWSE",
+        "funds": [
+          "統一升級50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00403A",
+              "weeks": [
+                {
+                  "week": "2026-W52",
+                  "net_shares": 7000000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": 1500000
+                }
+              ],
+              "streak": 2
+            }
+          ],
+          "total_shares": 8500000
+        }
+      },
+      {
         "ticker": "3044",
         "ticker_name": "健鼎",
         "market": "TWSE",
@@ -41901,6 +42024,44 @@
         }
       },
       {
+        "ticker": "3189",
+        "ticker_name": "景碩",
+        "market": "TWSE",
+        "funds": [
+          "野村臺灣增強50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00985A",
+              "weeks": [
+                {
+                  "week": "2026-W50",
+                  "net_shares": 476000
+                },
+                {
+                  "week": "2026-W51",
+                  "net_shares": 328000
+                },
+                {
+                  "week": "2026-W52",
+                  "net_shares": 398000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": 805000
+                }
+              ],
+              "streak": 4
+            }
+          ],
+          "total_shares": 2007000
+        }
+      },
+      {
         "ticker": "3529",
         "ticker_name": "力旺電子",
         "market": "TPEx",
@@ -41928,6 +42089,44 @@
             }
           ],
           "total_shares": 110000
+        }
+      },
+      {
+        "ticker": "5536",
+        "ticker_name": "聖暉*",
+        "market": "TPEx",
+        "funds": [
+          "群益台灣精選強棒"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00982A",
+              "weeks": [
+                {
+                  "week": "2026-W50",
+                  "net_shares": 660000
+                },
+                {
+                  "week": "2026-W51",
+                  "net_shares": 145000
+                },
+                {
+                  "week": "2026-W52",
+                  "net_shares": 209000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": 56000
+                }
+              ],
+              "streak": 4
+            }
+          ],
+          "total_shares": 1070000
         }
       },
       {
@@ -99937,16 +100136,16 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00409A",
-              "amount": 310650000,
+              "amount": 324900000,
               "total_shares": 190000
             },
             {
               "etf": "00981A",
-              "amount": 508485000,
+              "amount": 531810000,
               "total_shares": 311000
             }
           ],
@@ -99968,56 +100167,56 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00988A",
-              "amount": 222950000,
+              "amount": 242550000,
               "total_shares": 70000
             },
             {
               "etf": "00409A",
-              "amount": 89180000,
-              "total_shares": 28000
+              "amount": 235620000,
+              "total_shares": 68000
             },
             {
               "etf": "00981A",
-              "amount": 1506505000,
+              "amount": 1638945000,
               "total_shares": 473000
             },
             {
               "etf": "00407A",
-              "amount": 76440000,
+              "amount": 83160000,
               "total_shares": 24000
             }
           ],
           "etf_count": 4,
-          "total_shares": 595000
+          "total_shares": 635000
         }
       },
       {
         "ticker": "3017",
-        "ticker_name": "奇鋐",
+        "ticker_name": "奇鋐科技",
         "market": "TWSE",
         "funds": [
-          "統一全球創新",
-          "復華全球未來50"
+          "復華全球未來50",
+          "統一全球創新"
         ],
         "trigger_date": "2026-12-28",
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
-              "etf": "00988A",
-              "amount": 584400000,
-              "total_shares": 240000
+              "etf": "00409A",
+              "amount": 75300000,
+              "total_shares": 30000
             },
             {
-              "etf": "00409A",
-              "amount": 73050000,
-              "total_shares": 30000
+              "etf": "00988A",
+              "amount": 602400000,
+              "total_shares": 240000
             }
           ],
           "etf_count": 2,
@@ -100030,29 +100229,29 @@
         "market": "TWSE",
         "funds": [
           "凱基台灣主動式",
-          "統一全球創新",
-          "群益台灣科技創新主動"
+          "群益台灣科技創新主動",
+          "統一全球創新"
         ],
         "trigger_date": "2026-12-28",
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00407A",
-              "amount": 137144000,
+              "amount": 150784000,
               "total_shares": 248000
             },
             {
-              "etf": "00988A",
-              "amount": 496041000,
-              "total_shares": 897000
+              "etf": "00992A",
+              "amount": 207328000,
+              "total_shares": 341000
             },
             {
-              "etf": "00992A",
-              "amount": 188573000,
-              "total_shares": 341000
+              "etf": "00988A",
+              "amount": 545376000,
+              "total_shares": 897000
             }
           ],
           "etf_count": 3,
@@ -100071,21 +100270,21 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00985A",
-              "amount": 151725000,
+              "amount": 166753000,
               "total_shares": 289000
             },
             {
               "etf": "00982A",
-              "amount": 1575000,
-              "total_shares": 3000
+              "amount": 149443000,
+              "total_shares": 259000
             }
           ],
           "etf_count": 2,
-          "total_shares": 292000
+          "total_shares": 548000
         }
       },
       {
@@ -100100,16 +100299,16 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00409A",
-              "amount": 158720000,
+              "amount": 170965000,
               "total_shares": 31000
             },
             {
               "etf": "00403A",
-              "amount": 409600000,
+              "amount": 441200000,
               "total_shares": 80000
             }
           ],
@@ -100129,21 +100328,21 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00407A",
-              "amount": 110740000,
+              "amount": 118090000,
               "total_shares": 98000
             },
             {
               "etf": "00992A",
-              "amount": 870100000,
-              "total_shares": 770000
+              "amount": 1390570000,
+              "total_shares": 1154000
             }
           ],
           "etf_count": 2,
-          "total_shares": 868000
+          "total_shares": 1252000
         }
       },
       {
@@ -100159,51 +100358,51 @@
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
               "etf": "00407A",
-              "amount": 150450000,
+              "amount": 159630000,
               "total_shares": 51000
             },
             {
               "etf": "00988A",
-              "amount": 162250000,
-              "total_shares": 55000
+              "amount": 78250000,
+              "total_shares": 25000
             },
             {
               "etf": "00409A",
-              "amount": 67850000,
+              "amount": 71990000,
               "total_shares": 23000
             }
           ],
           "etf_count": 3,
-          "total_shares": 129000
+          "total_shares": 99000
         }
       },
       {
         "ticker": "8046",
-        "ticker_name": "南亞電路",
+        "ticker_name": "南電",
         "market": "TWSE",
         "funds": [
-          "復華台灣未來50",
-          "凱基台灣主動式"
+          "凱基台灣主動式",
+          "復華台灣未來50"
         ],
         "trigger_date": "2026-12-28",
         "trigger_period": "2026W53",
         "weight_change": null,
         "evidence": {
-          "window": "2026-12-21 ~ 2026-12-28",
+          "window": "2026-12-22 ~ 2026-12-29",
           "details": [
             {
-              "etf": "00991A",
-              "amount": 317450000,
-              "total_shares": 700000
+              "etf": "00407A",
+              "amount": 84745000,
+              "total_shares": 170000
             },
             {
-              "etf": "00407A",
-              "amount": 77095000,
-              "total_shares": 170000
+              "etf": "00991A",
+              "amount": 348950000,
+              "total_shares": 700000
             }
           ],
           "etf_count": 2,
@@ -124718,6 +124917,70 @@
     ],
     "etf_consecutive_reduction": [
       {
+        "ticker": "2383",
+        "ticker_name": "台光電",
+        "market": "TWSE",
+        "funds": [
+          "復華全球未來50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00409A",
+              "weeks": [
+                {
+                  "week": "2026-W51",
+                  "net_shares": -35000
+                },
+                {
+                  "week": "2026-W52",
+                  "net_shares": -28000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": -40000
+                }
+              ],
+              "streak": 3
+            }
+          ],
+          "total_shares": -103000
+        }
+      },
+      {
+        "ticker": "3036",
+        "ticker_name": "文曄",
+        "market": "TWSE",
+        "funds": [
+          "野村臺灣增強50"
+        ],
+        "trigger_date": "2026-12-29",
+        "trigger_period": "2026W53",
+        "weight_change": null,
+        "evidence": {
+          "details": [
+            {
+              "etf": "00985A",
+              "weeks": [
+                {
+                  "week": "2026-W52",
+                  "net_shares": -4175000
+                },
+                {
+                  "week": "2026-W53",
+                  "net_shares": -83000
+                }
+              ],
+              "streak": 2
+            }
+          ],
+          "total_shares": -4258000
+        }
+      },
+      {
         "ticker": "3665",
         "ticker_name": "貿聯-KY",
         "market": "TWSE",
@@ -124742,13 +125005,13 @@
                 },
                 {
                   "week": "2026-W53",
-                  "net_shares": -385000
+                  "net_shares": -769000
                 }
               ],
               "streak": 3
             }
           ],
-          "total_shares": -1347000
+          "total_shares": -1731000
         }
       },
       {
@@ -124772,13 +125035,13 @@
                 },
                 {
                   "week": "2026-W53",
-                  "net_shares": -50000
+                  "net_shares": -77000
                 }
               ],
               "streak": 2
             }
           ],
-          "total_shares": -123000
+          "total_shares": -150000
         }
       },
       {

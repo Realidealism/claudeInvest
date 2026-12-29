@@ -1,56 +1,69 @@
 {
-  "snapshot_date": "2026-12-28",
+  "snapshot_date": "2026-12-29",
   "signals": {
     "pick": [],
-    "touch": [],
+    "touch": [
+      {
+        "ticker": "2405",
+        "name": "輔信",
+        "market": "TWSE",
+        "turnover": 39041856.0,
+        "streak": 1
+      }
+    ],
     "buy": [
       {
-        "ticker": "6416",
-        "name": "瑞祺電通",
-        "market": "TWSE",
-        "turnover": 3581596928.0,
-        "streak": 2
-      },
-      {
-        "ticker": "2397",
-        "name": "友通",
-        "market": "TWSE",
-        "turnover": 112870696.0,
+        "ticker": "8050",
+        "name": "廣積",
+        "market": "TPEx",
+        "turnover": 1769897984.0,
         "streak": 1
       },
       {
-        "ticker": "5522",
-        "name": "遠雄",
+        "ticker": "3022",
+        "name": "威強電",
         "market": "TWSE",
-        "turnover": 45160164.0,
-        "streak": 1
-      }
-    ],
-    "sell": [
-      {
-        "ticker": "2458",
-        "name": "義隆",
-        "market": "TWSE",
-        "turnover": 394072512.0,
+        "turnover": 813018048.0,
         "streak": 1
       },
       {
-        "ticker": "1711",
-        "name": "永光",
-        "market": "TWSE",
-        "turnover": 50946080.0,
+        "ticker": "6811",
+        "name": "宏碁資訊",
+        "market": "TPEx",
+        "turnover": 773560448.0,
         "streak": 1
-      }
-    ],
-    "buy_flee": [
+      },
       {
-        "ticker": "2105",
-        "name": "正新",
+        "ticker": "8272",
+        "name": "全景軟體",
+        "market": "TPEx",
+        "turnover": 536396640.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2480",
+        "name": "敦陽科",
         "market": "TWSE",
-        "turnover": 797685888.0,
+        "turnover": 365561664.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2033",
+        "name": "佳大",
+        "market": "TWSE",
+        "turnover": 206223120.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6561",
+        "name": "是方",
+        "market": "TPEx",
+        "turnover": 147829136.0,
         "streak": 1
       }
     ],
+    "sell": [],
+    "buy_flee": [],
     "sell_flee": []
   }
 }
