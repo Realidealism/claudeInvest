@@ -1,44 +1,40 @@
 {
-  "latest_date": "2026-12-28",
+  "latest_date": "2026-12-29",
   "latest": {
-    "score": 52.29,
+    "score": 52.2,
     "rating": "neutral",
     "sub": {
       "momentum": {
-        "score": 7418.97,
-        "rating": "extreme greed"
+        "score": null,
+        "rating": null
       },
       "strength": {
-        "score": -5.0705,
-        "rating": "extreme fear"
+        "score": null,
+        "rating": null
       },
       "breadth": {
-        "score": 697.0026,
-        "rating": "extreme greed"
+        "score": null,
+        "rating": null
       },
       "put_call": {
-        "score": 0.7102,
-        "rating": "extreme fear"
+        "score": null,
+        "rating": null
       },
       "safe_haven": {
-        "score": 1.4953,
-        "rating": "extreme fear"
+        "score": null,
+        "rating": null
       },
       "junk_bond": {
         "score": 1.2757,
         "rating": "extreme fear"
       },
       "volatility": {
-        "score": 15.43,
-        "rating": "extreme fear"
+        "score": null,
+        "rating": null
       }
     }
   },
   "series": [
-    {
-      "date": "2025-07-21",
-      "score": 73.29
-    },
     {
       "date": "2025-07-22",
       "score": 73.89
@@ -1493,7 +1489,11 @@
     },
     {
       "date": "2026-12-28",
-      "score": 52.29
+      "score": 52.2
+    },
+    {
+      "date": "2026-12-29",
+      "score": 52.2
     }
   ]
 }
