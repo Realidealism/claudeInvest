@@ -1,62 +1,75 @@
 {
   "snapshot_date": "2026-12-30",
-  "snapshot_time": "2026-12-30T01:28:34.865748+00:00",
+  "snapshot_time": "2026-12-30T01:38:28.767195+00:00",
   "signals": {
     "pick": [],
     "touch": [],
     "buy": [
       {
-        "ticker": "6690",
-        "name": "安碁資訊",
-        "market": "TPEx",
-        "turnover": 4428749824.0,
-        "streak": 1
-      },
-      {
         "ticker": "3704",
         "name": "合勤控",
         "market": "TWSE",
-        "turnover": 3964774912.0,
+        "turnover": 4732321792.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6690",
+        "name": "安碁資訊",
+        "market": "TPEx",
+        "turnover": 3804677888.0,
         "streak": 1
       },
       {
         "ticker": "3029",
         "name": "零壹",
         "market": "TWSE",
-        "turnover": 3947275520.0,
+        "turnover": 3673682944.0,
         "streak": 1
       },
       {
         "ticker": "6214",
         "name": "精誠",
         "market": "TWSE",
-        "turnover": 2021886464.0,
+        "turnover": 1824075392.0,
+        "streak": 1
+      },
+      {
+        "ticker": "2480",
+        "name": "敦陽科",
+        "market": "TWSE",
+        "turnover": 1281508736.0,
+        "streak": 2
+      },
+      {
+        "ticker": "5353",
+        "name": "台林",
+        "market": "TPEx",
+        "turnover": 537788096.0,
         "streak": 1
       },
       {
         "ticker": "8272",
         "name": "全景軟體",
         "market": "TPEx",
-        "turnover": 442809184.0,
+        "turnover": 379354208.0,
+        "streak": 2
+      },
+      {
+        "ticker": "6561",
+        "name": "是方",
+        "market": "TPEx",
+        "turnover": 151157920.0,
         "streak": 2
       }
     ],
-    "sell": [
-      {
-        "ticker": "3135",
-        "name": "凌航",
-        "market": "TWSE",
-        "turnover": 23620550.0,
-        "streak": 1
-      }
-    ],
+    "sell": [],
     "buy_flee": [],
     "sell_flee": [
       {
         "ticker": "3014",
         "name": "聯陽",
         "market": "TWSE",
-        "turnover": 2005002624.0,
+        "turnover": 2800937216.0,
         "streak": 1
       }
     ]
