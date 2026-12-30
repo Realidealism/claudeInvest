@@ -1,5 +1,5 @@
 {
-  "latest_date": "2026-12-29",
+  "latest_date": "2026-12-30",
   "us": {
     "symbol": "^VIX",
     "label": "美股 VIX",
@@ -1029,19 +1029,15 @@
     "label": "半導體 VXSMH",
     "source": "Cboe (SMH ETF)",
     "latest": {
-      "close": 45.58,
-      "rating": "elevated"
+      "close": 45.12,
+      "rating": "low"
     },
     "thresholds": {
-      "p20": 38.5,
+      "p20": 38.56,
       "p50": 45.14,
       "p80": 57.13
     },
     "series": [
-      {
-        "date": "2025-12-26",
-        "close": 30.75
-      },
       {
         "date": "2025-12-29",
         "close": 32.04
@@ -2045,6 +2041,10 @@
       {
         "date": "2026-12-28",
         "close": 45.58
+      },
+      {
+        "date": "2026-12-29",
+        "close": 45.12
       }
     ]
   },
@@ -2053,14 +2053,14 @@
     "label": "台指 VIX",
     "source": "TAIFEX",
     "latest": {
-      "close": 38.74,
-      "rating": "elevated",
-      "intraday_time": "134000"
+      "close": 0.0,
+      "rating": "calm",
+      "intraday_time": "000000"
     },
     "thresholds": {
-      "p20": 28.67,
+      "p20": 28.57,
       "p50": 36.28,
-      "p80": 39.53
+      "p80": 39.52
     },
     "series": [
       {
@@ -2885,7 +2885,11 @@
       },
       {
         "date": "2026-12-29",
-        "close": 38.74
+        "close": 38.77
+      },
+      {
+        "date": "2026-12-30",
+        "close": 0.0
       }
     ]
   }
