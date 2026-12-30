@@ -1,6 +1,90 @@
 {
-  "updated_at": "2026-12-29T21:50:54",
+  "updated_at": "2026-12-30T21:52:24",
   "events": [
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "董事本人",
+      "insider_name": "瑞新投資股份有限公司",
+      "method": "洽特定人",
+      "shares": 3575000,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "大股東本人",
+      "insider_name": "至寶科技股份有限公司",
+      "method": "洽特定人",
+      "shares": 13139637,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "法人董事代表人利用他人名義持有者",
+      "insider_name": "井上投資有限公司",
+      "method": "洽特定人",
+      "shares": 310000,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "經理人本人",
+      "insider_name": "王昱賀",
+      "method": "洽特定人",
+      "shares": 865610,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "經理人本人",
+      "insider_name": "何宗諭",
+      "method": "洽特定人",
+      "shares": 16800,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "經理人本人",
+      "insider_name": "曾美嘉",
+      "method": "洽特定人",
+      "shares": 4800,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
+    {
+      "type": "transfer",
+      "stock_id": "6674",
+      "company_name": "鋐寶科技",
+      "date": "2026-12-30",
+      "insider_role": "經理人本人",
+      "insider_name": "黃偉鑫",
+      "method": "洽特定人",
+      "shares": 177807,
+      "security_kind": null,
+      "period": "115/12/30\r\n~\r\n116/01/01"
+    },
     {
       "type": "transfer",
       "stock_id": "2755",
@@ -912,23 +996,11 @@
       "shares": 5697350,
       "security_kind": null,
       "period": "115/10/05\r\n~\r\n115/10/07"
-    },
-    {
-      "type": "placement",
-      "stock_id": "1527",
-      "company_name": "鑽全",
-      "date": "2026-09-30",
-      "insider_role": null,
-      "insider_name": null,
-      "method": null,
-      "shares": null,
-      "security_kind": "普通股",
-      "period": null
     }
   ],
   "stats": {
-    "transfer_events_30d": 13,
-    "transfer_stocks_30d": 9,
+    "transfer_events_30d": 20,
+    "transfer_stocks_30d": 10,
     "placement_events_30d": 5
   }
 }
