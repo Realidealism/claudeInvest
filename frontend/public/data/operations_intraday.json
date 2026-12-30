@@ -1,54 +1,62 @@
 {
   "snapshot_date": "2026-12-30",
-  "snapshot_time": "2026-12-30T01:17:43.722280+00:00",
+  "snapshot_time": "2026-12-30T01:28:34.865748+00:00",
   "signals": {
     "pick": [],
     "touch": [],
     "buy": [
       {
-        "ticker": "6416",
-        "name": "瑞祺電通",
-        "market": "TWSE",
-        "turnover": 7747596800.0,
-        "streak": 1
-      },
-      {
         "ticker": "6690",
         "name": "安碁資訊",
         "market": "TPEx",
-        "turnover": 5296001024.0,
-        "streak": 1
-      },
-      {
-        "ticker": "3029",
-        "name": "零壹",
-        "market": "TWSE",
-        "turnover": 4099426304.0,
+        "turnover": 4428749824.0,
         "streak": 1
       },
       {
         "ticker": "3704",
         "name": "合勤控",
         "market": "TWSE",
-        "turnover": 3295383040.0,
+        "turnover": 3964774912.0,
+        "streak": 1
+      },
+      {
+        "ticker": "3029",
+        "name": "零壹",
+        "market": "TWSE",
+        "turnover": 3947275520.0,
+        "streak": 1
+      },
+      {
+        "ticker": "6214",
+        "name": "精誠",
+        "market": "TWSE",
+        "turnover": 2021886464.0,
         "streak": 1
       },
       {
         "ticker": "8272",
         "name": "全景軟體",
         "market": "TPEx",
-        "turnover": 500238784.0,
+        "turnover": 442809184.0,
         "streak": 2
       }
     ],
-    "sell": [],
+    "sell": [
+      {
+        "ticker": "3135",
+        "name": "凌航",
+        "market": "TWSE",
+        "turnover": 23620550.0,
+        "streak": 1
+      }
+    ],
     "buy_flee": [],
     "sell_flee": [
       {
         "ticker": "3014",
         "name": "聯陽",
         "market": "TWSE",
-        "turnover": 2406604800.0,
+        "turnover": 2005002624.0,
         "streak": 1
       }
     ]
