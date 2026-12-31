@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T21:52:24",
+  "updated_at": "2026-12-31T21:49:45",
   "events": [
     {
       "type": "transfer",
@@ -138,6 +138,18 @@
       "stock_id": "3625",
       "company_name": "西勝",
       "date": "2026-12-16",
+      "insider_role": null,
+      "insider_name": null,
+      "method": null,
+      "shares": null,
+      "security_kind": "普通股",
+      "period": null
+    },
+    {
+      "type": "placement",
+      "stock_id": "7827",
+      "company_name": "漢康-KY創",
+      "date": "2026-12-15",
       "insider_role": null,
       "insider_name": null,
       "method": null,
@@ -999,8 +1011,8 @@
     }
   ],
   "stats": {
-    "transfer_events_30d": 20,
-    "transfer_stocks_30d": 10,
-    "placement_events_30d": 5
+    "transfer_events_30d": 18,
+    "transfer_stocks_30d": 9,
+    "placement_events_30d": 6
   }
 }
